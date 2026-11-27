@@ -29,6 +29,7 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
   tasks (one click opens a task). Nothing of the old ribbon is lost; titles follow the society type as
   the ribbon did.
 - **Fixes after the first look**: the top bar is centred and is laid out again at once when the society type or language changes (titles of the old type are hidden, no gaps); the "All tasks" tile is gone (the top bar has every task); the daily-work tiles follow the work: new member, find member, savings, loan application, approval, collection, receipt, overdue list, bills / trader sheet, voucher, meetings, reports, backup, settings; long Bangla message texts get more height so the last line is not cut.
+- **Text that did not fit**: field labels in Settings and record forms and the licence screen texts (reason, reset info, support line) now use a slightly smaller font or two lines instead of being cut. A new dev-only check (`modUiCheckTests.UiCheck_Run`) measures every label of every form; it reports none after this fix. Home cards checked against the demo samity: 12 members, savings 1,50,220, loans 1,00,567, overdue 3 members / 5,842 - the same as the ledger functions.
 - **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).
