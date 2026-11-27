@@ -572,10 +572,10 @@ Public Sub Dash_Refresh()
                 .Font.Name = fn
                 .Font.NameComplexScript = fn
                 .ParagraphFormat.Alignment = msoAlignLeft
-                .Paragraphs(1).Font.Size = 10.5
+                .Paragraphs(1).Font.Size = 11.5
                 .Paragraphs(1).Font.Bold = msoFalse
                 .Paragraphs(1).Font.Fill.ForeColor.RGB = RGB(100, 116, 139)
-                .Paragraphs(2).Font.Size = 16
+                .Paragraphs(2).Font.Size = 17
                 .Paragraphs(2).Font.Bold = msoTrue
                 .Paragraphs(2).Font.Fill.ForeColor.RGB = RGB(15, 23, 42)
                 If k = "par" Then .Paragraphs(2).Font.Fill.ForeColor.RGB = IIf(par > 5, RGB(220, 38, 38), RGB(22, 163, 74))
@@ -619,7 +619,7 @@ Public Sub Dash_Refresh()
     Set hdr = s.Range(s.Cells(r0, 2), s.Cells(r0, 6))
     hdr.Value2 = Array(T("rpt.loanno"), T("rpt.memberno"), T("rpt.name"), T("rpt.mobile"), T("rpt.amount"))
     With hdr
-        .Font.Bold = True: .Font.Color = RGB(71, 85, 105): .Font.Size = 10
+        .Font.Bold = True: .Font.Color = RGB(71, 85, 105): .Font.Size = 11
         .Interior.Color = RGB(226, 232, 240)
         .VerticalAlignment = xlCenter
         .IndentLevel = 1
@@ -639,7 +639,7 @@ Public Sub Dash_Refresh()
     Set body = s.Range(s.Cells(r0 + 1, 2), s.Cells(r0 + IIf(n = 0, 1, n), 6))
     With body
         .Interior.Color = RGB(255, 255, 255)
-        .Font.Size = 10
+        .Font.Size = 11
         .VerticalAlignment = xlCenter
         .IndentLevel = 1
     End With
@@ -688,10 +688,10 @@ Private Sub HeroRefresh(ByVal s As Worksheet, ByVal fn As String, ByVal todayAmt
                 .Font.Name = fn
                 .Font.NameComplexScript = fn
                 .Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
-                .Paragraphs(1).Font.Size = 13
+                .Paragraphs(1).Font.Size = 14
                 .Paragraphs(1).Font.Bold = msoFalse
                 .Paragraphs(1).Characters(1, 2).Font.Name = "Segoe UI Emoji"
-                .Paragraphs(2).Font.Size = 22
+                .Paragraphs(2).Font.Size = 24
                 .Paragraphs(2).Font.Bold = msoTrue
             End With
         End If
