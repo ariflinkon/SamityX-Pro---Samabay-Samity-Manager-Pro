@@ -1,0 +1,261 @@
+{
+ "width": 700,
+ "height": 506,
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 700,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDate",
+   "left": 10,
+   "top": 48,
+   "width": 120,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDate",
+   "left": 10,
+   "top": 66,
+   "width": 120,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblType",
+   "left": 136,
+   "top": 48,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboType",
+   "left": 136,
+   "top": 66,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblNarr",
+   "left": 282,
+   "top": 48,
+   "width": 400,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtNarr",
+   "left": 282,
+   "top": 66,
+   "width": 408,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblAccount",
+   "left": 10,
+   "top": 96,
+   "width": 300,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboAccount",
+   "left": 10,
+   "top": 114,
+   "width": 300,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblMember",
+   "left": 316,
+   "top": 96,
+   "width": 110,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtMemberNo",
+   "left": 316,
+   "top": 114,
+   "width": 110,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDr",
+   "left": 432,
+   "top": 96,
+   "width": 90,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDr",
+   "left": 432,
+   "top": 114,
+   "width": 90,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblCr",
+   "left": 528,
+   "top": 96,
+   "width": 90,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtCr",
+   "left": 528,
+   "top": 114,
+   "width": 90,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnAdd",
+   "left": 624,
+   "top": 112,
+   "width": 66,
+   "height": 26,
+   "props": {}
+  },
+  {
+   "type": "ListBox",
+   "name": "lstLines",
+   "left": 10,
+   "top": 144,
+   "width": 680,
+   "height": 150,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnRemove",
+   "left": 10,
+   "top": 300,
+   "width": 120,
+   "height": 26,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblTotals",
+   "left": 140,
+   "top": 302,
+   "width": 550,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 330,
+   "width": 680,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnSave",
+   "left": 560,
+   "top": 362,
+   "width": 130,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblRevHead",
+   "left": 10,
+   "top": 406,
+   "width": 680,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblVNo",
+   "left": 10,
+   "top": 426,
+   "width": 150,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtVNo",
+   "left": 10,
+   "top": 444,
+   "width": 150,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblReason",
+   "left": 166,
+   "top": 426,
+   "width": 360,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtReason",
+   "left": 166,
+   "top": 444,
+   "width": 360,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnReverse",
+   "left": 532,
+   "top": 442,
+   "width": 158,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 420,
+   "top": 362,
+   "width": 130,
+   "height": 30,
+   "props": {}
+  }
+ ],
+ "name": "frmVoucher"
+}

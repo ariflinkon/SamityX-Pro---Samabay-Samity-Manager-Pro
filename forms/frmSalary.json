@@ -1,0 +1,207 @@
+{
+ "width": 620,
+ "height": 470,
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 620,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblMonth",
+   "left": 10,
+   "top": 48,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtMonth",
+   "left": 10,
+   "top": 66,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPrepare",
+   "left": 160,
+   "top": 64,
+   "width": 180,
+   "height": 26,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblColName",
+   "left": 13,
+   "top": 98,
+   "width": 216,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblColBasic",
+   "left": 233,
+   "top": 98,
+   "width": 96,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblColAllow",
+   "left": 333,
+   "top": 98,
+   "width": 96,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblColNet",
+   "left": 433,
+   "top": 98,
+   "width": 96,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblColStatus",
+   "left": 533,
+   "top": 98,
+   "width": 76,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ListBox",
+   "name": "lstPay",
+   "left": 10,
+   "top": 116,
+   "width": 600,
+   "height": 170,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDeduction",
+   "left": 10,
+   "top": 294,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDeduction",
+   "left": 10,
+   "top": 312,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblCashAcc",
+   "left": 156,
+   "top": 294,
+   "width": 200,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboCashAcc",
+   "left": 156,
+   "top": 312,
+   "width": 200,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblPayDate",
+   "left": 362,
+   "top": 294,
+   "width": 120,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtPayDate",
+   "left": 362,
+   "top": 312,
+   "width": 120,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPay",
+   "left": 490,
+   "top": 310,
+   "width": 120,
+   "height": 26,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 404,
+   "width": 480,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 500,
+   "top": 404,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblAdvance",
+   "left": 10,
+   "top": 348,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtAdvance",
+   "left": 10,
+   "top": 366,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblAdvInfo",
+   "left": 156,
+   "top": 366,
+   "width": 454,
+   "height": 22,
+   "props": {}
+  }
+ ],
+ "name": "frmSalary"
+}

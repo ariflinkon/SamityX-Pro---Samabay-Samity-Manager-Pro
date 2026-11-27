@@ -1,0 +1,5 @@
+﻿FundID,FundCode,Name_bn,Name_en,Percent,MinPercent,MaxPercent,AccountCode,OnlyIfLending,IsActive,SortOrder
+F001,RESERVE,সংরক্ষিত তহবিল,Reserve fund,15,15,100,3201,0,1,1
+F002,BADLOAN,কু-ঋণ তহবিল,Bad/doubtful loan fund,10,10,100,3202,1,1,2
+F003,CDF,সমবায় উন্নয়ন তহবিল,Cooperative development fund,3,3,3,2201,0,1,3
+F004,OTHER,অন্যান্য তহবিল,Other funds (bye-laws),0,0,10,3203,0,1,4

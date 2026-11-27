@@ -1,0 +1,6 @@
+﻿ProductID,Code,Name_bn,Name_en,Method,RatePct,Frequency,MaxAmount,MaxTenure,ProcessingFeePct,PenaltyType,PenaltyValue,GraceDays,MinSavingsPct,GuarantorsRequired,IsActive,RateBasis,InsuranceFeePct,SavingsPerInst,LoanType
+LP001,GEN,সাধারণ ঋণ (মাসিক),General loan (monthly),Flat,12,Monthly,200000,24,1,PctOfOverdue,2,5,25,1,1,Annual,0,0,Cash
+LP002,BIZ,ব্যবসায়িক ঋণ (সাপ্তাহিক),Business loan (weekly),Flat,12,Weekly,100000,46,1,FlatPerInst,20,2,20,1,1,Annual,0,0,Cash
+LP003,DEC,ক্রমহ্রাসমান ঋণ (মাসিক),Declining-balance loan (monthly),Declining,14,Monthly,300000,36,1,PctOfOverdue,2,5,25,1,1,Annual,0,0,Cash
+LP901,DAY,দৈনিক কিস্তির স্বল্পমেয়াদি ঋণ,Short-term daily loan,Flat,10,Daily,50000,120,1,FlatPerInst,10,1,0,0,1,Term,1,0,Cash
+LP902,WKT,সাপ্তাহিক ঋণ (মেয়াদি হার),Weekly loan (term rate),Flat,10,Weekly,100000,52,1,FlatPerInst,20,2,0,1,1,Term,1,0,Cash

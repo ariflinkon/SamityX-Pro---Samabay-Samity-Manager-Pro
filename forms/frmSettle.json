@@ -1,0 +1,128 @@
+{
+ "width": 540,
+ "height": 476,
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 540,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblPreview",
+   "left": 10,
+   "top": 48,
+   "width": 520,
+   "height": 190,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblStatus",
+   "left": 10,
+   "top": 246,
+   "width": 160,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboStatus",
+   "left": 10,
+   "top": 264,
+   "width": 160,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDate",
+   "left": 176,
+   "top": 246,
+   "width": 120,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDate",
+   "left": 176,
+   "top": 264,
+   "width": 120,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblCashAcc",
+   "left": 302,
+   "top": 246,
+   "width": 228,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboCashAcc",
+   "left": 302,
+   "top": 264,
+   "width": 228,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblNote",
+   "left": 10,
+   "top": 294,
+   "width": 520,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtNote",
+   "left": 10,
+   "top": 312,
+   "width": 520,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 342,
+   "width": 520,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnSettle",
+   "left": 270,
+   "top": 410,
+   "width": 140,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 420,
+   "top": 410,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  }
+ ],
+ "name": "frmSettle"
+}

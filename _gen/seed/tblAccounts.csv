@@ -1,0 +1,57 @@
+﻿AccountID,AccountCode,Name_bn,Name_en,AccType,Group,SubGroup,ParentCode,IsCashOrBank,IsControl,OpeningDr,OpeningCr,IsSystem,IsActive
+A0001,1101,নগদ তহবিল,Cash in hand,Asset,CurrentAsset,Cash,,1,0,0,0,1,1
+A0002,1102,ব্যাংক হিসাব,Bank account,Asset,CurrentAsset,Bank,,1,0,0,0,1,1
+A0003,1103,বিকাশ হিসাব,bKash account,Asset,CurrentAsset,MobileBanking,,1,0,0,0,1,1
+A0004,1104,নগদ (মোবাইল ব্যাংকিং) হিসাব,Nagad account,Asset,CurrentAsset,MobileBanking,,1,0,0,0,1,1
+A0005,1105,রকেট হিসাব,Rocket account,Asset,CurrentAsset,MobileBanking,,1,0,0,0,1,1
+A0006,1201,সদস্যদের ঋণ,Loans to members,Asset,CurrentAsset,Loans,,0,1,0,0,1,1
+A0007,1202,ঋণের সার্ভিস চার্জ পাওনা,Loan service charge receivable,Asset,CurrentAsset,Receivable,,0,1,0,0,1,1
+A0008,1203,সার্ভিস চার্জ ও বিল পাওনা,Service charge / bills receivable,Asset,CurrentAsset,Receivable,,0,1,0,0,1,1
+A0009,1301,সংরক্ষিত তহবিলের বিনিয়োগ,Reserve fund investment,Asset,Investment,Investment,,0,0,0,0,1,1
+A0010,1401,আসবাবপত্র ও অফিস সরঞ্জাম,Furniture and office equipment,Asset,FixedAsset,FixedAsset,,0,0,0,0,0,1
+A0011,2101,সদস্যদের বাধ্যতামূলক সঞ্চয়,Members' compulsory savings,Liability,MemberDeposits,Savings,,0,1,0,0,1,1
+A0012,2102,সদস্যদের ঐচ্ছিক সঞ্চয়,Members' voluntary savings,Liability,MemberDeposits,Savings,,0,1,0,0,1,1
+A0013,2103,সদস্যদের স্থায়ী আমানত (FDR),Members' fixed deposits (FDR),Liability,MemberDeposits,Savings,,0,1,0,0,1,1
+A0014,2104,সদস্যদের মাসিক সঞ্চয় প্রকল্প (DPS),Members' DPS,Liability,MemberDeposits,Savings,,0,1,0,0,1,1
+A0015,2201,সমবায় উন্নয়ন তহবিল প্রদেয়,Cooperative development fund payable,Liability,CurrentLiability,Payable,,0,0,0,0,1,1
+A0016,2202,লভ্যাংশ প্রদেয়,Dividend payable,Liability,CurrentLiability,Payable,,0,0,0,0,1,1
+A0017,2301,অগ্রিম আদায়,Advance received,Liability,CurrentLiability,Payable,,0,0,0,0,1,1
+A0018,2401,বকেয়া খরচ প্রদেয়,Expenses payable,Liability,CurrentLiability,Payable,,0,0,0,0,0,1
+A0019,3101,শেয়ার মূলধন,Share capital,Equity,Capital,ShareCapital,,0,1,0,0,1,1
+A0020,3201,সংরক্ষিত তহবিল,Reserve fund,Equity,Funds,Funds,,0,0,0,0,1,1
+A0021,3202,কু-ঋণ তহবিল,Bad/doubtful loan fund,Equity,Funds,Funds,,0,0,0,0,1,1
+A0022,3203,অন্যান্য তহবিল,Other funds,Equity,Funds,Funds,,0,0,0,0,1,1
+A0023,3301,অবণ্টিত মুনাফা,Undistributed profit,Equity,Retained,Retained,,0,0,0,0,1,1
+A0024,3901,চলতি বছরের আয়-ব্যয় সারসংক্ষেপ,Current year income summary,Equity,Retained,Summary,,0,0,0,0,1,1
+A0025,4101,ভর্তি ফি,Admission fee,Income,OperatingIncome,Fees,,0,0,0,0,1,1
+A0026,4102,ঋণের সার্ভিস চার্জ আয়,Loan service charge income,Income,OperatingIncome,LoanIncome,,0,0,0,0,1,1
+A0027,4103,জরিমানা আয়,Penalty income,Income,OperatingIncome,LoanIncome,,0,0,0,0,1,1
+A0028,4104,সার্ভিস চার্জ আয়,Service charge income,Income,OperatingIncome,BillIncome,,0,0,0,0,1,1
+A0029,4105,পানির বিল আয়,Water charge income,Income,OperatingIncome,BillIncome,,0,0,0,0,0,1
+A0030,4106,নিরাপত্তা (প্রহরী) চার্জ আয়,Security/guard charge income,Income,OperatingIncome,BillIncome,,0,0,0,0,0,1
+A0031,4107,বিশেষ চাঁদা আয়,Special levy income,Income,OperatingIncome,BillIncome,,0,0,0,0,0,1
+A0032,4108,বিলম্ব ফি আয়,Late fee income,Income,OperatingIncome,BillIncome,,0,0,0,0,1,1
+A0033,4109,ব্যাংক সুদ আয়,Bank interest income,Income,OtherIncome,OtherIncome,,0,0,0,0,0,1
+A0034,4110,ঋণ প্রক্রিয়াকরণ ফি,Loan processing fee,Income,OperatingIncome,LoanIncome,,0,0,0,0,1,1
+A0035,4199,অন্যান্য আয়,Other income,Income,OtherIncome,OtherIncome,,0,0,0,0,1,1
+A0036,5101,বেতন ও ভাতা,Salaries and allowances,Expense,OperatingExpense,Staff,,0,0,0,0,1,1
+A0037,5102,"ইউটিলিটি (বিদ্যুৎ, পানি, গ্যাস)",Utilities,Expense,OperatingExpense,Office,,0,0,0,0,1,1
+A0038,5103,মেরামত ও রক্ষণাবেক্ষণ,Repairs and maintenance,Expense,OperatingExpense,Office,,0,0,0,0,1,1
+A0039,5104,অডিট ফি,Audit fee,Expense,OperatingExpense,Statutory,,0,0,0,0,1,1
+A0040,5105,অফিস খরচ,Office expenses,Expense,OperatingExpense,Office,,0,0,0,0,1,1
+A0041,5106,সঞ্চয়ের মুনাফা ব্যয়,Profit on members' savings,Expense,FinancialExpense,SavingsProfit,,0,0,0,0,1,1
+A0042,5107,মুদ্রণ ও স্টেশনারি,Printing and stationery,Expense,OperatingExpense,Office,,0,0,0,0,0,1
+A0043,5108,সভা খরচ,Meeting expenses,Expense,OperatingExpense,Office,,0,0,0,0,0,1
+A0044,5109,ব্যাংক চার্জ,Bank charges,Expense,FinancialExpense,Bank,,0,0,0,0,0,1
+A0045,5110,নিরাপত্তা ও পরিচ্ছন্নতা খরচ,Security and cleaning,Expense,OperatingExpense,Estate,,0,0,0,0,0,1
+A0046,5199,অন্যান্য ব্যয়,Other expenses,Expense,OperatingExpense,Other,,0,0,0,0,1,1
+A9001,1501,কর্মচারীদের অগ্রিম বেতন,Staff salary advances,Asset,CurrentAsset,Advance,,0,1,0,0,1,1
+A9002,2501,বীমা / কল্যাণ তহবিল,Insurance / welfare fund,Liability,MemberFunds,Insurance,,0,1,0,0,1,1
+A9003,3401,অংশীদারদের মূলধন,Partners' capital,Equity,Capital,PartnerCapital,,0,1,0,0,1,1
+A9004,3402,অংশীদারদের মুনাফা উত্তোলন,Partners' profit withdrawals,Equity,Capital,PartnerDrawings,,0,1,0,0,1,1
+A9005,4111,ফরম বিক্রি আয়,Form sale income,Income,OperatingIncome,Fees,,0,0,0,0,1,1
+A9006,4112,পাসবই বিক্রি আয়,Passbook sale income,Income,OperatingIncome,Fees,,0,0,0,0,1,1
+A9007,4113,সঞ্চয় ভাঙানো ফি,Savings break fee,Income,OperatingIncome,Fees,,0,0,0,0,1,1
+A9008,5111,অফিস ভাড়া,Office rent,Expense,OperatingExpense,Office,,0,0,0,0,0,1
+A9009,5112,আপ্যায়ন,Entertainment,Expense,OperatingExpense,Office,,0,0,0,0,0,1
+A9010,5113,বিদ্যুৎ বিল,Electricity bill,Expense,OperatingExpense,Office,,0,0,0,0,0,1

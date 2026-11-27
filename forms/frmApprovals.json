@@ -1,0 +1,137 @@
+{
+ "width": 720,
+ "height": 500,
+ "name": "frmApprovals",
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 720,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblHint",
+   "left": 10,
+   "top": 46,
+   "width": 700,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "ListBox",
+   "name": "lstItems",
+   "left": 10,
+   "top": 80,
+   "width": 700,
+   "height": 250,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblCashAcc",
+   "left": 10,
+   "top": 340,
+   "width": 220,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboCashAcc",
+   "left": 10,
+   "top": 358,
+   "width": 220,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDate",
+   "left": 236,
+   "top": 340,
+   "width": 120,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDate",
+   "left": 236,
+   "top": 358,
+   "width": 120,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblNote",
+   "left": 362,
+   "top": 340,
+   "width": 348,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtNote",
+   "left": 362,
+   "top": 358,
+   "width": 348,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnApprove",
+   "left": 10,
+   "top": 394,
+   "width": 150,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnReject",
+   "left": 166,
+   "top": 394,
+   "width": 150,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnLoanScreen",
+   "left": 322,
+   "top": 394,
+   "width": 200,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 430,
+   "width": 700,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 600,
+   "top": 460,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  }
+ ]
+}

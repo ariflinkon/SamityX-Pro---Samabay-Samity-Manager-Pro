@@ -1,0 +1,4229 @@
+{
+ "product": {
+  "name": "SamityX Pro",
+  "code": "SAMITIPRO",
+  "keyPrefix": "SMT",
+  "version": "1.12.0",
+  "schemaVersion": 3,
+  "fileName": "SamityX Pro",
+  "serverUrl": "https://license.geckox.net",
+  "orgLabel_bn": "সমিতি",
+  "orgLabel_en": "Society",
+  "notes": "Cooperative society management (COLONY / TRADER). Licensed via the GeckoX License Dashboard.",
+  "backupPrefix": "SamityX Pro - Backup",
+  "outDirs": {
+   "dev": "Dev",
+   "demo": "Demo",
+   "release": "Release\\v{version}"
+  },
+  "loginMode": "PIN",
+  "kioskMode": true,
+  "theme": {
+   "primary": "0F766E",
+   "accent": "D4A017",
+   "navy": "0B5D57",
+   "navy2": "0F766E",
+   "bg": "F4F7F5",
+   "surface": "FFFFFF",
+   "soft": "EAF2EE",
+   "border": "C9D6CF",
+   "line": "E2E8E4",
+   "text": "1F2937",
+   "ok": "16A34A",
+   "warn": "EA580C",
+   "err": "DC2626",
+   "muted": "6B7280"
+  }
+ },
+ "schemaVersion": 3,
+ "sheets": [
+  {
+   "codeName": "shHome",
+   "tab": "হোম",
+   "kind": "ui",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "shLicense",
+   "tab": "লাইসেন্স",
+   "kind": "ui",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "shGuide",
+   "tab": "সহায়িকা",
+   "kind": "ui",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsMembers",
+   "tab": "সদস্য",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsUnits",
+   "tab": "ইউনিট",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsShares",
+   "tab": "শেয়ার",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsSavings",
+   "tab": "সঞ্চয়",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsLoans",
+   "tab": "ঋণ",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsBills",
+   "tab": "বিল",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsReceipts",
+   "tab": "রসিদ",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsLedger",
+   "tab": "হিসাব",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsAdmin",
+   "tab": "প্রশাসন",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsPartners",
+   "tab": "অংশীদার",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "dsField",
+   "tab": "মাঠকর্ম",
+   "kind": "data",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "rptReceipt",
+   "tab": "রসিদ-প্রিন্ট",
+   "kind": "report",
+   "visibility": "hidden"
+  },
+  {
+   "codeName": "rptCollect",
+   "tab": "আদায়-শিট",
+   "kind": "report",
+   "visibility": "hidden"
+  },
+  {
+   "codeName": "cfSettings",
+   "tab": "সেটিংস",
+   "kind": "config",
+   "visibility": "visible"
+  },
+  {
+   "codeName": "syLang",
+   "tab": "Lang",
+   "kind": "system",
+   "visibility": "veryhidden"
+  },
+  {
+   "codeName": "syUsers",
+   "tab": "Users",
+   "kind": "system",
+   "visibility": "veryhidden"
+  },
+  {
+   "codeName": "syAudit",
+   "tab": "Audit",
+   "kind": "system",
+   "visibility": "veryhidden"
+  },
+  {
+   "codeName": "syLic",
+   "tab": "Lic",
+   "kind": "system",
+   "visibility": "veryhidden"
+  },
+  {
+   "codeName": "rptRecovery",
+   "tab": "রিকভারি-কোড",
+   "kind": "report",
+   "visibility": "hidden"
+  },
+  {
+   "codeName": "rptReport",
+   "tab": "রিপোর্ট",
+   "kind": "report",
+   "visibility": "hidden"
+  }
+ ],
+ "tables": [
+  {
+   "name": "tblSettings",
+   "sheet": "cfSettings",
+   "idPrefix": "SET",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "SettingID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Key",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Value",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "ValueType",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "Section",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "SortOrder",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "AdminOnly",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblLists",
+   "sheet": "cfSettings",
+   "idPrefix": "LST",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ListID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "ListName",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "Code",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "bn",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "en",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "SortOrder",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblSeq",
+   "sheet": "cfSettings",
+   "idPrefix": null,
+   "idWidth": 0,
+   "audit": false,
+   "columns": [
+    {
+     "name": "SeqKey",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "Prefix",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "Width",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "LastValue",
+     "type": "I",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "name": "tblLang",
+   "sheet": "syLang",
+   "idPrefix": null,
+   "idWidth": 0,
+   "audit": false,
+   "columns": [
+    {
+     "name": "Key",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "bn",
+     "type": "T",
+     "width": 50
+    },
+    {
+     "name": "en",
+     "type": "T",
+     "width": 50
+    }
+   ]
+  },
+  {
+   "name": "tblUsers",
+   "sheet": "syUsers",
+   "idPrefix": "USR",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "UserID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "UserName",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "FullName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Role",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "PwdHash",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Salt",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Iterations",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "MustChange",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "RecoveryHash",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "RecoverySalt",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "FailedCount",
+     "type": "I",
+     "width": 7
+    },
+    {
+     "name": "LockedUntil",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "LastLogin",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "StaffID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "AreaID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Language",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblAudit",
+   "sheet": "syAudit",
+   "idPrefix": "AU",
+   "idWidth": 8,
+   "audit": true,
+   "columns": [
+    {
+     "name": "AuditID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "At",
+     "type": "DT",
+     "width": 17
+    },
+    {
+     "name": "UserName",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "Action",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "Entity",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "EntityID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Details",
+     "type": "T",
+     "width": 50
+    },
+    {
+     "name": "Machine",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "PrevHash",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "RowHash",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblMembers",
+   "sheet": "dsMembers",
+   "idPrefix": "M",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberNo",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "NameBn",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "NameEn",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "FatherOrHusband",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "MotherName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Gender",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "DOB",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "AltMobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "PresentAddress",
+     "type": "T",
+     "width": 28
+    },
+    {
+     "name": "PermanentAddress",
+     "type": "T",
+     "width": 28
+    },
+    {
+     "name": "UnitID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "AreaID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Occupation",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "BusinessName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "AdmissionDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "AdmissionResolutionNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "NomineeName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "NomineeRelation",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "NomineeNID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "NomineeSharePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "PhotoPath",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "StatusDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "StatusNote",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "District",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "Upazila",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "MemberType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "SignaturePath",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "NIDImagePath",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "RefMemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "RefStaffID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PassbookNo",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "ApprovedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblUnits",
+   "sheet": "dsUnits",
+   "idPrefix": "U",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "UnitID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "UnitType",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "UnitNo",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "BlockRoadMarket",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "SizeSft",
+     "type": "N",
+     "width": 9
+    },
+    {
+     "name": "OwnerMemberID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "OccupantName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "OccupantMobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "MonthlyCharge",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblShareTxn",
+   "sheet": "dsShares",
+   "idPrefix": "SH",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ShareTxnID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "TxnDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "TxnType",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Qty",
+     "type": "I",
+     "width": 7
+    },
+    {
+     "name": "Rate",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "CertificateNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "ToMemberID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "ReceiptID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblSavingsAcc",
+   "sheet": "dsSavings",
+   "idPrefix": "SA",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "SavAccID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "AccountNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Product",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "OpenDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "MonthlyAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "TenureMonths",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "ProfitRatePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "MaturityDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "LienAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "LienLoanID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CloseDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Frequency",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "InstAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "ProfitMode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ApprovalStatus",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ApprovedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblSavingsTxn",
+   "sheet": "dsSavings",
+   "idPrefix": "ST",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "SavTxnID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "TxnDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "SavAccID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "TxnType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "ReceiptID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblLoanProducts",
+   "sheet": "dsLoans",
+   "idPrefix": "LP",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ProductID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Code",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Name_en",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "Method",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "RatePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "Frequency",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MaxAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "MaxTenure",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "ProcessingFeePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "PenaltyType",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "PenaltyValue",
+     "type": "N",
+     "width": 9
+    },
+    {
+     "name": "GraceDays",
+     "type": "I",
+     "width": 7
+    },
+    {
+     "name": "MinSavingsPct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "GuarantorsRequired",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "RateBasis",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "InsuranceFeePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "SavingsPerInst",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "LoanType",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblLoans",
+   "sheet": "dsLoans",
+   "idPrefix": "L",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "LoanNo",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ProductID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ApplyDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "AppliedAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "ApprovedAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "ResolutionNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "ApproveDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "DisburseDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "DisbursedAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Method",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "RatePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "Frequency",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Installments",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "InstallmentAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "FirstDueDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "ProcessingFee",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "Purpose",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "CloseDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "ParentLoanID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "WriteOffDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "WriteOffResolution",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "RateBasis",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "CollectDays",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "WeekDay",
+     "type": "T",
+     "width": 5
+    },
+    {
+     "name": "MonthDay",
+     "type": "I",
+     "width": 5
+    },
+    {
+     "name": "InsuranceFee",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "SavingsPerInst",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "FeePaid",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "LoanType",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ProductDetails",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "MortgageDetails",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "ApprovedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "EndDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblLoanSchedule",
+   "sheet": "dsLoans",
+   "idPrefix": "LS",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "SchedID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "InstNo",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "DueDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "PrincipalDue",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "ServiceChargeDue",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "PaidPrincipal",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "PaidSC",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "PaidPenalty",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "PaidDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "SavingsDue",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "PaidSavings",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblGuarantors",
+   "sheet": "dsLoans",
+   "idPrefix": "G",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "GuarantorID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "GuarantorMemberID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Name",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "Relation",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "Address",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "GuarantorNo",
+     "type": "I",
+     "width": 5
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblLoanReferences",
+   "sheet": "dsLoans",
+   "idPrefix": "LR",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "RefID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "RefNo",
+     "type": "I",
+     "width": 5
+    },
+    {
+     "name": "Name",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "Address",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblBillHeads",
+   "sheet": "dsBills",
+   "idPrefix": "BH",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "HeadID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Code",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Name_en",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "IncomeAccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "DefaultAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "BasisType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Recurring",
+     "type": "B",
+     "width": 8
+    },
+    {
+     "name": "LateFeeType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "LateFeeValue",
+     "type": "N",
+     "width": 9
+    },
+    {
+     "name": "DueDay",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblBills",
+   "sheet": "dsBills",
+   "idPrefix": "B",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "BillID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "BillNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "BillMonth",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "UnitID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "HeadID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "DueDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "PaidAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "LateFee",
+     "type": "M",
+     "width": 9
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblReceipts",
+   "sheet": "dsReceipts",
+   "idPrefix": "R",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ReceiptID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "ReceiptNo",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "ReceiptDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PayerName",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "TotalAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "PayMode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "TrxRef",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "CashBankAccount",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CollectedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "AreaID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblReceiptLines",
+   "sheet": "dsReceipts",
+   "idPrefix": "RL",
+   "idWidth": 8,
+   "audit": true,
+   "columns": [
+    {
+     "name": "LineID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "ReceiptID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "LineType",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "RefID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblAccounts",
+   "sheet": "dsLedger",
+   "idPrefix": "A",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "AccountID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "Name_en",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "AccType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Group",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "SubGroup",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "ParentCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "IsCashOrBank",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "IsControl",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "OpeningDr",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "OpeningCr",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "IsSystem",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblVouchers",
+   "sheet": "dsLedger",
+   "idPrefix": "V",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "VoucherNo",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "VoucherDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "VoucherType",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Narration",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "SourceModule",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "SourceID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "TotalDebit",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "TotalCredit",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "ReversalOf",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "IsPosted",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblVoucherLines",
+   "sheet": "dsLedger",
+   "idPrefix": "VL",
+   "idWidth": 8,
+   "audit": true,
+   "columns": [
+    {
+     "name": "VLineID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "VoucherDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "SubLedgerType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "SubLedgerID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Debit",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Credit",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "LineNarration",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "ClearedDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblYearEnd",
+   "sheet": "dsLedger",
+   "idPrefix": "YE",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "YearEndID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "FY",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "FYStart",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "FYEnd",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "TotalIncome",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "TotalExpense",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "NetProfit",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "PriorLoss",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "LossOffset",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Reserve",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "BadLoan",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "CDF",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "OtherFunds",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Dividend",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Undistributed",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Weighted",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "AGMResolutionNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ClosingVoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "AppropVoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "PostedDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblDividends",
+   "sheet": "dsShares",
+   "idPrefix": "DV",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "DivID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "YearEndID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "FY",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ShareWeight",
+     "type": "N",
+     "width": 10
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "PayMode",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "PaidDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblStaff",
+   "sheet": "dsAdmin",
+   "idPrefix": "S",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "StaffID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "NameBn",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "NameEn",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Designation",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "JoinDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "BasicSalary",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "Allowance",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "IsCollector",
+     "type": "B",
+     "width": 8
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblSalary",
+   "sheet": "dsAdmin",
+   "idPrefix": "PY",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PayID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PayMonth",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "StaffID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Basic",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "Allowance",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "Deduction",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "NetPay",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "PaidDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "AdvanceDeduct",
+     "type": "M",
+     "width": 10
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblCommittee",
+   "sheet": "dsAdmin",
+   "idPrefix": "C",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "CommitteeID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Post",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "TermStart",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "TermEnd",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblMeetings",
+   "sheet": "dsAdmin",
+   "idPrefix": "MT",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "MeetingID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "MeetingType",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "MeetingNo",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "MeetingDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Venue",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "Agenda",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "ChairMemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Attendance",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "MinutesNote",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblResolutions",
+   "sheet": "dsAdmin",
+   "idPrefix": "RS",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ResolutionID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ResolutionNo",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "MeetingID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ResDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Subject",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "ResolutionText",
+     "type": "T",
+     "width": 40
+    },
+    {
+     "name": "RefModule",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "RefID",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblAreas",
+   "sheet": "dsAdmin",
+   "idPrefix": "AR",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "AreaID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "AreaName",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "Market",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "CollectorStaffID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CollectionDay",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "Frequency",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblFunds",
+   "sheet": "cfSettings",
+   "idPrefix": "F",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "FundID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "FundCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "Name_en",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "Percent",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "MinPercent",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "MaxPercent",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "OnlyIfLending",
+     "type": "B",
+     "width": 8
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "SortOrder",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblHolidays",
+   "sheet": "cfSettings",
+   "idPrefix": "H",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "HolidayID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "HolidayDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Name",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPeriods",
+   "sheet": "cfSettings",
+   "idPrefix": "PR",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PeriodID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "PeriodKey",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "IsLocked",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "LockedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "LockedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblAccountMap",
+   "sheet": "cfSettings",
+   "idPrefix": "AM",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "MapID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "MapKey",
+     "type": "T",
+     "width": 18
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPartners",
+   "sheet": "dsPartners",
+   "idPrefix": "PT",
+   "idWidth": 3,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PartnerID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "Name_en",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "ProfitSharePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "JoinDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "SortOrder",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPartnerTxn",
+   "sheet": "dsPartners",
+   "idPrefix": "PX",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PTxnID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "TxnDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "PartnerID",
+     "type": "T",
+     "width": 6
+    },
+    {
+     "name": "TxnType",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "CashAccount",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblFundAdjust",
+   "sheet": "dsLoans",
+   "idPrefix": "FA",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "AdjID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "AdjDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Principal",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Reason",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblNominees",
+   "sheet": "dsMembers",
+   "idPrefix": "NM",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "NomineeID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Name",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "Relation",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "DOB",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "SharePct",
+     "type": "P",
+     "width": 8
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPassbooks",
+   "sheet": "dsMembers",
+   "idPrefix": "PB",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PassbookID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PassbookNo",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "IssueDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Fee",
+     "type": "M",
+     "width": 9
+    },
+    {
+     "name": "ReceiptID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblWithdrawReq",
+   "sheet": "dsSavings",
+   "idPrefix": "WR",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "ReqID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "ReqDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "SavAccID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ApprovedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblStaffAdvance",
+   "sheet": "dsAdmin",
+   "idPrefix": "SV",
+   "idWidth": 5,
+   "audit": true,
+   "columns": [
+    {
+     "name": "AdvID",
+     "type": "T",
+     "width": 8
+    },
+    {
+     "name": "AdvDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "StaffID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "CashAccount",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "VoucherID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblOfficerHistory",
+   "sheet": "dsField",
+   "idPrefix": "OH",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "OHistID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "FromOfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ToOfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ChangeDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblFollowUp",
+   "sheet": "dsField",
+   "idPrefix": "FU",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "FollowID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "FollowDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "LoanID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "DaysLate",
+     "type": "I",
+     "width": 7
+    },
+    {
+     "name": "AmountDue",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "PromiseDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "PromiseAmount",
+     "type": "M",
+     "width": 11
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblTargets",
+   "sheet": "dsField",
+   "idPrefix": "TG",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "TargetID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PeriodType",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "FromDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "ToDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "TargetAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "TargetMembers",
+     "type": "I",
+     "width": 8
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblRecoveryPeriods",
+   "sheet": "dsField",
+   "idPrefix": "RP",
+   "idWidth": 4,
+   "audit": true,
+   "columns": [
+    {
+     "name": "RecPeriodID",
+     "type": "T",
+     "width": 7
+    },
+    {
+     "name": "Title",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "FromDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "ToDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "TargetAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "IsActive",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblSurveyLog",
+   "sheet": "dsField",
+   "idPrefix": "SL",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "SurveyID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "SurveyDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Visited",
+     "type": "B",
+     "width": 7
+    },
+    {
+     "name": "Finding",
+     "type": "T",
+     "width": 30
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+﻿HeadID,Code,Name_bn,Name_en,IncomeAccountCode,DefaultAmount,BasisType,Recurring,LateFeeType,LateFeeValue,DueDay,IsActive
+BH001,SVC,মাসিক সার্ভিস চার্জ,Monthly service charge,4104,0,UnitCharge,1,Flat,50,10,1
+BH002,WATER,পানির বিল,Water charge,4105,300,Fixed,1,None,0,10,1
+BH003,GUARD,নিরাপত্তা (প্রহরী) চার্জ,Security/guard charge,4106,200,Fixed,1,None,0,10,1
+BH004,LEVY,বিশেষ চাঁদা,Special levy,4107,0,Fixed,0,None,0,15,1

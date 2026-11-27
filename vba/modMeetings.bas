@@ -1,0 +1,93 @@
+Attribute VB_Name = "modMeetings"
+'===============================================================================
+' modMeetings - managing committee, meetings (committee / AGM / special) and the
+' resolution book. Resolution numbers are referenced by loan approvals, share
+' transfers, write-offs and the year-end profit distribution.
+'===============================================================================
+Option Explicit
+
+Public Function Cmt_Save(ByVal rec As Object, Optional ByVal id As String = "") As String
+    Dim ch As String
+    If Not Lic_CanWrite() Then Err.Raise vbObjectError + 2900, , T("post.err.licence")
+    If Data_GetRecord("tblMembers", NzStr(rec("MemberID"))) Is Nothing Then Err.Raise vbObjectError + 2901, , T("mem.err.notfound")
+    If Not IsDateValue(rec("TermStart")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
+    If IsDateValue(rec("TermEnd")) Then
+        If CDate(rec("TermEnd")) < CDate(rec("TermStart")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
+    End If
+    If LenB(NzStr(rec("IsActive"))) = 0 Then rec("IsActive") = 1
+    If LenB(id) = 0 Then
+        id = Data_Add("tblCommittee", rec)
+        Audit_Log "CREATE", "Committee", id, NzStr(rec("Post")) & " " & NzStr(rec("MemberID"))
+    Else
+        ch = Data_Update("tblCommittee", id, rec)
+        If LenB(ch) > 0 Then Audit_Log "EDIT", "Committee", id, ch
+    End If
+    Cmt_Save = id
+End Function
+
+Public Function Mtg_Save(ByVal rec As Object, Optional ByVal id As String = "") As String
+    Dim ch As String
+    If Not Lic_CanWrite() Then Err.Raise vbObjectError + 2900, , T("post.err.licence")
+    If Not IsDateValue(rec("MeetingDate")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
+    If LenB(NzStr(rec("MeetingType"))) = 0 Then rec("MeetingType") = "Committee"
+    If LenB(id) = 0 Then
+        If LenB(NzStr(rec("MeetingNo"))) = 0 Then rec("MeetingNo") = Seq_NextAuto("DOC.Meeting." & FYLabel(CDate(rec("MeetingDate"))), "M-" & FYLabel(CDate(rec("MeetingDate"))) & "-", 3)
+        id = Data_Add("tblMeetings", rec)
+        Audit_Log "CREATE", "Meeting", id, NzStr(rec("MeetingNo"))
+    Else
+        ch = Data_Update("tblMeetings", id, rec)
+        If LenB(ch) > 0 Then Audit_Log "EDIT", "Meeting", id, ch
+    End If
+    Mtg_Save = id
+End Function
+
+' Resolution numbers are unique; returns ResolutionID.
+Public Function Res_Save(ByVal rec As Object, Optional ByVal id As String = "") As String
+    Dim ch As String, r As Long
+    If Not Lic_CanWrite() Then Err.Raise vbObjectError + 2900, , T("post.err.licence")
+    rec("ResolutionNo") = Trim$(NzStr(rec("ResolutionNo")))
+    If LenB(rec("ResolutionNo")) = 0 Then Err.Raise vbObjectError + 2903, , T("shr.err.resolution")
+    If Not IsDateValue(rec("ResDate")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
+    r = Data_FindRow("tblResolutions", "ResolutionNo", rec("ResolutionNo"))
+    If r > 0 Then
+        If NzStr(Data_Lo("tblResolutions").DataBodyRange.Cells(r, 1).Value2) <> id Then Err.Raise vbObjectError + 2904, , T("res.err.dup")
+    End If
+    If LenB(id) = 0 Then
+        id = Data_Add("tblResolutions", rec)
+        Audit_Log "CREATE", "Resolution", id, NzStr(rec("ResolutionNo"))
+    Else
+        ch = Data_Update("tblResolutions", id, rec)
+        If LenB(ch) > 0 Then Audit_Log "EDIT", "Resolution", id, ch
+    End If
+    Res_Save = id
+End Function
+
+Public Function Res_Exists(ByVal resolutionNo As String) As Boolean
+    Res_Exists = (Data_FindRow("tblResolutions", "ResolutionNo", Trim$(resolutionNo)) > 0)
+End Function
+
+' Current committee: 0-based 2D (CommitteeID, post label, member name, term)
+Public Function Cmt_Current(ByVal asOf As Date) As Variant
+    Dim a As Variant, i As Long, n As Long, r() As Variant, te As Variant
+    a = Data_Select("tblCommittee", "IsActive", 1)
+    If IsEmpty(a) Then a = Data_Select("tblCommittee", "IsActive", "1")
+    If IsEmpty(a) Then Exit Function
+    ReDim r(0 To UBound(a, 1) - 1, 0 To 3)
+    For i = 1 To UBound(a, 1)
+        te = a(i, Data_Col("tblCommittee", "TermEnd"))
+        If NzNum(te) = 0 Or NzNum(te) >= CDbl(asOf) Then
+            r(n, 0) = NzStr(a(i, 1))
+            r(n, 1) = ListLabel("CommitteePost", NzStr(a(i, Data_Col("tblCommittee", "Post"))))
+            r(n, 2) = Mem_Name(NzStr(a(i, Data_Col("tblCommittee", "MemberID"))))
+            r(n, 3) = FmtDate(a(i, Data_Col("tblCommittee", "TermStart"))) & " - " & FmtDate(te)
+            n = n + 1
+        End If
+    Next i
+    If n = 0 Then Exit Function
+    Dim o() As Variant, j As Long
+    ReDim o(0 To n - 1, 0 To 3)
+    For i = 0 To n - 1
+        For j = 0 To 3: o(i, j) = r(i, j): Next j
+    Next i
+    Cmt_Current = o
+End Function

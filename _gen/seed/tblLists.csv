@@ -1,0 +1,142 @@
+﻿ListID,ListName,Code,bn,en,SortOrder,IsActive
+LST0001,Language,bn,বাংলা,Bangla,1,1
+LST0002,Language,en,English,English,2,1
+LST0003,Role,Admin,অ্যাডমিন,Admin,1,1
+LST0004,Role,Accountant,হিসাবরক্ষক,Accountant,2,1
+LST0005,Role,Collector,আদায়কারী,Collector,3,1
+LST0006,Role,Viewer,দর্শক,Viewer,4,1
+LST0007,WeekDay,Sat,শনিবার,Saturday,1,1
+LST0008,WeekDay,Sun,রবিবার,Sunday,2,1
+LST0009,WeekDay,Mon,সোমবার,Monday,3,1
+LST0010,WeekDay,Tue,মঙ্গলবার,Tuesday,4,1
+LST0011,WeekDay,Wed,বুধবার,Wednesday,5,1
+LST0012,WeekDay,Thu,বৃহস্পতিবার,Thursday,6,1
+LST0013,WeekDay,Fri,শুক্রবার,Friday,7,1
+LST0014,WeekDay,None,নেই,None,8,1
+LST0015,Month,1,জানুয়ারি,January,1,1
+LST0016,Month,2,ফেব্রুয়ারি,February,2,1
+LST0017,Month,3,মার্চ,March,3,1
+LST0018,Month,4,এপ্রিল,April,4,1
+LST0019,Month,5,মে,May,5,1
+LST0020,Month,6,জুন,June,6,1
+LST0021,Month,7,জুলাই,July,7,1
+LST0022,Month,8,আগস্ট,August,8,1
+LST0023,Month,9,সেপ্টেম্বর,September,9,1
+LST0024,Month,10,অক্টোবর,October,10,1
+LST0025,Month,11,নভেম্বর,November,11,1
+LST0026,Month,12,ডিসেম্বর,December,12,1
+LST0027,AccType,Asset,সম্পদ,Asset,1,1
+LST0028,AccType,Liability,দায়,Liability,2,1
+LST0029,AccType,Equity,মূলধন ও তহবিল,Equity & funds,3,1
+LST0030,AccType,Income,আয়,Income,4,1
+LST0031,AccType,Expense,ব্যয়,Expense,5,1
+LST0032,BasisType,UnitCharge,ইউনিটের মাসিক চার্জ,Unit's monthly charge,1,1
+LST0033,BasisType,Fixed,নির্দিষ্ট টাকা,Fixed amount,2,1
+LST0034,BasisType,PerSft,প্রতি বর্গফুট,Per square foot,3,1
+LST0035,CommitteePost,President,সভাপতি,President,1,1
+LST0036,CommitteePost,VicePresident,সহ-সভাপতি,Vice-president,2,1
+LST0037,CommitteePost,Secretary,সম্পাদক,Secretary,3,1
+LST0038,CommitteePost,Treasurer,কোষাধ্যক্ষ,Treasurer,4,1
+LST0039,CommitteePost,Member,সদস্য,Member,5,1
+LST0040,Frequency,Monthly,মাসিক,Monthly,1,1
+LST0041,Frequency,Weekly,সাপ্তাহিক,Weekly,2,1
+LST0042,Frequency,Daily,দৈনিক,Daily,3,1
+LST0043,Gender,M,পুরুষ,Male,1,1
+LST0044,Gender,F,নারী,Female,2,1
+LST0045,Gender,O,অন্যান্য,Other,3,1
+LST0046,LateFeeType,None,নেই,None,1,1
+LST0047,LateFeeType,Flat,নির্দিষ্ট টাকা,Fixed amount,2,1
+LST0048,LateFeeType,Pct,শতাংশ,Percent,3,1
+LST0049,LoanMethod,Flat,ফ্ল্যাট,Flat,1,1
+LST0050,LoanMethod,Declining,ক্রমহ্রাসমান,Declining balance,2,1
+LST0051,LoanStatus,Applied,আবেদিত,Applied,1,1
+LST0052,LoanStatus,Approved,অনুমোদিত,Approved,2,1
+LST0053,LoanStatus,Active,চলমান,Active,3,1
+LST0054,LoanStatus,Closed,পরিশোধিত,Closed,4,1
+LST0055,LoanStatus,Rescheduled,পুনঃতফসিলকৃত,Rescheduled,5,1
+LST0056,LoanStatus,WrittenOff,অবলোপনকৃত,Written off,6,1
+LST0057,LoanStatus,Rejected,প্রত্যাখ্যাত,Rejected,7,1
+LST9001,LoanStatus,DeathAdjusted,মৃত্যুজনিত সমন্বয়,Settled from fund (death),8,1
+LST0058,MeetingType,Committee,ব্যবস্থাপনা কমিটির সভা,Committee meeting,1,1
+LST0059,MeetingType,AGM,বার্ষিক সাধারণ সভা,Annual general meeting,2,1
+LST0060,MeetingType,Special,বিশেষ সাধারণ সভা,Special general meeting,3,1
+LST0061,MemberStatus,Active,সক্রিয়,Active,1,1
+LST9002,MemberStatus,Pending,অনুমোদনের অপেক্ষায়,Pending approval,2,1
+LST0062,MemberStatus,Inactive,নিষ্ক্রিয়,Inactive,3,1
+LST0063,MemberStatus,Resigned,পদত্যাগী,Resigned,4,1
+LST0064,MemberStatus,Expelled,বহিষ্কৃত,Expelled,5,1
+LST0065,MemberStatus,Deceased,মৃত,Deceased,6,1
+LST0066,PayMode,Cash,নগদ টাকা,Cash,1,1
+LST0067,PayMode,bKash,বিকাশ,bKash,2,1
+LST0068,PayMode,Nagad,নগদ (মোবাইল),Nagad,3,1
+LST0069,PayMode,Rocket,রকেট,Rocket,4,1
+LST0070,PayMode,Bank,ব্যাংক,Bank,5,1
+LST0071,PenaltyType,None,নেই,None,1,1
+LST0072,PenaltyType,FlatPerInst,প্রতি কিস্তিতে নির্দিষ্ট টাকা,Fixed per late instalment,2,1
+LST0073,PenaltyType,PctOfOverdue,বকেয়ার শতাংশ,Percent of overdue,3,1
+LST0074,ProfitBasis,MIN,মাসিক সর্বনিম্ন স্থিতি,Monthly minimum balance,1,1
+LST0075,ProfitBasis,AVG,গড় স্থিতি,Average balance,2,1
+LST0076,ReceiptFormat,A5,A5 কাগজ,A5 paper,1,1
+LST0077,ReceiptFormat,80MM,৮০ মিমি থার্মাল,80 mm thermal,2,1
+LST0078,Relation,Spouse,স্বামী/স্ত্রী,Spouse,1,1
+LST0079,Relation,Son,পুত্র,Son,2,1
+LST0080,Relation,Daughter,কন্যা,Daughter,3,1
+LST0081,Relation,Father,পিতা,Father,4,1
+LST0082,Relation,Mother,মাতা,Mother,5,1
+LST0083,Relation,Brother,ভাই,Brother,6,1
+LST0084,Relation,Sister,বোন,Sister,7,1
+LST0085,Relation,Other,অন্যান্য,Other,8,1
+LST0086,SavingsProduct,Compulsory,বাধ্যতামূলক সঞ্চয়,Compulsory savings,1,1
+LST0087,SavingsProduct,Voluntary,ঐচ্ছিক সঞ্চয়,Voluntary savings,2,1
+LST0088,SavingsProduct,FDR,স্থায়ী আমানত,Fixed deposit,3,1
+LST0089,SavingsProduct,DPS,মাসিক সঞ্চয় প্রকল্প,DPS,4,1
+LST0090,SocietyType,COLONY,আবাসিক/কলোনি সমিতি,Housing/colony society,1,1
+LST0091,SocietyType,TRADER,ক্ষুদ্র ব্যবসায়ী সমিতি,Small-trader society,2,1
+LST9003,SocietyType,MFI,ক্ষুদ্রঋণ / অংশীদারি সমিতি,Micro-credit / partnership samity,3,1
+LST0092,StaffStatus,Active,কর্মরত,Active,1,1
+LST0093,StaffStatus,Left,অব্যাহতি,Left,2,1
+LST9004,AllocMethod,InterestFirst,"আগে সুদ, পরে আসল","Interest first, then principal",1,1
+LST9005,AllocMethod,Ratio,কিস্তির অনুপাতে,In the instalment ratio,2,1
+LST9006,RateBasis,Annual,বার্ষিক হার,Yearly rate,1,1
+LST9007,RateBasis,Term,পুরো মেয়াদে হার (ফ্ল্যাট),Rate for the whole term (flat),2,1
+LST9008,PartnerTxnType,Invest,মূলধন বিনিয়োগ,Capital investment,1,1
+LST9009,PartnerTxnType,WithdrawProfit,মুনাফা উত্তোলন,Profit withdrawal,2,1
+LST9010,PartnerTxnType,WithdrawCapital,মূলধন উত্তোলন,Capital withdrawal,3,1
+LST9011,ProfitMode,Maturity,মেয়াদ শেষে,At maturity,1,1
+LST9012,ProfitMode,Monthly,মাসিক,Monthly,2,1
+LST9028,ProfitMode,Quarterly,ত্রৈমাসিক (প্রতি ৩ মাসে),Quarterly (every 3 months),3,1
+LST9029,FdrTenure,3,৩ মাস,3 months,1,1
+LST9030,FdrTenure,6,৬ মাস,6 months,2,1
+LST9031,FdrTenure,12,১ বছর (১২ মাস),1 year (12 months),3,1
+LST9032,FdrTenure,24,২ বছর (২৪ মাস),2 years (24 months),4,1
+LST9033,FdrTenure,36,৩ বছর (৩৬ মাস),3 years (36 months),5,1
+LST9034,FdrTenure,48,৪ বছর (৪৮ মাস),4 years (48 months),6,1
+LST9035,FdrTenure,60,৫ বছর (৬০ মাস),5 years (60 months),7,1
+LST9036,FdrTenure,72,৬ বছর (৭২ মাস),6 years (72 months),8,1
+LST9037,FdrTenure,84,৭ বছর (৮৪ মাস),7 years (84 months),9,1
+LST9038,FdrTenure,96,৮ বছর (৯৬ মাস),8 years (96 months),10,1
+LST9039,FdrTenure,108,৯ বছর (১০৮ মাস),9 years (108 months),11,1
+LST9040,FdrTenure,120,১০ বছর (১২০ মাস),10 years (120 months),12,1
+LST9041,SavStatus,Active,চলমান,Running,1,1
+LST9042,SavStatus,Pending,অনুমোদনের অপেক্ষায়,Pending approval,2,1
+LST9043,SavStatus,Matured,মেয়াদপূর্ণ (নগদায়ন বাকি),Matured (to encash),3,1
+LST9044,SavStatus,Closed,বন্ধ,Closed,4,1
+LST9013,LoanType,Cash,নগদ ঋণ,Cash loan,1,1
+LST9014,LoanType,Product,পণ্য ঋণ,Product loan,2,1
+LST9015,MemberType,General,সাধারণ,General,1,1
+LST9016,MemberType,Saver,শুধু সঞ্চয়,Savings only,2,1
+LST9017,MemberType,Borrower,ঋণগ্রহীতা,Borrower,3,1
+LST9018,FollowStatus,Open,খোলা,Open,1,1
+LST9019,FollowStatus,Promised,প্রতিশ্রুতি,Promised,2,1
+LST9020,FollowStatus,Paid,আদায় হয়েছে,Paid,3,1
+LST9021,FollowStatus,Closed,বন্ধ,Closed,4,1
+LST9022,ApprovalStatus,Pending,অপেক্ষমাণ,Pending,1,1
+LST9023,ApprovalStatus,Approved,অনুমোদিত,Approved,2,1
+LST9024,ApprovalStatus,Rejected,প্রত্যাখ্যাত,Rejected,3,1
+LST9025,ApprovalStatus,Paid,পরিশোধিত,Paid,4,1
+LST9026,FundAdjReason,Death,মৃত্যু,Death,1,1
+LST9027,FundAdjReason,Other,অন্যান্য,Other,2,1
+LST0094,UnitType,Flat,ফ্ল্যাট,Flat,1,1
+LST0095,UnitType,Plot,প্লট,Plot,2,1
+LST0096,UnitType,House,বাড়ি,House,3,1
+LST0097,UnitType,Shop,দোকান,Shop,4,1

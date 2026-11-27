@@ -1,0 +1,67 @@
+<!-- SamityX Pro - product groups only (see core/ribbon.py for the short form). -->
+<ribbon tab="tabSamity">
+  <group id="grpMembers">
+    <button id="btnMemberNew" size="large" imageMso="DistributionListAddNewMember"/>
+    <button id="btnMemberFind" imageMso="FindDialog"/>
+    <button id="btnShare" imageMso="PercentStyle"/>
+    <button id="btnSavings" imageMso="AccountingFormat"/>
+    <button id="btnNominees" imageMso="DistributionListAddNewMember"/>
+    <button id="btnPassbooks" imageMso="FileCheckIn"/>
+  </group>
+  <group id="grpCollect">
+    <button id="btnCollect" size="large" imageMso="DollarSign"/>
+    <button id="btnDashboard" size="large" imageMso="ChartInsert"/>
+    <button id="btnApprovals" size="large" imageMso="ApproveApprovalRequest"/>
+  </group>
+  <group id="grpField">
+    <button id="btnCollSheet" size="large" imageMso="FilePrintPreview"/>
+    <button id="btnBulkEntry" imageMso="TableInsert"/>
+    <button id="btnFollowUp" imageMso="ReviewNewComment"/>
+    <button id="btnSurvey" imageMso="NewNote"/>
+    <button id="btnTargets" imageMso="Calculator"/>
+    <button id="btnTransfer" imageMso="Refresh"/>
+  </group>
+  <group id="grpPartners" dynamic="1">
+    <button id="btnPartnerTxn" size="large" imageMso="AccountingFormat"/>
+    <button id="btnPartners" imageMso="DistributionListAddNewMember"/>
+  </group>
+  <group id="grpColony" dynamic="1">
+    <button id="btnBillGenerate" size="large" imageMso="FilePrint"/>
+    <button id="btnUnits" imageMso="CreateTable"/>
+  </group>
+  <group id="grpTrader" dynamic="1">
+    <button id="btnTraderSheet" size="large" imageMso="TableInsert"/>
+    <button id="btnAreas" imageMso="ListView"/>
+  </group>
+  <group id="grpLoans" dynamic="1">
+    <button id="btnLoanApply" size="large" imageMso="FileNew"/>
+    <button id="btnLoanDisburse" imageMso="ApproveApprovalRequest"/>
+    <button id="btnLoanList" imageMso="ListView"/>
+    <button id="btnFundAdjust" imageMso="FileCheckIn"/>
+  </group>
+  <group id="grpAccounts">
+    <button id="btnVoucher" size="large" imageMso="AutoSum"/>
+    <button id="btnCashBook" imageMso="PivotTableLayoutReportLayout"/>
+    <button id="btnTrialBal" imageMso="Calculator"/>
+  </group>
+  <group id="grpSociety">
+    <button id="btnStaff" imageMso="DistributionListAddNewMember"/>
+    <button id="btnSalary" imageMso="DollarSign"/>
+    <button id="btnAdvance" imageMso="AccountingFormat"/>
+    <button id="btnCommittee" imageMso="MeetingsWorkspace"/>
+    <button id="btnMeetings" imageMso="NewAppointment"/>
+    <button id="btnResolutions" imageMso="FileCheckIn"/>
+    <button id="btnYearEnd" size="large" imageMso="CalendarMonthDetailsSplitButton"/>
+    <menu id="mnuMasters" size="large" imageMso="DatabaseSqlServer">
+      <button id="btnAccounts" imageMso="AccountingFormat"/>
+      <button id="btnLoanProducts" imageMso="ListView"/>
+      <button id="btnBillHeads" imageMso="ListView"/>
+      <button id="btnFunds" imageMso="PercentStyle"/>
+      <button id="btnHolidays" imageMso="CalendarInsert"/>
+      <button id="btnAccountMap" imageMso="AccountingFormat"/>
+      <button id="btnRecPeriods" imageMso="CalendarMonthDetailsSplitButton"/>
+      <separator/>
+      <button id="btnPeriods" imageMso="Lock"/>
+    </menu>
+  </group>
+</ribbon>

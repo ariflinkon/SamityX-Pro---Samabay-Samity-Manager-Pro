@@ -1,0 +1,49 @@
+﻿VecID,Kind,Input,Expected
+TV001,group,0,0
+TV002,group,999,999
+TV003,group,1000,"1,000"
+TV004,group,100000,"1,00,000"
+TV005,group,1234567,"12,34,567"
+TV006,group,123456789,"12,34,56,789"
+TV007,money,1234567.5,"৳ 12,34,567.50"
+TV008,money,0.005,৳ 0.01
+TV009,money,2.675,৳ 2.68
+TV010,money,-0.004,৳ 0.00
+TV011,money,-1500,"৳ -1,500.00"
+TV012,money,0,৳ 0.00
+TV013,money,99.999,৳ 100.00
+TV014,money_nosym,100000,"1,00,000.00"
+TV015,money_nosym,12.3,12.30
+TV016,round0,2.5,3
+TV017,round0,-2.5,-3
+TV018,round0,3.49,3
+TV019,round0,1234.5,1235
+TV020,bndigits,12-07-2026,১২-০৭-২০২৬
+TV021,words_bn,1234567,বারো লক্ষ চৌত্রিশ হাজার পাঁচ শত সাতষট্টি টাকা মাত্র
+TV022,words_bn,100,এক শত টাকা মাত্র
+TV023,words_bn,0,শূন্য টাকা মাত্র
+TV024,words_bn,25.5,পঁচিশ টাকা ও পঞ্চাশ পয়সা মাত্র
+TV025,words_bn,1500000000,এক শত পঞ্চাশ কোটি টাকা মাত্র
+TV026,words_bn,9999999,নিরানব্বই লক্ষ নিরানব্বই হাজার নয় শত নিরানব্বই টাকা মাত্র
+TV027,words_bn,10001001,এক কোটি এক হাজার এক টাকা মাত্র
+TV028,words_en,1234567,Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven Taka Only
+TV029,words_en,105000.75,One Lakh Five Thousand Taka and Seventy Five Paisa Only
+TV030,fy,2026-11-15,2026-27
+TV031,fy,2026-03-01,2025-26
+TV032,fy,2026-07-01,2026-27
+TV033,parsedate,15-11-2026,2026-11-15
+TV034,parsedate,1/7/26,2026-07-01
+TV035,parsedate,৩১-১২-২০২৫,2025-12-31
+TV036,parsedate,31-02-2026,
+TV037,parsedate,abc,
+TV038,ecdsa,Ni75xfNmx2weLJkU4tM6XCESstixTMVFMn2lQNgFAoMooe8e_RWgrwvtaPG9mO6iPxycRyoGSOlZHRZCKXBNsA|PSEM-DEVICE-V1|verify|TESTNONCE|0123456789ABCDEFGHJKMNPQRS|8ck7L20v0FjBmXuQSX8bxRWkuml-5kr9nMEW6MZ_4jBZ2s-jvyutnhMOK8-tFldFoLYCYnXPE0_l4jJARE3mMg,True
+TV039,ecdsa,Ni75xfNmx2weLJkU4tM6XCESstixTMVFMn2lQNgFAoMooe8e_RWgrwvtaPG9mO6iPxycRyoGSOlZHRZCKXBNsA|PSEM-DEVICE-V1|verify|TESTNONCE|0123456789ABCDEFGHJKMNPQRS|8Mk7L20v0FjBmXuQSX8bxRWkuml-5kr9nMEW6MZ_4jBZ2s-jvyutnhMOK8-tFldFoLYCYnXPE0_l4jJARE3mMg,False
+TV040,ecdsa,Ni75xfNmx2weLJkU4tM6XCESstixTMVFMn2lQNgFAoMooe8e_RWgrwvtaPG9mO6iPxycRyoGSOlZHRZCKXBNsA|PSEM-DEVICE-V1|verify|TESTNONCE|0123456789ABCDEFGHJKMNPQRSx|8ck7L20v0FjBmXuQSX8bxRWkuml-5kr9nMEW6MZ_4jBZ2s-jvyutnhMOK8-tFldFoLYCYnXPE0_l4jJARE3mMg,False
+TV041,sha256utf8,abc,ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+TV042,sha256utf8,সমবায় সমিতি ১২৩,fbce24798dcbabbadec3c261f25e9f8b7cf3f8083a147a5c50a7794c19316aaf
+TV043,sha256utf8,admin,8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+TV044,base32,00,00
+TV045,base32,ff,ZW
+TV046,base32,0123456789abcdef,04HMASW9NF6YY
+TV047,base32,ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad,Q9W1DFWF077YMGA183F5VBH24ER06RD3JRBQN75M23ZP3WG02PPG
+TV048,deviceid,Ni75xfNmx2weLJkU4tM6XCESstixTMVFMn2lQNgFAoMooe8e_RWgrwvtaPG9mO6iPxycRyoGSOlZHRZCKXBNsA,KTPX43ACM1EDNH4XWDTDBE1K6E

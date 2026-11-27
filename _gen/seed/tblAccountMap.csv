@@ -1,0 +1,35 @@
+﻿MapID,MapKey,AccountCode,Note
+AM001,CASH,1101,Cash in hand
+AM002,BANK,1102,Default bank account
+AM003,BKASH,1103,bKash wallet
+AM004,NAGAD,1104,Nagad wallet
+AM005,ROCKET,1105,Rocket wallet
+AM006,LOAN_PRINCIPAL,1201,Loans to members (principal)
+AM007,BILL_RECEIVABLE,1203,Bills receivable
+AM008,SALARY_ADVANCE,1501,Staff salary advances
+AM009,SAV_COMPULSORY,2101,Compulsory savings
+AM010,SAV_VOLUNTARY,2102,Voluntary / general savings
+AM011,SAV_FDR,2103,Fixed deposits
+AM012,SAV_DPS,2104,DPS
+AM013,CDF_PAYABLE,2201,Cooperative development fund payable
+AM014,DIVIDEND_PAYABLE,2202,Dividend payable
+AM015,INSURANCE_FUND,2501,Insurance / welfare fund
+AM016,SHARE_CAPITAL,3101,Share capital
+AM017,RESERVE_FUND,3201,Reserve fund
+AM018,BADLOAN_FUND,3202,Bad/doubtful loan fund
+AM019,OTHER_FUNDS,3203,Other funds
+AM020,UNDISTRIBUTED,3301,Undistributed profit
+AM021,PARTNER_CAPITAL,3401,Partners' capital
+AM022,PARTNER_DRAWINGS,3402,Partners' profit withdrawals
+AM023,INCOME_SUMMARY,3901,Year income summary
+AM024,ADMISSION_FEE,4101,Admission fee income
+AM025,LOAN_SC_INCOME,4102,Loan interest / service charge
+AM026,LOAN_PENALTY,4103,Loan penalty income
+AM027,BILL_LATE_FEE,4108,Bill late fee income
+AM028,LOAN_FEE,4110,Loan processing fee
+AM029,FORM_FEE,4111,Form sale income
+AM030,PASSBOOK_FEE,4112,Passbook sale income
+AM031,SAV_BREAK_FEE,4113,Savings break fee
+AM032,OTHER_INCOME,4199,Other income
+AM033,SALARY_EXP,5101,Salaries
+AM034,SAV_PROFIT_EXP,5106,Profit paid on savings / DPS / FDR

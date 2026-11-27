@@ -1,0 +1,198 @@
+{
+ "width": 640,
+ "height": 536,
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 640,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblFY",
+   "left": 10,
+   "top": 48,
+   "width": 200,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtFY",
+   "left": 10,
+   "top": 66,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CheckBox",
+   "name": "chkWeighted",
+   "left": 160,
+   "top": 66,
+   "width": 300,
+   "height": 20,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnCompute",
+   "left": 470,
+   "top": 62,
+   "width": 160,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "ListBox",
+   "name": "lstResult",
+   "left": 10,
+   "top": 98,
+   "width": 620,
+   "height": 200,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblAGM",
+   "left": 10,
+   "top": 306,
+   "width": 200,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtAGM",
+   "left": 10,
+   "top": 324,
+   "width": 200,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPost",
+   "left": 220,
+   "top": 320,
+   "width": 200,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDivHead",
+   "left": 10,
+   "top": 362,
+   "width": 620,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblYE",
+   "left": 10,
+   "top": 382,
+   "width": 150,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboYE",
+   "left": 10,
+   "top": 400,
+   "width": 150,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblPayMode",
+   "left": 166,
+   "top": 382,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboPayMode",
+   "left": 166,
+   "top": 400,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblCashAcc",
+   "left": 312,
+   "top": 382,
+   "width": 180,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboCashAcc",
+   "left": 312,
+   "top": 400,
+   "width": 180,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblPayDate",
+   "left": 498,
+   "top": 382,
+   "width": 132,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtPayDate",
+   "left": 498,
+   "top": 400,
+   "width": 132,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPayDiv",
+   "left": 10,
+   "top": 432,
+   "width": 200,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 470,
+   "width": 620,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 520,
+   "top": 432,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  }
+ ],
+ "name": "frmYearEnd"
+}

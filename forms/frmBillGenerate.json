@@ -1,0 +1,210 @@
+{
+ "width": 600,
+ "height": 536,
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 600,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblMonth",
+   "left": 10,
+   "top": 48,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtMonth",
+   "left": 10,
+   "top": 66,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblBillDate",
+   "left": 156,
+   "top": 48,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtBillDate",
+   "left": 156,
+   "top": 66,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblHeads",
+   "left": 10,
+   "top": 96,
+   "width": 580,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ListBox",
+   "name": "lstHeads",
+   "left": 10,
+   "top": 114,
+   "width": 580,
+   "height": 110,
+   "props": {
+    "MultiSelect": 1,
+    "ListStyle": 1
+   }
+  },
+  {
+   "type": "CheckBox",
+   "name": "chkLevy",
+   "left": 10,
+   "top": 230,
+   "width": 280,
+   "height": 20,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblLevyAmt",
+   "left": 296,
+   "top": 230,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtLevyAmt",
+   "left": 440,
+   "top": 228,
+   "width": 150,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnGenerate",
+   "left": 10,
+   "top": 262,
+   "width": 180,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPrint2",
+   "left": 196,
+   "top": 262,
+   "width": 130,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPrint4",
+   "left": 332,
+   "top": 262,
+   "width": 130,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnUnits",
+   "left": 468,
+   "top": 262,
+   "width": 122,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblVoidHead",
+   "left": 10,
+   "top": 304,
+   "width": 580,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblBillNo",
+   "left": 10,
+   "top": 324,
+   "width": 140,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtBillNo",
+   "left": 10,
+   "top": 342,
+   "width": 140,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblReason",
+   "left": 156,
+   "top": 324,
+   "width": 300,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtReason",
+   "left": 156,
+   "top": 342,
+   "width": 300,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnVoidBill",
+   "left": 462,
+   "top": 340,
+   "width": 128,
+   "height": 26,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 380,
+   "width": 580,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 480,
+   "top": 470,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  }
+ ],
+ "name": "frmBillGenerate"
+}

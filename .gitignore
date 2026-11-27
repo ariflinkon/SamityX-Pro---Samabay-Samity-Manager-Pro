@@ -1,0 +1,12 @@
+# Build output: double-click the Dev / Demo / Release .bat files to make these again
+Dev/
+Demo/
+Release/
+*.log
+test-progress.txt
+# Excel / Office temp and lock files, backups
+~$*
+*.tmp
+*Backup*/
+Thumbs.db
+__pycache__/

@@ -1,0 +1,146 @@
+{
+ "width": 520,
+ "height": 330,
+ "name": "frmTransfer",
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 520,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblHint",
+   "left": 10,
+   "top": 46,
+   "width": 500,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblFrom",
+   "left": 10,
+   "top": 84,
+   "width": 240,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboFrom",
+   "left": 10,
+   "top": 102,
+   "width": 240,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblTo",
+   "left": 260,
+   "top": 84,
+   "width": 250,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboTo",
+   "left": 260,
+   "top": 102,
+   "width": 250,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblArea",
+   "left": 10,
+   "top": 132,
+   "width": 240,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboArea",
+   "left": 10,
+   "top": 150,
+   "width": 240,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblDate",
+   "left": 260,
+   "top": 132,
+   "width": 120,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDate",
+   "left": 260,
+   "top": 150,
+   "width": 120,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblNote",
+   "left": 10,
+   "top": 180,
+   "width": 500,
+   "height": 18,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtNote",
+   "left": 10,
+   "top": 198,
+   "width": 500,
+   "height": 22,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnTransfer",
+   "left": 10,
+   "top": 232,
+   "width": 200,
+   "height": 30,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 10,
+   "top": 268,
+   "width": 500,
+   "height": 20,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 400,
+   "top": 290,
+   "width": 110,
+   "height": 30,
+   "props": {}
+  }
+ ]
+}
