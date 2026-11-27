@@ -28,6 +28,7 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
   as small, divided items like a website menu. A click opens a popup under the title with all of its
   tasks (one click opens a task). Nothing of the old ribbon is lost; titles follow the society type as
   the ribbon did.
+- **Fixes after the first look**: the top bar is centred and is laid out again at once when the society type or language changes (titles of the old type are hidden, no gaps); the "All tasks" tile is gone (the top bar has every task); the daily-work tiles follow the work: new member, find member, savings, loan application, approval, collection, receipt, overdue list, bills / trader sheet, voucher, meetings, reports, backup, settings; long Bangla message texts get more height so the last line is not cut.
 - **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).

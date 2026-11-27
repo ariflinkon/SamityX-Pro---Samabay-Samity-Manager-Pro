@@ -94,12 +94,13 @@ End Function
 
 ' "id" or "id|same" (= shares the previous tile's slot; only one of them is visible)
 Public Function App_HomeTiles() As Variant
-    ' v1.12.0: the daily work first (find member, savings deposit, instalment collection, receipt,
-    ' overdue list), then the rest; every other task is in "All tasks" (the ribbon is hidden).
-    App_HomeTiles = Array("btnMemberFind", "btnSavings", "btnCollect", "btnReceiptPrint", "btnOverdue", _
-                          "btnMemberNew", "btnLoanApply", "btnMeetings", "btnVoucher", "btnApprovals", _
-                          "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnReports", "btnBackup", _
-                          "btnSettings", "btnAllTasks")
+    ' v1.12.0: the daily work in the order it happens: member (new / find) -> savings deposit -> loan
+    ' application -> approval -> instalment collection -> receipt -> overdue list -> bills / trader
+    ' sheet -> voucher -> meetings -> reports -> backup -> settings. Every other task is in the top bar.
+    App_HomeTiles = Array("btnMemberNew", "btnMemberFind", "btnSavings", "btnLoanApply", "btnApprovals", _
+                          "btnCollect", "btnReceiptPrint", "btnOverdue", _
+                          "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnVoucher", _
+                          "btnMeetings", "btnReports", "btnBackup", "btnSettings")
 End Function
 
 ' Colour of each kind of work (Home tiles, form headers): savings green, loans blue, instalments
