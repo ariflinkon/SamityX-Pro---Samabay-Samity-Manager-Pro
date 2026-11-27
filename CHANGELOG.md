@@ -23,6 +23,12 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
   collection, overdue instalments; a click opens that work), then one-click tiles for the daily work:
   find member, savings deposit, instalment collection, **print receipt** (new), **overdue list** (new),
   new member, loan application, meetings, voucher, approvals. The detailed cards and charts follow.
+- **Top menu bar** (Home, under the header): every main title of the old ribbon tab (Home, Members,
+  Collection, Field work, Partners, Colony / Traders, Loans, Accounts, Society, Reports, System, Licence)
+  as small, divided items like a website menu. A click opens a popup under the title with all of its
+  tasks (one click opens a task). Nothing of the old ribbon is lost; titles follow the society type as
+  the ribbon did.
+- **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).
 - **Build**: `Dev_Build_SamityXPro.bat`, `Demo_Build_SamityXPro.bat`, `Release_Build_SamityXPro.bat`
