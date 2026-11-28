@@ -37,6 +37,8 @@ Private Sub UserForm_Initialize()
     txtDate.Text = FmtDate(Date)
     txtMember.Font.Name = "Segoe UI"
     chkDepositNow.Caption = T("easy.depositnow"): chkDepositNow.Value = True
+    lblProfit.WordWrap = True: lblProfit.ForeColor = CLR_NAVY
+    lblProfit.Caption = T("sav.profit.none")
     mLoading = False
     Fdr_AutoRun                                         ' FDR cycles that ended are credited once a day
     ProductChanged
@@ -100,6 +102,13 @@ Private Sub ProductChanged()
             If LenB(Trim$(cboTenure.Text)) = 0 Then UI_SetComboCode cboTenure, "12"
         Case Else                                       ' compulsory / voluntary savings have no term
             cboTenure.ListIndex = -1: cboTenure.Text = "": cboTenure.Enabled = False
+    End Select
+    ' v2.0.0: compulsory / voluntary savings always get their profit every month (no maturity)
+    Select Case UI_ComboCode(cboProduct)
+        Case "Compulsory", "Voluntary"
+            UI_SetComboCode cboProfitMode, "Monthly": cboProfitMode.Enabled = False
+        Case Else
+            cboProfitMode.Enabled = True
     End Select
     If fdrOn Then
         If UI_ComboCode(cboProfitMode) = "Maturity" Or LenB(UI_ComboCode(cboProfitMode)) = 0 Then UI_SetComboCode cboProfitMode, "Monthly"
@@ -218,7 +227,7 @@ Private Sub LoadAccounts(Optional ByVal selectID As String = "")
                 End If
             End If
         Next i
-        UI_FillList lstAccounts, r, "0 pt;95 pt;150 pt;130 pt;100 pt;95 pt"
+        UI_FillList lstAccounts, r, "0 pt;80 pt;110 pt;110 pt;80 pt;56 pt"
         If LenB(selectID) > 0 Then
             For i = 0 To lstAccounts.ListCount - 1
                 If CStr(lstAccounts.List(i, 0)) = selectID Then lstAccounts.ListIndex = i: Exit For
@@ -227,6 +236,26 @@ Private Sub LoadAccounts(Optional ByVal selectID As String = "")
     End If
     btnWithdraw.Caption = T("sav.withdraw")
     UpdatePreview
+End Sub
+
+' v2.0.0: how the member gets the profit of the picked account, in one plain sentence.
+Private Sub ShowProfitHelp(ByVal sid As String, ByVal acc As Object)
+    Select Case NzStr(acc("Product"))
+        Case "FDR"
+            lblProfit.Caption = TF("sav.profit.fdr", FmtMoney(Sav_ProfitUnpaid(sid)))
+        Case "DPS"
+            If NzStr(acc("ProfitMode")) = "Monthly" Then
+                lblProfit.Caption = TF("sav.profit.dpsm", FmtMoney(Sav_ProfitPosted(sid)))
+            Else
+                lblProfit.Caption = TF("sav.profit.dps", FmtDate(acc("MaturityDate")))
+            End If
+        Case Else
+            If NzNum(acc("ProfitRatePct")) > 0 Then
+                lblProfit.Caption = TF("sav.profit.gen", FmtMoney(Sav_ProfitPosted(sid)))
+            Else
+                lblProfit.Caption = T("sav.profit.norate")
+            End If
+    End Select
 End Sub
 
 Private Function SelectedAccount() As String
@@ -335,10 +364,12 @@ Private Sub lstAccounts_Click()
     Dim sid As String, acc As Object, bp As Object, d As Date, un As Double, p As Double, nx As Variant
     lblMatInfo.Caption = ""
     btnWithdraw.Caption = T("sav.withdraw")
+    lblProfit.Caption = T("sav.profit.none")
     If lstAccounts.ListIndex < 0 Then Exit Sub
     sid = NzStr(lstAccounts.List(lstAccounts.ListIndex, 0))
     Set acc = Data_GetRecord("tblSavingsAcc", sid)
     If acc Is Nothing Then Exit Sub
+    ShowProfitHelp sid, acc
     Select Case NzStr(acc("Product"))
         Case "DPS"
             d = Date

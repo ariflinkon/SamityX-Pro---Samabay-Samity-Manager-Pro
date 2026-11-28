@@ -19,7 +19,7 @@ Private Sub UserForm_Initialize()
     cboType.ListIndex = 2
     UI_FillRef cboAccount, "acc"
     lstLines.ColumnCount = 6
-    lstLines.ColumnWidths = "0 pt;300 pt;0 pt;110 pt;120 pt;120 pt"
+    lstLines.ColumnWidths = "0 pt;440 pt;0 pt;160 pt;160 pt;150 pt"
     txtDate.Text = FmtDate(Date)
     txtDate.Font.Name = "Segoe UI": txtVNo.Font.Name = "Segoe UI"
     UpdateTotals

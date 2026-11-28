@@ -1,13 +1,13 @@
 {
- "width": 540,
- "height": 476,
+ "width": 980,
+ "height": 534,
  "controls": [
   {
    "type": "Label",
    "name": "lblHead",
    "left": 0,
    "top": 0,
-   "width": 540,
+   "width": 980,
    "height": 40,
    "props": {}
   },
@@ -15,18 +15,18 @@
    "type": "Label",
    "name": "lblFoot",
    "left": 0,
-   "top": 402,
-   "width": 540,
-   "height": 74,
+   "top": 450,
+   "width": 980,
+   "height": 84,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblPreview",
-   "left": 10,
-   "top": 48,
-   "width": 520,
-   "height": 190,
+   "left": 16,
+   "top": 52,
+   "width": 948,
+   "height": 300,
    "props": {
     "WordWrap": true
    }
@@ -34,82 +34,82 @@
   {
    "type": "Label",
    "name": "lblStatus",
-   "left": 10,
-   "top": 246,
-   "width": 160,
-   "height": 18,
+   "left": 16,
+   "top": 366,
+   "width": 200,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboStatus",
-   "left": 10,
-   "top": 264,
-   "width": 160,
-   "height": 22,
+   "left": 16,
+   "top": 390,
+   "width": 200,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblDate",
-   "left": 176,
-   "top": 246,
-   "width": 120,
-   "height": 18,
+   "left": 228,
+   "top": 366,
+   "width": 150,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtDate",
-   "left": 176,
-   "top": 264,
-   "width": 120,
-   "height": 22,
+   "left": 228,
+   "top": 390,
+   "width": 150,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblCashAcc",
-   "left": 302,
-   "top": 246,
-   "width": 228,
-   "height": 18,
+   "left": 390,
+   "top": 366,
+   "width": 260,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboCashAcc",
-   "left": 302,
-   "top": 264,
-   "width": 228,
-   "height": 22,
+   "left": 390,
+   "top": 390,
+   "width": 260,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblNote",
-   "left": 10,
-   "top": 294,
-   "width": 520,
-   "height": 18,
+   "left": 662,
+   "top": 366,
+   "width": 302,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtNote",
-   "left": 10,
-   "top": 312,
-   "width": 520,
-   "height": 22,
+   "left": 662,
+   "top": 390,
+   "width": 302,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblErr",
-   "left": 10,
-   "top": 342,
-   "width": 520,
-   "height": 30,
+   "left": 16,
+   "top": 454,
+   "width": 640,
+   "height": 46,
    "props": {
     "WordWrap": true
    }
@@ -117,10 +117,10 @@
   {
    "type": "CommandButton",
    "name": "btnSettle",
-   "left": 270,
-   "top": 410,
-   "width": 140,
-   "height": 30,
+   "left": 676,
+   "top": 460,
+   "width": 170,
+   "height": 34,
    "props": {
     "Tag": "role:ok"
    }
@@ -128,10 +128,10 @@
   {
    "type": "CommandButton",
    "name": "btnClose",
-   "left": 420,
-   "top": 410,
+   "left": 854,
+   "top": 460,
    "width": 110,
-   "height": 30,
+   "height": 34,
    "props": {}
   }
  ],

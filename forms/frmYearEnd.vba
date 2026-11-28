@@ -14,7 +14,7 @@ Private Sub UserForm_Initialize()
     lblDivHead.Font.Bold = True
     txtFY.Text = FmtDate(FYStart(Date) - 1)
     chkWeighted.Value = (Setting_Get("DividendWeighted", "0") = "1")
-    lstResult.ColumnCount = 2: lstResult.ColumnWidths = "330 pt;250 pt"
+    lstResult.ColumnCount = 2: lstResult.ColumnWidths = "560 pt;360 pt"
     r(0, 0) = "Cash": r(0, 1) = T("ye.paycash"): r(1, 0) = "Savings": r(1, 1) = T("ye.paysavings")
     cboPayMode.ColumnCount = 2: cboPayMode.BoundColumn = 1: cboPayMode.TextColumn = 2: cboPayMode.ColumnWidths = "0 pt;": cboPayMode.Style = 2
     cboPayMode.List = r: cboPayMode.ListIndex = 0

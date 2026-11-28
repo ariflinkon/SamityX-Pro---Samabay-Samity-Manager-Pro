@@ -1,13 +1,13 @@
 {
- "width": 640,
- "height": 536,
+ "width": 980,
+ "height": 534,
  "controls": [
   {
    "type": "Label",
    "name": "lblHead",
    "left": 0,
    "top": 0,
-   "width": 640,
+   "width": 980,
    "height": 40,
    "props": {}
   },
@@ -15,45 +15,45 @@
    "type": "Label",
    "name": "lblFoot",
    "left": 0,
-   "top": 424,
-   "width": 640,
-   "height": 112,
+   "top": 450,
+   "width": 980,
+   "height": 84,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblFY",
-   "left": 10,
-   "top": 48,
-   "width": 200,
-   "height": 18,
+   "left": 16,
+   "top": 52,
+   "width": 160,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtFY",
-   "left": 10,
-   "top": 66,
-   "width": 140,
-   "height": 22,
+   "left": 16,
+   "top": 76,
+   "width": 160,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CheckBox",
    "name": "chkWeighted",
-   "left": 160,
-   "top": 66,
-   "width": 300,
-   "height": 20,
+   "left": 192,
+   "top": 78,
+   "width": 420,
+   "height": 24,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnCompute",
-   "left": 470,
-   "top": 62,
-   "width": 160,
-   "height": 28,
+   "left": 764,
+   "top": 76,
+   "width": 200,
+   "height": 30,
    "props": {
     "Tag": "role:main"
    }
@@ -61,36 +61,36 @@
   {
    "type": "ListBox",
    "name": "lstResult",
-   "left": 10,
-   "top": 98,
-   "width": 620,
-   "height": 200,
+   "left": 16,
+   "top": 116,
+   "width": 948,
+   "height": 166,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblAGM",
-   "left": 10,
-   "top": 306,
-   "width": 200,
-   "height": 18,
+   "left": 16,
+   "top": 290,
+   "width": 240,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtAGM",
-   "left": 10,
-   "top": 324,
-   "width": 200,
-   "height": 22,
+   "left": 16,
+   "top": 314,
+   "width": 240,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnPost",
-   "left": 220,
-   "top": 320,
-   "width": 200,
+   "left": 268,
+   "top": 314,
+   "width": 240,
    "height": 30,
    "props": {
     "Tag": "role:ok"
@@ -99,91 +99,91 @@
   {
    "type": "Label",
    "name": "lblDivHead",
-   "left": 10,
-   "top": 362,
-   "width": 620,
-   "height": 18,
+   "left": 16,
+   "top": 354,
+   "width": 948,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblYE",
-   "left": 10,
-   "top": 382,
-   "width": 150,
-   "height": 18,
+   "left": 16,
+   "top": 388,
+   "width": 200,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboYE",
-   "left": 10,
-   "top": 400,
-   "width": 150,
-   "height": 22,
+   "left": 16,
+   "top": 412,
+   "width": 200,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblPayMode",
-   "left": 166,
-   "top": 382,
-   "width": 140,
-   "height": 18,
+   "left": 228,
+   "top": 388,
+   "width": 180,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboPayMode",
-   "left": 166,
-   "top": 400,
-   "width": 140,
-   "height": 22,
+   "left": 228,
+   "top": 412,
+   "width": 180,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblCashAcc",
-   "left": 312,
-   "top": 382,
-   "width": 180,
-   "height": 18,
+   "left": 420,
+   "top": 388,
+   "width": 240,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboCashAcc",
-   "left": 312,
-   "top": 400,
-   "width": 180,
-   "height": 22,
+   "left": 420,
+   "top": 412,
+   "width": 240,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblPayDate",
-   "left": 498,
-   "top": 382,
-   "width": 132,
-   "height": 18,
+   "left": 672,
+   "top": 388,
+   "width": 150,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtPayDate",
-   "left": 498,
-   "top": 400,
-   "width": 132,
-   "height": 22,
+   "left": 672,
+   "top": 412,
+   "width": 150,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnPayDiv",
-   "left": 10,
-   "top": 432,
-   "width": 200,
-   "height": 30,
+   "left": 834,
+   "top": 412,
+   "width": 130,
+   "height": 28,
    "props": {
     "Tag": "role:ok"
    }
@@ -191,10 +191,10 @@
   {
    "type": "Label",
    "name": "lblErr",
-   "left": 10,
-   "top": 470,
-   "width": 620,
-   "height": 30,
+   "left": 16,
+   "top": 454,
+   "width": 800,
+   "height": 46,
    "props": {
     "WordWrap": true
    }
@@ -202,10 +202,10 @@
   {
    "type": "CommandButton",
    "name": "btnClose",
-   "left": 520,
-   "top": 432,
+   "left": 854,
+   "top": 460,
    "width": 110,
-   "height": 30,
+   "height": 34,
    "props": {}
   }
  ],

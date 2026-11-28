@@ -21,7 +21,7 @@ Private Sub UserForm_Initialize()
         "lblDate=col.date", "lblPayMode=col.paymode", "lblCashAcc=col.cashacc", "lblTrxRef=col.trxref", "lblNote=col.note", _
         "btnSave=col.save")
     lstLines.ColumnCount = 5
-    lstLines.ColumnWidths = "0 pt;0 pt;0 pt;470 pt;150 pt"
+    lstLines.ColumnWidths = "0 pt;0 pt;0 pt;700 pt;200 pt"
     cboLineType.ColumnCount = 2: cboLineType.BoundColumn = 1: cboLineType.TextColumn = 2
     cboLineType.ColumnWidths = "0 pt;": cboLineType.Style = 2
     cboLineType.List = LineTypes()

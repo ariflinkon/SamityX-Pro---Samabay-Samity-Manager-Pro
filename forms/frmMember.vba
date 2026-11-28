@@ -63,7 +63,7 @@ Public Sub Setup(ByVal memberID As String, ByVal searchFirst As Boolean)
     btnPhoto.Caption = T("mem.photo")
     imgPhoto.ZOrder 0: btnPhoto.ZOrder 0
     lstFind.ColumnCount = 5
-    lstFind.ColumnWidths = "0 pt;70 pt;360 pt;130 pt;110 pt"
+    lstFind.ColumnWidths = "0 pt;80 pt;430 pt;150 pt;120 pt"
     txtFind.Font.Name = "Segoe UI"
     mpTabs.Value = 0
     If LenB(memberID) > 0 Then
@@ -79,18 +79,18 @@ Private Sub BuildPayBox(ByVal y As Double)
     Dim lbl As Object, tb As Object, i As Long, keys As Variant, caps As Variant
     Set mPay = NewDict(): Set mPayLbl = New Collection
     Set lbl = mpTabs.Pages(0).Controls.Add("Forms.Label.1", "lblPayHead", True)
-    lbl.Left = 8: lbl.Top = y: lbl.Width = 620: lbl.Height = 18
+    lbl.Left = 8: lbl.Top = y: lbl.Width = 620: lbl.Height = 22
     lbl.Caption = T("easy.payhead"): lbl.Font.Name = UI_Font(): lbl.Font.Size = UI_FontSize() - 1: lbl.Font.Bold = True
     mPayLbl.Add lbl
     keys = Array("Adm", "Share", "Sav")
     caps = Array("easy.payadm", "easy.payshare", "easy.paysav")
     For i = 0 To 2
         Set lbl = mpTabs.Pages(0).Controls.Add("Forms.Label.1", "lblPay" & keys(i), True)
-        lbl.Left = 8 + i * 210: lbl.Top = y + 22: lbl.Width = 200: lbl.Height = 18
+        lbl.Left = 8 + i * 210: lbl.Top = y + 28: lbl.Width = 88: lbl.Height = 24   ' v2.0.0: label left of its box
         lbl.Caption = T(caps(i)): lbl.Font.Name = UI_Font(): lbl.Font.Size = UI_FontSize() - 1
         mPayLbl.Add lbl
         Set tb = mpTabs.Pages(0).Controls.Add("Forms.TextBox.1", "txtPay" & keys(i), True)
-        tb.Left = 8 + i * 210: tb.Top = y + 40: tb.Width = 190: tb.Height = 22
+        tb.Left = 98 + i * 210: tb.Top = y + 25: tb.Width = 104: tb.Height = 26
         tb.Font.Name = "Segoe UI": tb.Font.Size = 11
         Set mPay(keys(i)) = tb
     Next i
@@ -174,7 +174,7 @@ Private Sub ShowPhoto(ByVal path As String)
 End Sub
 
 Private Sub LoadSearch(ByVal text As String)
-    UI_FillList lstFind, Mem_Search(text), "0 pt;70 pt;300 pt;120 pt;100 pt"
+    UI_FillList lstFind, Mem_Search(text), "0 pt;80 pt;430 pt;150 pt;120 pt"
 End Sub
 
 Private Sub btnFind_Click()

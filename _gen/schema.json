@@ -34,7 +34,9 @@
    "err": "DC2626",
    "muted": "5B6B82"
   },
-  "homeStyle": "sidebar"
+  "homeStyle": "sidebar",
+  "bnFont": "SolaimanLipi",
+  "enFont": "Segoe UI"
  },
  "schemaVersion": 4,
  "sheets": [

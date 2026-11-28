@@ -1,6 +1,6 @@
 {
  "width": 980,
- "height": 516,
+ "height": 534,
  "controls": [
   {
    "type": "Label",
@@ -14,46 +14,46 @@
   {
    "type": "Label",
    "name": "lblFind",
-   "left": 10,
-   "top": 48,
+   "left": 16,
+   "top": 56,
    "width": 120,
-   "height": 18,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtFind",
-   "left": 130,
-   "top": 46,
-   "width": 250,
-   "height": 22,
+   "left": 140,
+   "top": 52,
+   "width": 300,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnFind",
-   "left": 386,
-   "top": 45,
-   "width": 90,
-   "height": 24,
+   "left": 448,
+   "top": 52,
+   "width": 120,
+   "height": 28,
    "props": {}
   },
   {
    "type": "ListBox",
    "name": "lstFind",
-   "left": 10,
-   "top": 74,
+   "left": 16,
+   "top": 88,
    "width": 800,
-   "height": 60,
+   "height": 56,
    "props": {}
   },
   {
    "type": "MultiPage",
    "name": "mpTabs",
-   "left": 10,
-   "top": 140,
+   "left": 16,
+   "top": 150,
    "width": 800,
-   "height": 340,
+   "height": 352,
    "props": {},
    "pages": [
     "pgBasic",
@@ -64,10 +64,10 @@
   {
    "type": "Label",
    "name": "lblErr",
-   "left": 830,
-   "top": 330,
-   "width": 140,
-   "height": 110,
+   "left": 832,
+   "top": 356,
+   "width": 132,
+   "height": 100,
    "props": {
     "WordWrap": true
    }
@@ -75,10 +75,10 @@
   {
    "type": "Image",
    "name": "imgPhoto",
-   "left": 660,
-   "top": 168,
-   "width": 140,
-   "height": 170,
+   "left": 672,
+   "top": 186,
+   "width": 136,
+   "height": 160,
    "props": {
     "PictureSizeMode": 3,
     "BorderStyle": 1
@@ -87,19 +87,19 @@
   {
    "type": "CommandButton",
    "name": "btnPhoto",
-   "left": 660,
-   "top": 342,
-   "width": 140,
-   "height": 26,
+   "left": 672,
+   "top": 352,
+   "width": 136,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnNew",
-   "left": 830,
-   "top": 140,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 150,
+   "width": 132,
+   "height": 34,
    "props": {
     "Tag": "role:main"
    }
@@ -107,37 +107,37 @@
   {
    "type": "CommandButton",
    "name": "btnSave",
-   "left": 830,
-   "top": 176,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 190,
+   "width": 132,
+   "height": 34,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnCollect",
-   "left": 830,
-   "top": 212,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 230,
+   "width": 132,
+   "height": 34,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnStatement",
-   "left": 830,
-   "top": 248,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 270,
+   "width": 132,
+   "height": 34,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnExit",
-   "left": 830,
-   "top": 284,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 310,
+   "width": 132,
+   "height": 34,
    "props": {
     "Tag": "role:danger"
    }
@@ -145,10 +145,10 @@
   {
    "type": "CommandButton",
    "name": "btnClose",
-   "left": 830,
-   "top": 450,
-   "width": 140,
-   "height": 30,
+   "left": 832,
+   "top": 468,
+   "width": 132,
+   "height": 34,
    "props": {}
   }
  ],

@@ -5,17 +5,23 @@
 schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.
 Needs GeckoX Excel Kit 1.5.0.
 - **Blue-green theme** (product.json `theme`, `"homeStyle": "sidebar"`): navy #0B2A5B, blue #1565C0,
-  green #22C55E, page #EEF3FA. Bangla text uses **Nirmala UI** (comes with Windows 10/11), else Nikosh.
+  green #22C55E, page #EEF3FA.
+- **Fonts** (product.json `bnFont` / `enFont`): Bangla uses **SolaimanLipi** (shipped in
+  `assets\fonts`, put next to the workbook as `fonts\` by the build and installed for the current
+  user on first start, no admin rights needed; if it cannot be installed: Nirmala UI, then Nikosh);
+  English uses **Segoe UI**.
 - **Home**: dark-blue sidebar with icons (Home, Members, Savings, Loans, Collection, Field work,
   Partners / Colony / Traders when used, Accounts, Society, Reports, Settings, Licence). A click shows
   that section's tasks as cards with an icon and one plain sentence each, in the order the work is done
   (loan: step 1 application, step 2 approve and pay out, step 3 collect). Header with the date, the
   signed-in user (language, change PIN, sign out) and the version.
-- **Dashboard**: Quick links; 12 figure cards in rows of 4 (a click opens that work); collection and
-  expense for the last 12 months; loan ageing; today's due instalments with a total; big buttons Add
-  member, New collection, New loan, Reports, Backup and Settings. The cash/bank warning shows only when
-  the books do not balance. Removed: the 7-day chart, the collection-mix chart and the old big cards
-  (the same figures are on the cards and in the full dashboard).
+- **Dashboard**: Quick links; 12 figure cards in rows of 4 (a click opens that work); six charts:
+  collection and expense (12 months), loan ageing, **savings and loan growth** (balance at each of the
+  last 12 month-ends), **member growth** (active members at each month-end), last 7 days collection vs
+  disbursement, and this month's collection mix; today's due instalments with a total. The cash/bank
+  warning shows only when the books do not balance. The old row of big buttons (Add member, New
+  collection, New loan, Reports, Backup, Settings) is gone: the same tasks are in the sidebar and Quick
+  links.
 - **Menu order**: new **Savings** section (savings account, share account) split from Members; Loans
   follow the work (application, approve and disburse, loan list, insurance fund); "Staff" is now
   "Staff list" (salary has its own card).
@@ -24,7 +30,19 @@ Needs GeckoX Excel Kit 1.5.0.
   button is green, reject / close account / write-off / reverse are light red, the close button sits on
   a light footer band. Loan application: Check, Save and Close moved to the footer next to "Approve
   and disburse now"; the guarantor tabs show the open tab in dark blue.
-- **Fixes**: loan quick tiles stayed visible when the society does not lend (loans turned off).
+- **Big, even popups**: every work popup (member, savings, share, collection, loan application, loan
+  disbursement, approvals, salary, settlement, transfer, voucher, year end, bill generate) is now
+  980 x 534 pt, which fits a 1366 x 768 screen, with numbered white cards (1, 2, 3 for the order of the
+  work), the same row spacing everywhere and the buttons on the footer band. Lists got wider columns.
+- **Savings profit (মুনাফা) made clear**: general (voluntary) and compulsory savings now earn profit
+  every month at the account's rate, added to the balance (one voucher per month; the month that just
+  ended is posted on the first start of a new month, or with the button "এ মাসের মুনাফা যোগ করুন"); the
+  member withdraws it like any savings. Before, these accounts got no profit unless "Monthly" was
+  chosen by hand. FDR profit is paid in cash with "মুনাফা উত্তোলন (নগদ)"; DPS profit comes at maturity
+  (or monthly when chosen). Picking an account shows a box that says how and when that member gets
+  profit and how much has been added so far.
+- **Fixes**: the New member popup was cut at the bottom (the payment box sat below the page); loan
+  quick tiles stayed visible when the society does not lend (loans turned off).
 
 ## 1.12.0 (2026-11-28) — new app look, PIN sign-in, own folders
 সংক্ষেপে: SamityX Pro এখন Excel-এর মতো নয়, একটি রঙিন অ্যাপের মতো দেখায়; লগইন হয় ৪ অঙ্কের পিন দিয়ে।

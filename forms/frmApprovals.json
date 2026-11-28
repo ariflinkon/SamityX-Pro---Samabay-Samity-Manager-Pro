@@ -1,6 +1,6 @@
 {
- "width": 720,
- "height": 500,
+ "width": 980,
+ "height": 534,
  "name": "frmApprovals",
  "controls": [
   {
@@ -8,7 +8,7 @@
    "name": "lblHead",
    "left": 0,
    "top": 0,
-   "width": 720,
+   "width": 980,
    "height": 40,
    "props": {}
   },
@@ -16,18 +16,18 @@
    "type": "Label",
    "name": "lblFoot",
    "left": 0,
-   "top": 452,
-   "width": 720,
-   "height": 48,
+   "top": 450,
+   "width": 980,
+   "height": 84,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblHint",
-   "left": 10,
-   "top": 46,
-   "width": 700,
-   "height": 30,
+   "left": 16,
+   "top": 52,
+   "width": 948,
+   "height": 40,
    "props": {
     "WordWrap": true
    }
@@ -35,73 +35,73 @@
   {
    "type": "ListBox",
    "name": "lstItems",
-   "left": 10,
-   "top": 80,
-   "width": 700,
-   "height": 250,
+   "left": 16,
+   "top": 100,
+   "width": 948,
+   "height": 266,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblCashAcc",
-   "left": 10,
-   "top": 340,
-   "width": 220,
-   "height": 18,
+   "left": 16,
+   "top": 376,
+   "width": 260,
+   "height": 24,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboCashAcc",
-   "left": 10,
-   "top": 358,
-   "width": 220,
-   "height": 22,
+   "left": 16,
+   "top": 400,
+   "width": 260,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblDate",
-   "left": 236,
-   "top": 340,
-   "width": 120,
-   "height": 18,
+   "left": 288,
+   "top": 376,
+   "width": 150,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtDate",
-   "left": 236,
-   "top": 358,
-   "width": 120,
-   "height": 22,
+   "left": 288,
+   "top": 400,
+   "width": 150,
+   "height": 28,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblNote",
-   "left": 362,
-   "top": 340,
-   "width": 348,
-   "height": 18,
+   "left": 450,
+   "top": 376,
+   "width": 514,
+   "height": 24,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtNote",
-   "left": 362,
-   "top": 358,
-   "width": 348,
-   "height": 22,
+   "left": 450,
+   "top": 400,
+   "width": 514,
+   "height": 28,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnApprove",
-   "left": 10,
-   "top": 394,
-   "width": 150,
-   "height": 30,
+   "left": 330,
+   "top": 460,
+   "width": 160,
+   "height": 34,
    "props": {
     "Tag": "role:ok"
    }
@@ -109,10 +109,10 @@
   {
    "type": "CommandButton",
    "name": "btnReject",
-   "left": 166,
-   "top": 394,
-   "width": 150,
-   "height": 30,
+   "left": 498,
+   "top": 460,
+   "width": 140,
+   "height": 34,
    "props": {
     "Tag": "role:danger"
    }
@@ -120,19 +120,19 @@
   {
    "type": "CommandButton",
    "name": "btnLoanScreen",
-   "left": 322,
-   "top": 394,
+   "left": 646,
+   "top": 460,
    "width": 200,
-   "height": 30,
+   "height": 34,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblErr",
-   "left": 10,
-   "top": 430,
-   "width": 700,
-   "height": 30,
+   "left": 16,
+   "top": 454,
+   "width": 300,
+   "height": 46,
    "props": {
     "WordWrap": true
    }
@@ -140,10 +140,10 @@
   {
    "type": "CommandButton",
    "name": "btnClose",
-   "left": 600,
+   "left": 854,
    "top": 460,
    "width": 110,
-   "height": 30,
+   "height": 34,
    "props": {}
   }
  ]

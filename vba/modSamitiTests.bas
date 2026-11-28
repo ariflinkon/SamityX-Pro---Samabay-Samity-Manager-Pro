@@ -45,11 +45,20 @@ Private Sub Test_Dashboard()
     Test_Check "ageing chart plots hidden data", co.Chart.PlotVisibleOnly, False
     Test_Check "ageing chart buckets", UBound(co.Chart.SeriesCollection(1).XValues), 5
     Test_Check "chart title follows language", InStr(1, WS("shHome").Shapes("dash_ch2_hdr").TextFrame2.TextRange.Text, T("dash.chart2")) > 0, True
-    Test_Check "action buttons", WS("shHome").Shapes("act_btnCollect").Visible, msoTrue
+    Test_Check "six charts", WS("shHome").ChartObjects.Count, 6
+    Test_Check "growth chart months", UBound(WS("shHome").ChartObjects("chtGrowth").Chart.SeriesCollection(1).XValues), 12
+    Test_Check "no big action buttons", HasShapeOnHome("act_btnCollect"), False
     Test_Check "due table title", WS("shHome").Shapes("dash_due_hdr").Visible, msoTrue
     Test_Check "month label is text", VarType(WS("shHome").Range("AA2").Value2), vbString
     Test_Check "kpi cards", WS("shHome").Shapes("kpi_members").Width > 100, True
 End Sub
+
+Private Function HasShapeOnHome(ByVal nm As String) As Boolean
+    Dim shp As Shape
+    On Error Resume Next
+    Set shp = WS("shHome").Shapes(nm)
+    HasShapeOnHome = Not shp Is Nothing
+End Function
 
 ' Every value the postings wrote into a coded column has a language string (no "[key]" on prints).
 Private Sub Test_LabelsFor(ByVal tbl As String, ByVal col As String, ByVal prefix As String)
@@ -682,6 +691,22 @@ Private Sub Test_Fdr()
     Test_Check "encashed: cash -1,03,000", cash0 - Acc_Balance(Acc_For("CASH"), Date), 103000
     Test_Check "encashed: no unpaid profit left", Sav_ProfitUnpaid(f3), 0
     Test_Check "fdr trial balance", Dash_ReconOK(Dash_Agg(Date)), True
+    Test_SavingsProfit a, openD
+End Sub
+
+' v2.0.0: voluntary savings with a rate earn profit every month into the account, once per month,
+' even when the payout setting says "at maturity"; it is withdrawn like any other balance.
+Private Sub Test_SavingsProfit(ByVal a As String, ByVal openD As Date)
+    Dim v As String, me1 As Date, n As Long
+    v = Sav_Open(a, "Voluntary", 0, 0, 12, openD, "Monthly", "Maturity")
+    FdrDeposit a, v, 10000, openD
+    me1 = DateSerial(Year(openD), Month(openD) + 2, 0)        ' end of the first full month after opening
+    n = Sav_RunMonthlyProfit(me1)
+    Test_Check "voluntary savings: profit credited", Sav_ProfitPosted(v), 100
+    Test_Check "voluntary savings: balance + profit", Sav_Balance(v), 10100
+    Sav_RunMonthlyProfit me1
+    Test_Check "voluntary savings: once a month", Sav_ProfitPosted(v), 100
+    Test_Check "savings profit trial balance", Dash_ReconOK(Dash_Agg(Date)), True
 End Sub
 
 '--- v1.11.0 easy entry: type-or-pick masters ---------------------------------------------------

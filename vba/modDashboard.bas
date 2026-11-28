@@ -3,18 +3,18 @@ Attribute VB_Name = "modDashboard"
 ' modDashboard (v2.0.0) - the Home dashboard under the quick links (kit 1.5 sidebar Home):
 '   KPI cards     12 white cards in rows of four: a coloured icon badge, the name and the figure;
 '                 a click opens the work behind the figure (Dash_KpiClick).
-'   charts        "collection and expense, last 12 months" (green / blue columns) and "loan ageing"
-'                 (bars, green = current to red = old), each under a dark blue title band.
+'   charts        six charts in pairs, each under a dark blue title band: collection and expense (12
+'                 months) | loan ageing; savings and loans growth (12 month-ends) | members (12
+'                 month-ends); last 7 days collection vs disbursement | this month's collection mix.
 '   due list      "instalments due today" as a table (no., loan no., member no., name, mobile, amount)
 '                 under a title band with the total on the right.
-'   big buttons   add member, new collection, new loan, reports, backup, settings (region "bottom").
 ' A red warning line above the charts appears only when cash + bank do not reconcile.
-' Chart data lives in the hidden columns AA:AE of the Home sheet (PlotVisibleOnly = False, or Excel
+' Chart data lives in the hidden columns AA:AQ of the Home sheet (PlotVisibleOnly = False, or Excel
 ' draws the charts empty). AG1 / AG2 keep the first row and the length of the due list. Positions come
 ' from Dash_Layout (called by the kit's Home layout through App_HomeLayout), so the page follows the
 ' window width. Read-only: works in every licence state.
-' v2.0.0 removed: the five coloured hero cards, the 7-day and collection-mix charts (both are in the
-' full dashboard report, Collection > Full dashboard) and the always-on reconciliation banner.
+' v2.0.0 removed: the five coloured hero cards, the always-on reconciliation banner and (after the first
+' review) the big action buttons under the due list - the same work is in the left menu and quick links.
 '===============================================================================
 Option Explicit
 
@@ -23,7 +23,6 @@ Private Const KPI_H As Double = 72
 Private Const CHART_H As Double = 236
 Private Const BAND_H As Double = 32
 Private Const GAP As Double = 12
-Private Const ACT_H As Double = 58
 
 ' The twelve cards, in reading order (partners' capital replaces share capital for a partnership samity).
 Public Function Dash_KpiIds() As Variant
@@ -99,23 +98,7 @@ Public Sub Dash_KpiClick()
     If Left$(nm, 5) = "kpii_" Then Run_Action KpiAction(Mid$(nm, 6))
 End Sub
 
-' Big buttons at the bottom of Home: the most used work in one click (shapes act_<button id>).
-Public Function Dash_ActionIds() As Variant
-    Dash_ActionIds = Array("btnMemberNew", "btnCollect", "btnLoanApply", "btnReports", "btnBackup", "btnSettings")
-End Function
-
-Private Function ActIcon(ByVal id As String) As String
-    Select Case id
-        Case "btnMemberNew": ActIcon = "1F464"
-        Case "btnCollect": ActIcon = "1F4B5"
-        Case "btnLoanApply": ActIcon = "1F4DD"
-        Case "btnReports": ActIcon = "1F4CA"
-        Case "btnBackup": ActIcon = "1F4BE"
-        Case Else: ActIcon = "2699"
-    End Select
-End Function
-
-' Build-time: cards, charts, title bands and buttons (called from the kit's Home build).
+' Build-time: cards, charts and title bands (called from the kit's Home build).
 Public Sub Dash_Build(ByVal s As Worksheet)
     Dim ids As Variant, i As Long, shp As Shape, co As ChartObject, nm As String, v As Variant
     For i = s.Shapes.Count To 1 Step -1
@@ -177,7 +160,7 @@ Public Sub Dash_Build(ByVal s As Worksheet)
     End With
     shp.Visible = msoFalse
     ' title bands of the two charts and of the due list
-    For Each v In Array("dash_ch1_hdr", "dash_ch2_hdr", "dash_due_hdr")
+    For Each v In Array("dash_ch1_hdr", "dash_ch2_hdr", "dash_ch3_hdr", "dash_ch4_hdr", "dash_ch5_hdr", "dash_ch6_hdr", "dash_due_hdr")
         Set shp = s.Shapes.AddShape(msoShapeRound2SameRectangle, 0, 0, 300, BAND_H)
         shp.Name = CStr(v)
         shp.Line.Visible = msoFalse
@@ -207,28 +190,7 @@ Public Sub Dash_Build(ByVal s As Worksheet)
         .TextRange.Font.Size = 11: .TextRange.Font.Bold = msoTrue
         .TextRange.Font.Fill.ForeColor.RGB = CLR_NAVY
     End With
-    ' big action buttons
-    For Each v In Dash_ActionIds()
-        nm = CStr(v)
-        Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 150, ACT_H)
-        shp.Name = "act_" & nm
-        shp.OnAction = "Home_TileClick"
-        shp.Line.Visible = msoFalse
-        shp.Adjustments.Item(1) = 0.18
-        shp.Fill.TwoColorGradient msoGradientHorizontal, 1
-        shp.Fill.ForeColor.RGB = IIf(nm = "btnSettings", RGB(21, 128, 61), CLR_PRIMARY)
-        shp.Fill.BackColor.RGB = IIf(nm = "btnSettings", RGB(22, 163, 74), CLR_NAVY2)
-        SoftShadow shp
-        With shp.TextFrame2
-            .MarginLeft = 4: .MarginRight = 4: .MarginTop = 2: .MarginBottom = 2
-            .VerticalAnchor = msoAnchorMiddle
-            .WordWrap = msoTrue
-            .TextRange.ParagraphFormat.Alignment = msoAlignCenter
-            .TextRange.Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
-        End With
-        shp.Placement = xlFreeFloating
-    Next v
-    s.Range("AA1:AL40").ClearContents
+    s.Range("AA1:AQ40").ClearContents
     s.Range("AA2:AA13").NumberFormat = "@"                ' month labels stay text (not dates)
     s.Range("AA1:AC1").Value2 = Array("Month", "Collection", "Expense")
     s.Range("AD1:AE1").Value2 = Array("Overdue", "Outstanding")
@@ -284,8 +246,110 @@ Public Sub Dash_Build(ByVal s As Worksheet)
         .HasLegend = False
     End With
     StyleChart co
+    ' savings and loans growth: balances at the last 12 month-ends (lines)
+    s.Range("AM2:AM13").NumberFormat = "@"
+    s.Range("AM1:AP1").Value2 = Array("Month", "Savings", "Loans", "Members")
+    Set co = s.ChartObjects.Add(0, 0, 480, CHART_H)
+    co.Name = "chtGrowth"
+    With co.Chart
+        Do While .SeriesCollection.Count > 0
+            .SeriesCollection(1).Delete
+        Loop
+        .ChartType = xlLineMarkers
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AN1")
+            .Values = s.Range("AN2:AN13")
+            .XValues = s.Range("AM2:AM13")
+            .Format.Line.ForeColor.RGB = RGB(22, 163, 74): .Format.Line.Weight = 2.5
+            .MarkerStyle = xlMarkerStyleCircle: .MarkerSize = 6
+            .MarkerBackgroundColor = RGB(22, 163, 74): .MarkerForegroundColor = RGB(22, 163, 74)
+        End With
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AO1")
+            .Values = s.Range("AO2:AO13")
+            .XValues = s.Range("AM2:AM13")
+            .Format.Line.ForeColor.RGB = RGB(37, 99, 235): .Format.Line.Weight = 2.5
+            .MarkerStyle = xlMarkerStyleCircle: .MarkerSize = 6
+            .MarkerBackgroundColor = RGB(37, 99, 235): .MarkerForegroundColor = RGB(37, 99, 235)
+        End With
+        .HasTitle = False
+        .HasLegend = True
+        .Legend.Position = xlLegendPositionTop
+    End With
+    StyleChart co
+    ' members on the books at the last 12 month-ends (columns)
+    Set co = s.ChartObjects.Add(0, 0, 320, CHART_H)
+    co.Name = "chtMembers"
+    With co.Chart
+        Do While .SeriesCollection.Count > 0
+            .SeriesCollection(1).Delete
+        Loop
+        .ChartType = xlColumnClustered
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AP1")
+            .Values = s.Range("AP2:AP13")
+            .XValues = s.Range("AM2:AM13")
+            .Format.Fill.ForeColor.RGB = RGB(13, 148, 136)
+        End With
+        .ChartGroups(1).GapWidth = 60
+        .HasTitle = False
+        .HasLegend = False
+    End With
+    StyleChart co
+    ' last 7 days: collection vs disbursement (columns)
+    s.Range("AH2:AH8").NumberFormat = "@"
+    s.Range("AH1:AJ1").Value2 = Array("Day", "Collection", "Disbursed")
+    Set co = s.ChartObjects.Add(0, 0, 480, CHART_H)
+    co.Name = "cht7Day"
+    With co.Chart
+        Do While .SeriesCollection.Count > 0
+            .SeriesCollection(1).Delete
+        Loop
+        .ChartType = xlColumnClustered
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AI1")
+            .Values = s.Range("AI2:AI8")
+            .XValues = s.Range("AH2:AH8")
+            .Format.Fill.ForeColor.RGB = RGB(22, 163, 74)
+        End With
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AJ1")
+            .Values = s.Range("AJ2:AJ8")
+            .XValues = s.Range("AH2:AH8")
+            .Format.Fill.ForeColor.RGB = RGB(2, 132, 199)
+        End With
+        .ChartGroups(1).GapWidth = 60
+        .HasTitle = False
+        .HasLegend = True
+        .Legend.Position = xlLegendPositionTop
+    End With
+    StyleChart co
+    ' this month's collection by type (bars)
+    s.Range("AK1:AL1").Value2 = Array("Type", "Amount")
+    Set co = s.ChartObjects.Add(0, 0, 320, CHART_H)
+    co.Name = "chtMix"
+    With co.Chart
+        Do While .SeriesCollection.Count > 0
+            .SeriesCollection(1).Delete
+        Loop
+        .ChartType = xlBarClustered
+        With .SeriesCollection.NewSeries
+            .Name = "=" & CellRef(s, "AL1")
+            .Values = s.Range("AL2:AL9")
+            .XValues = s.Range("AK2:AK9")
+            .Format.Fill.ForeColor.RGB = RGB(124, 58, 237)
+            .HasDataLabels = True
+            .DataLabels.NumberFormat = "#,##0"
+            .DataLabels.Position = xlLabelPositionOutsideEnd
+        End With
+        .ChartGroups(1).GapWidth = 60
+        .Axes(xlCategory).ReversePlotOrder = True
+        .HasTitle = False
+        .HasLegend = False
+    End With
+    StyleChart co
     On Error GoTo 0
-    s.Columns("AA:AL").Hidden = True
+    s.Columns("AA:AQ").Hidden = True
 End Sub
 
 Private Function CellRef(ByVal s As Worksheet, ByVal addr As String) As String
@@ -315,31 +379,13 @@ Private Sub StyleChart(ByVal co As ChartObject)
 End Sub
 
 ' Positions the dashboard (App_HomeLayout). region "top" = cards, charts and the due list (under the
-' kit's quick links), "bottom" = the big action buttons. Returns the next free y.
+' kit's quick links); "bottom" adds nothing. Returns the next free y.
 Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal x0 As Double, _
                             ByVal y As Double, ByVal w As Double) As Double
     Dim ids As Variant, n As Long, perRow As Long, i As Long, cw As Double, x As Double, yy As Double
     Dim c1 As Double, r0 As Long, nDue As Long, fr As Variant, k As Long, k2 As Variant, recon As Boolean
     On Error Resume Next
-    If region = "bottom" Then
-        ids = Dash_ActionIds()
-        n = 0
-        For Each k2 In ids
-            s.Shapes("act_" & k2).Visible = IIf(App_TileVisible(CStr(k2)), msoTrue, msoFalse)
-            If s.Shapes("act_" & k2).Visible Then n = n + 1
-        Next k2
-        If n = 0 Then Dash_Layout = y: Exit Function
-        cw = (w - (n - 1) * 14) / n
-        i = 0
-        For Each k2 In ids
-            If s.Shapes("act_" & k2).Visible Then
-                PlaceShape s, "act_" & k2, x0 + i * (cw + 14), y, cw, ACT_H
-                i = i + 1
-            End If
-        Next k2
-        Dash_Layout = y + ACT_H + 14
-        Exit Function
-    End If
+    If region = "bottom" Then Dash_Layout = y: Exit Function     ' v2.0.0: no big buttons (same work is in the menu)
     ' --- KPI cards: four per row on a normal screen
     For Each k2 In AllKpiIds()                          ' cards not used for this society type are hidden
         s.Shapes("kpi_" & k2).Visible = msoFalse
@@ -368,22 +414,25 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
         PlaceShape s, "dash_recon", x0, y, w, 28
         y = y + 28 + GAP
     End If
-    ' --- charts under their title bands: side by side, or one above the other on narrow screens
-    If w >= 760 Then
-        c1 = Int((w - GAP) * 0.62)
-        PlaceShape s, "dash_ch1_hdr", x0, y, c1, BAND_H
-        PlaceShape s, "chtCollect", x0, y + BAND_H, c1, CHART_H
-        PlaceShape s, "dash_ch2_hdr", x0 + c1 + GAP, y, w - GAP - c1, BAND_H
-        PlaceShape s, "chtAgeing", x0 + c1 + GAP, y + BAND_H, w - GAP - c1, CHART_H
-        y = y + BAND_H + CHART_H + 18
-    Else
-        PlaceShape s, "dash_ch1_hdr", x0, y, w, BAND_H
-        PlaceShape s, "chtCollect", x0, y + BAND_H, w, CHART_H
-        y = y + BAND_H + CHART_H + GAP
-        PlaceShape s, "dash_ch2_hdr", x0, y, w, BAND_H
-        PlaceShape s, "chtAgeing", x0, y + BAND_H, w, CHART_H
-        y = y + BAND_H + CHART_H + 18
-    End If
+    ' --- charts in pairs under their title bands: side by side, or one above the other on narrow screens
+    For Each k2 In Array(Array("1", "chtCollect", "2", "chtAgeing"), Array("3", "chtGrowth", "4", "chtMembers"), _
+                         Array("5", "cht7Day", "6", "chtMix"))
+        If w >= 760 Then
+            c1 = Int((w - GAP) * 0.6)
+            PlaceShape s, "dash_ch" & k2(0) & "_hdr", x0, y, c1, BAND_H
+            PlaceShape s, k2(1), x0, y + BAND_H, c1, CHART_H
+            PlaceShape s, "dash_ch" & k2(2) & "_hdr", x0 + c1 + GAP, y, w - GAP - c1, BAND_H
+            PlaceShape s, k2(3), x0 + c1 + GAP, y + BAND_H, w - GAP - c1, CHART_H
+            y = y + BAND_H + CHART_H + 18
+        Else
+            PlaceShape s, "dash_ch" & k2(0) & "_hdr", x0, y, w, BAND_H
+            PlaceShape s, k2(1), x0, y + BAND_H, w, CHART_H
+            y = y + BAND_H + CHART_H + GAP
+            PlaceShape s, "dash_ch" & k2(2) & "_hdr", x0, y, w, BAND_H
+            PlaceShape s, k2(3), x0, y + BAND_H, w, CHART_H
+            y = y + BAND_H + CHART_H + 18
+        End If
+    Next k2
     ' --- due list: title band, then the table in cells B:G from the first row under it
     PlaceShape s, "dash_due_hdr", x0, y, w, BAND_H
     With s.Shapes("dash_due_total")
@@ -431,6 +480,7 @@ Public Sub Dash_Refresh()
     Dim monthColl As Double, target As Double, rows() As Variant, n As Long, c As Collection
     Dim r0 As Long, hdr As Range, body As Range, agg As Object, dueAmt As Double, wasRecon As Boolean
     Dim handCash As Double, sv As Object, okRecon As Boolean
+    Dim gS() As Double, gL() As Double, gM() As Double, dc As Object, dd As Object, mix As Object, dy As Date
     On Error GoTo EH
     Set s = WS("shHome")
     If s Is Nothing Then Exit Sub
@@ -474,6 +524,34 @@ Public Sub Dash_Refresh()
         s.Cells(2 + i, 30).Value2 = Loan_BucketLabel(i)                                          ' bar labels (limits from Settings)
         s.Cells(2 + i, 31).Value2 = RoundHalfUp(b(i), 0)
     Next i
+    ' --- growth (AM:AP), last 7 days (AH:AJ) and this month's collection mix (AK:AL)
+    Dash_Growth Date, gS, gL, gM
+    ReDim rows(1 To 12, 1 To 4)
+    For i = 1 To 12
+        rows(i, 1) = s.Cells(1 + i, 27).Value2
+        rows(i, 2) = RoundHalfUp(gS(i), 0): rows(i, 3) = RoundHalfUp(gL(i), 0): rows(i, 4) = gM(i)
+    Next i
+    s.Range("AM2:AM13").NumberFormat = "@"
+    s.Range("AM2:AP13").Value2 = rows
+    s.Range("AM1:AP1").Value2 = Array(T("dash.month"), T("dash.g.savings"), T("dash.g.loans"), T("dash.g.members"))
+    Set dc = Dash_DailyCollection(Date - 6, Date): Set dd = Dash_DailyDisbursed(Date - 6, Date)
+    s.Range("AH2:AH8").NumberFormat = "@"
+    For i = 0 To 6
+        dy = Date - 6 + i
+        s.Cells(2 + i, 34).Value2 = IIf(UseBnDigits(), ToBnDigits(Format$(dy, "dd-mm")), Format$(dy, "dd-mm"))
+        s.Cells(2 + i, 35).Value2 = RoundHalfUp(NzNum(dc(CStr(CLng(dy)))), 0)
+        s.Cells(2 + i, 36).Value2 = RoundHalfUp(NzNum(dd(CStr(CLng(dy)))), 0)
+    Next i
+    s.Range("AH1:AJ1").Value2 = Array(T("rpt.date"), T("dash.collection"), T("rpt.disbursed"))
+    Set mix = Dash_LineMix(DateSerial(Year(Date), Month(Date), 1), Date)
+    s.Range("AK2:AL9").ClearContents
+    i = 2
+    For Each k In Array("LoanPrincipal", "LoanSC", "LoanSavings", "Savings", "Share", "LoanFee", "Bill", "Other")
+        s.Cells(i, 37).Value2 = T("rcpt.lt." & k)
+        s.Cells(i, 38).Value2 = RoundHalfUp(NzNum(mix(k)), 0)
+        i = i + 1
+    Next k
+    s.Range("AK1:AL1").Value2 = Array(T("rpt.particulars"), T("rpt.amount"))
     ' --- chart texts in the screen language, title bands
     On Error Resume Next
     With s.ChartObjects("chtCollect").Chart
@@ -496,12 +574,26 @@ Public Sub Dash_Refresh()
                 RGB(245, 158, 11), RGB(249, 115, 22), RGB(220, 38, 38))
         Next i
     End With
+    For Each k In Array("chtGrowth", "chtMembers", "cht7Day", "chtMix")
+        With s.ChartObjects(CStr(k)).Chart
+            .PlotVisibleOnly = False
+            .HasTitle = False
+            .ChartArea.Font.Name = fn
+            .ChartArea.Format.TextFrame2.TextRange.Font.NameComplexScript = fn
+            .Axes(xlCategory).TickLabels.Font.Name = fn
+            If .HasLegend Then .Legend.Font.Name = fn: .Legend.Font.Size = 10.5
+        End With
+    Next k
     Dim co As ChartObject
     For Each co In s.ChartObjects                      ' charts take the new cell values now
         co.Chart.Refresh                               ' (with screen updating off they could stay stale)
     Next co
     BandText s, "dash_ch1_hdr", "1F4CA", T("dash.chart1"), fn
     BandText s, "dash_ch2_hdr", "23F1", T("dash.chart2"), fn
+    BandText s, "dash_ch3_hdr", "1F4C8", T("dash.chart5"), fn
+    BandText s, "dash_ch4_hdr", "1F465", T("dash.chart6"), fn
+    BandText s, "dash_ch5_hdr", "1F4C5", T("dash.chart3"), fn
+    BandText s, "dash_ch6_hdr", "1F4B0", T("dash.chart4"), fn
     On Error GoTo EH
     ' --- KPI cards: name (small, grey) and figure (large, bold)
     monthColl = NzNum(coll(MonthKey(Date)))
@@ -539,7 +631,7 @@ Public Sub Dash_Refresh()
                 .Font.Name = fn
                 .Font.NameComplexScript = fn
                 .ParagraphFormat.Alignment = msoAlignLeft
-                .Paragraphs(1).Font.Size = 11
+                .Paragraphs(1).Font.Size = 11 * UI_TextScale()
                 .Paragraphs(1).Font.Bold = msoFalse
                 .Paragraphs(1).Font.Fill.ForeColor.RGB = CLR_MUTED
                 .Paragraphs(2).Font.Size = 18
@@ -560,24 +652,6 @@ Public Sub Dash_Refresh()
         .TextFrame2.TextRange.Font.Name = fn
         .TextFrame2.TextRange.Font.NameComplexScript = fn
     End With
-    ' --- big action buttons: icon above the name
-    For Each k In Dash_ActionIds()
-        Set shp = Nothing
-        Set shp = s.Shapes("act_" & k)
-        If Not shp Is Nothing Then
-            shp.TextFrame2.TextRange.Text = UniChar(ActIcon(CStr(k))) & vbCr & T("act." & k)
-            With shp.TextFrame2.TextRange
-                .Font.Name = fn: .Font.NameComplexScript = fn
-                .Font.Size = 13: .Font.Bold = msoTrue
-                .Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
-                With .Paragraphs(1).Font
-                    .Name = "Segoe UI Symbol": .NameComplexScript = "Segoe UI Symbol"
-                    .Size = 18: .Bold = msoFalse
-                End With
-            End With
-            shp.Fill.Transparency = IIf(Act_Enabled(CStr(k)), 0, 0.5)
-        End If
-    Next k
     On Error GoTo EH
     ' --- today's due list: a table under its title band (first row in AG1, set by Dash_Layout)
     r0 = CLng(Val(s.Range("AG1").Value2))
@@ -601,7 +675,7 @@ Public Sub Dash_Refresh()
     Set hdr = s.Range(s.Cells(r0, 2), s.Cells(r0, 7))
     hdr.Value2 = Array(T("rpt.no"), T("rpt.loanno"), T("rpt.memberno"), T("rpt.name"), T("rpt.mobile"), T("rpt.amount"))
     With hdr
-        .Font.Bold = True: .Font.Color = RGB(255, 255, 255): .Font.Size = 11
+        .Font.Bold = True: .Font.Color = RGB(255, 255, 255): .Font.Size = 11 * UI_TextScale()
         .Interior.Color = CLR_PRIMARY
         .VerticalAlignment = xlCenter
         .HorizontalAlignment = xlCenter
@@ -671,7 +745,7 @@ Private Sub BandText(ByVal s As Worksheet, ByVal nm As String, ByVal icon As Str
     With s.Shapes(nm).TextFrame2.TextRange
         .Text = ic & "  " & title
         .Font.Name = fn: .Font.NameComplexScript = fn
-        .Font.Size = 12.5: .Font.Bold = msoTrue
+        .Font.Size = 12.5 * UI_TextScale(): .Font.Bold = msoTrue
         .Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
         .Characters(1, Len(ic)).Font.Name = "Segoe UI Symbol"
     End With

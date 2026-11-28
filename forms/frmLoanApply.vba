@@ -58,7 +58,7 @@ Private Sub UserForm_Initialize()
         Me.Controls(c).MultiLine = True: Me.Controls(c).WordWrap = True: Me.Controls(c).EnterKeyBehavior = True
     Next c
     lblGInfo.ForeColor = CLR_OK: lblG2Info.ForeColor = CLR_OK
-    lstG.ColumnCount = 4: lstG.ColumnWidths = "60 pt;120 pt;80 pt;200 pt"
+    lstG.ColumnCount = 4: lstG.ColumnWidths = "40 pt;100 pt;64 pt;96 pt"
     btnAddG.Enabled = False
     chkG2.Value = False
     EnableG2

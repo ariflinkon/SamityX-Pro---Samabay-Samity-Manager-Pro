@@ -18,5 +18,7 @@
   "loginMode": "PIN",
   "kioskMode": true,
   "theme": {"primary": "1565C0", "accent": "22C55E", "navy": "0B2A5B", "navy2": "1550A8", "bg": "EEF3FA", "surface": "FFFFFF", "soft": "E6ECF5", "border": "B9C6D8", "line": "DCE3EE", "text": "0F172A", "ok": "16A34A", "warn": "EA580C", "err": "DC2626", "muted": "5B6B82"},
-  "homeStyle": "sidebar"
+  "homeStyle": "sidebar",
+  "bnFont": "SolaimanLipi",
+  "enFont": "Segoe UI"
 }
