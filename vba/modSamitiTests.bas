@@ -188,12 +188,13 @@ Private Sub Test_Postings()
     sid = Sav_FindAccount(a, "Compulsory")
     Test_Check "compulsory account opened", LenB(sid) > 0, True
     Test_Step "duplicate NID"
-    Dim dupe As Object
+    Dim dupe As Object, testNid As String
+    testNid = "1990" & Format$(100000000 + Val(Mid$(a, 2)), "000000000")
     Set dupe = Data_GetRecord("tblMembers", a)
-    dupe("NID") = "1990123456789": Mem_Save dupe, a
+    dupe("NID") = testNid: Mem_Save dupe, a
     Set dupe = NewDict()
     dupe("NameBn") = "Member C": dupe("FatherOrHusband") = "F": dupe("Mobile") = "01711000009"
-    dupe("AdmissionDate") = Date: dupe("NomineeName") = "N": dupe("NomineeSharePct") = 100: dupe("NID") = "1990123456789"
+    dupe("AdmissionDate") = Date: dupe("NomineeName") = "N": dupe("NomineeSharePct") = 100: dupe("NID") = testNid
     Test_Check "duplicate NID refused", LenB(Mem_Validate(dupe, "")) > 0, True
     ' receipt: admission fee + 5 shares + savings
     Test_Step "receipt"
@@ -699,6 +700,11 @@ Private Sub Test_Easy()
     u2 = Unit_Ensure("t-901   test block")
     Test_Check "typed unit added once", u1, u2
     Test_Check "unit number / block split", NzStr(Data_GetRecord("tblUnits", u1)("UnitNo")) & "|" & NzStr(Data_GetRecord("tblUnits", u1)("BlockRoadMarket")), "T-901|Test Block"
+    Dim u3 As String, u4 As String
+    u3 = Unit_Ensure("Flat Z-902")
+    u4 = Unit_Ensure("Z-902")
+    Test_Check "flat prefix normalized and deduped", u3, u4
+    Test_Check "flat prefix splits cleanly", NzStr(Data_GetRecord("tblUnits", u3)("UnitType")) & "|" & NzStr(Data_GetRecord("tblUnits", u3)("UnitNo")), "Flat|Z-902"
     a1 = Mem_AreaEnsure("Test New Market")
     a2 = Mem_AreaEnsure("test new  market")
     Test_Check "typed area added once", a1, a2

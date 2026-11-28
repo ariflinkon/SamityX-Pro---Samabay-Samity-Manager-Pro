@@ -1,6 +1,6 @@
 {
  "width": 980,
- "height": 572,
+ "height": 588,
  "controls": [
   {
    "type": "Label",
@@ -17,7 +17,7 @@
    "left": 0,
    "top": 482,
    "width": 980,
-   "height": 90,
+   "height": 106,
    "props": {}
   },
   {
@@ -233,7 +233,7 @@
    "name": "lblFreq",
    "left": 10,
    "top": 186,
-   "width": 120,
+   "width": 118,
    "height": 18,
    "props": {}
   },
@@ -242,79 +242,79 @@
    "name": "cboFreq",
    "left": 10,
    "top": 204,
-   "width": 120,
+   "width": 118,
    "height": 22,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblRateBasis",
-   "left": 136,
+   "left": 134,
    "top": 186,
-   "width": 150,
+   "width": 126,
    "height": 18,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboRateBasis",
-   "left": 136,
+   "left": 134,
    "top": 204,
-   "width": 150,
+   "width": 126,
    "height": 22,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblLoanType",
-   "left": 292,
+   "left": 266,
    "top": 186,
-   "width": 110,
+   "width": 104,
    "height": 18,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboLoanType",
-   "left": 292,
+   "left": 266,
    "top": 204,
-   "width": 110,
+   "width": 104,
    "height": 22,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblSavInst",
-   "left": 408,
+   "left": 376,
    "top": 186,
-   "width": 100,
+   "width": 152,
    "height": 18,
    "props": {}
   },
   {
    "type": "TextBox",
    "name": "txtSavInst",
-   "left": 408,
+   "left": 376,
    "top": 204,
-   "width": 100,
+   "width": 152,
    "height": 22,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblWeekDay",
-   "left": 514,
+   "left": 534,
    "top": 186,
-   "width": 116,
+   "width": 96,
    "height": 18,
    "props": {}
   },
   {
    "type": "ComboBox",
    "name": "cboWeekDay",
-   "left": 514,
+   "left": 534,
    "top": 204,
-   "width": 116,
+   "width": 96,
    "height": 22,
    "props": {}
   },

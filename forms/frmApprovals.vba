@@ -12,7 +12,7 @@ Private Sub UserForm_Initialize()
     UI_FillRef cboCashAcc, "cashacc", Acc_For("CASH")
     txtDate.Text = FmtDate(Date)
     lstItems.ColumnCount = 6
-    lstItems.ColumnWidths = "0 pt;0 pt;70 pt;200 pt;320 pt;100 pt"
+    lstItems.ColumnWidths = "0 pt;0 pt;92 pt;195 pt;300 pt;100 pt"
     LoadItems
 End Sub
 

@@ -226,6 +226,7 @@ Private Sub btnSave_Click()
     Else
         id = Mem_Save(rec, mKeyID)
     End If
+    If rec.Exists("UnitID") Then Unit_AssignOwnerIfEmpty NzStr(rec("UnitID")), id
     LoadMember id
     LoadSearch txtFind.Text
     If isNew Then
