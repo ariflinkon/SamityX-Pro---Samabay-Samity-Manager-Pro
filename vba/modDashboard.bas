@@ -446,6 +446,7 @@ Public Sub Dash_Refresh()
     On Error GoTo EH
     Set s = WS("shHome")
     If s Is Nothing Then Exit Sub
+    gDataBusy = gDataBusy + 1                       ' no sheet protection while the charts redraw (modData)
     Sheet_Unprotect s                               ' charts and cards change: Home may be protected without
     '                                                 UserInterfaceOnly (that flag is lost when the file is reopened)
     fn = UI_Font()
@@ -543,6 +544,10 @@ Public Sub Dash_Refresh()
                 RGB(245, 158, 11), RGB(249, 115, 22), RGB(220, 38, 38))
         Next i
     End With
+    Dim co As ChartObject
+    For Each co In s.ChartObjects                      ' v1.12.0: charts take the new cell values now
+        co.Chart.Refresh                               ' (with screen updating off they could stay stale)
+    Next co
     On Error GoTo EH
     ' --- KPI cards: label (small, slate) and value (large, bold)
     monthColl = NzNum(coll(MonthKey(Date)))
@@ -671,11 +676,14 @@ Public Sub Dash_Refresh()
     s.Range("AG2").Value2 = IIf(n = 0, 1, n)
     Home_PlaceFooter s.Rows(r0 + IIf(n = 0, 1, n) + 1).Top
     Application.ScreenUpdating = True
+    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
     Sheet_ProtectLater s
     Exit Sub
 EH:
+    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
     Application.ScreenUpdating = True
     Sheet_ProtectLater s
+    gUIErrors = gUIErrors & "Dash_Refresh " & Err.Number & " " & Err.Description & vbLf   ' seen by dev checks
     Debug.Print "Dash_Refresh: " & Err.Description
 End Sub
 
