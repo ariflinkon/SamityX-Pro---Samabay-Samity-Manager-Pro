@@ -9,7 +9,8 @@ Option Explicit
 Public Function Cmt_Save(ByVal rec As Object, Optional ByVal id As String = "") As String
     Dim ch As String
     If Not Lic_CanWrite() Then Err.Raise vbObjectError + 2900, , T("post.err.licence")
-    If Data_GetRecord("tblMembers", NzStr(rec("MemberID"))) Is Nothing Then Err.Raise vbObjectError + 2901, , T("mem.err.notfound")
+    rec("Name_bn") = Trim$(NzStr(rec("Name_bn")))
+    If LenB(rec("Name_bn")) = 0 Then Err.Raise vbObjectError + 2901, , T("cmt.err.name")
     If Not IsDateValue(rec("TermStart")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
     If IsDateValue(rec("TermEnd")) Then
         If CDate(rec("TermEnd")) < CDate(rec("TermStart")) Then Err.Raise vbObjectError + 2902, , T("post.err.date")
@@ -17,12 +18,39 @@ Public Function Cmt_Save(ByVal rec As Object, Optional ByVal id As String = "") 
     If LenB(NzStr(rec("IsActive"))) = 0 Then rec("IsActive") = 1
     If LenB(id) = 0 Then
         id = Data_Add("tblCommittee", rec)
-        Audit_Log "CREATE", "Committee", id, NzStr(rec("Post")) & " " & NzStr(rec("MemberID"))
+        Audit_Log "CREATE", "Committee", id, NzStr(rec("Post")) & " " & NzStr(rec("Name_bn"))
     Else
         ch = Data_Update("tblCommittee", id, rec)
         If LenB(ch) > 0 Then Audit_Log "EDIT", "Committee", id, ch
     End If
     Cmt_Save = id
+End Function
+
+' Name of a committee person (v1.12.0 register); old rows and old meeting chairs may still hold a
+' customer member ID, which is shown by the member's name.
+Public Function Cmt_Name(ByVal id As String) As String
+    Dim r As Object
+    If LenB(id) = 0 Then Exit Function
+    Set r = Data_GetRecord("tblCommittee", id)
+    If Not r Is Nothing Then
+        Cmt_Name = NzStr(r("Name_bn"))
+        If LenB(Cmt_Name) = 0 Then Cmt_Name = Mem_Name(NzStr(r("MemberID")))
+    Else
+        Cmt_Name = Mem_Name(id)
+    End If
+End Function
+
+' Active committee for a pick list: CommitteeID, "post: name".
+Public Function Cmt_PickList() As Variant
+    Dim a As Variant, i As Long, r() As Variant
+    a = Data_Select("tblCommittee", "IsActive", 1)
+    If IsEmpty(a) Then Exit Function
+    ReDim r(0 To UBound(a, 1) - 1, 0 To 1)
+    For i = 1 To UBound(a, 1)
+        r(i - 1, 0) = NzStr(a(i, 1))
+        r(i - 1, 1) = ListLabel("CommitteePost", NzStr(a(i, Data_Col("tblCommittee", "Post")))) & ": " & Cmt_Name(NzStr(a(i, 1)))
+    Next i
+    Cmt_PickList = r
 End Function
 
 Public Function Mtg_Save(ByVal rec As Object, Optional ByVal id As String = "") As String
@@ -110,7 +138,7 @@ Public Function Cmt_Current(ByVal asOf As Date) As Variant
         If NzNum(te) = 0 Or NzNum(te) >= CDbl(asOf) Then
             r(n, 0) = NzStr(a(i, 1))
             r(n, 1) = ListLabel("CommitteePost", NzStr(a(i, Data_Col("tblCommittee", "Post"))))
-            r(n, 2) = Mem_Name(NzStr(a(i, Data_Col("tblCommittee", "MemberID"))))
+            r(n, 2) = Cmt_Name(NzStr(a(i, 1)))
             r(n, 3) = FmtDate(a(i, Data_Col("tblCommittee", "TermStart"))) & " - " & FmtDate(te)
             n = n + 1
         End If

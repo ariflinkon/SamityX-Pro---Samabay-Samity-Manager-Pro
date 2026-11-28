@@ -50,6 +50,7 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
 - **Managing committee member**: the member is picked from a list (no., name, mobile) instead of typing a number that was not found; the meeting chair likewise.
 - **Finding a member** by number, mobile or now also by name (when one member fits) everywhere a member is typed, e.g. the member guarantor of a loan. The guarantor box explains it and that guarantors are saved with the application.
 - Fixed: ticking "approve now" with the committee off tried to focus the hidden decision box (run-time error); the year end asked for the AGM decision when the committee is off.
+- **Managing committee is its own register (schema 4)**: committee people (president, vice-president, secretary, treasurer, members of the committee) are entered with name, post, mobile, NID, address and term; they are no longer picked from the customer members (members only take loans and save). The meeting chair is picked from the committee; members who attended a meeting can be written in the new "members who attended" box. Upgrading an older file fills name / mobile / NID of existing committee rows from the member they pointed to (`Mig_V4`). Partners and staff already had their own registers.
 - **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).

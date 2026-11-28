@@ -284,6 +284,7 @@ Public Sub App_Migrate(ByVal fromVersion As Long)
     Select Case fromVersion
         Case 1: Mig_V2
         Case 2: Mig_V3
+        Case 3: Mig_V4
     End Select
 End Sub
 
@@ -305,6 +306,7 @@ Public Function App_RefList(ByVal kind As String) As Variant
         Case "officer": App_RefList = Staff_List(True)
         Case "partner": App_RefList = Partner_List()
         Case "member": App_RefList = MemberPickList()
+        Case "committee": App_RefList = Cmt_PickList()
         Case "recperiod": App_RefList = SimpleList("tblRecoveryPeriods", "Title", "IsActive")
         Case "maprole": App_RefList = Acc_List("")
     End Select
@@ -401,11 +403,14 @@ Public Function App_RecordSpec(ByVal tbl As String) As Variant
             "Designation|fld.Designation|text|", "Mobile|fld.Mobile|text|", "NID|fld.NID|text|", "JoinDate|fld.JoinDate|date|", _
             "BasicSalary|fld.BasicSalary|money|", "Allowance|fld.Allowance|money|", "IsCollector|fld.IsCollector|bool|", _
             "Status|fld.Status|list:StaffStatus|")
-        Case "tblCommittee": App_RecordSpec = Array("MemberID|fld.Member|ref:member|req", "Post|fld.Post|list:CommitteePost|req", _
+        ' v1.12.0: the managing committee is its own register (owners / office bearers), not customer members
+        Case "tblCommittee": App_RecordSpec = Array("Name_bn|fld.NameBn|text|req", "Post|fld.Post|list:CommitteePost|req", _
+            "Mobile|fld.Mobile|text|", "NID|fld.NID|text|", "Address|fld.Address|text|", _
             "TermStart|fld.TermStart|date|req", "TermEnd|fld.TermEnd|date|", "IsActive|fld.IsActive|bool|")
         Case "tblMeetings": App_RecordSpec = Array("MeetingType|fld.MeetingType|list:MeetingType|req", "MeetingNo|fld.MeetingNo|text|", _
             "MeetingDate|fld.MeetingDate|date|req", "Venue|fld.Venue|text|", "Agenda|fld.Agenda|memo|", _
-            "ChairMemberID|fld.Chair|ref:member|", "Attendance|fld.Attendance|int|", "MinutesNote|fld.Minutes|memo|")
+            "ChairMemberID|fld.Chair|ref:committee|", "Attendance|fld.Attendance|int|", "AttendeesNote|fld.Attendees|memo|", _
+            "MinutesNote|fld.Minutes|memo|")
         Case "tblResolutions": App_RecordSpec = Array("ResolutionNo|fld.ResolutionNo|text|req", "MeetingID|fld.Meeting|ref:meeting|", _
             "ResDate|fld.ResDate|date|req", "Subject|fld.Subject|text|req", "ResolutionText|fld.ResolutionText|memo|")
         Case "tblLoanProducts": App_RecordSpec = Array("Code|fld.Code|text|req", "Name_bn|fld.Name_bn|text|req", "Name_en|fld.Name_en|text|", _
@@ -466,7 +471,7 @@ Public Function App_RecordListCols(ByVal tbl As String) As Variant
         Case "tblAreas": App_RecordListCols = Array("AreaName", "Market", "CollectorStaffID", "CollectionDay")
         Case "tblUnits": App_RecordListCols = Array("UnitNo", "BlockRoadMarket", "OwnerMemberID", "MonthlyCharge")
         Case "tblStaff": App_RecordListCols = Array("NameBn", "Designation", "Mobile", "Status")
-        Case "tblCommittee": App_RecordListCols = Array("Post", "MemberID", "TermStart", "TermEnd")
+        Case "tblCommittee": App_RecordListCols = Array("Post", "Name_bn", "Mobile", "TermStart", "TermEnd")
         Case "tblMeetings": App_RecordListCols = Array("MeetingNo", "MeetingType", "MeetingDate", "Venue")
         Case "tblResolutions": App_RecordListCols = Array("ResolutionNo", "ResDate", "Subject")
         Case "tblLoanProducts": App_RecordListCols = Array("Code", "Name_bn", "Method", "RatePct")
@@ -491,7 +496,8 @@ End Function
 
 Public Function App_RecordDisplay(ByVal tbl As String, ByVal col As String, ByVal v As Variant) As String
     Select Case col
-        Case "OwnerMemberID", "MemberID", "ChairMemberID": App_RecordDisplay = Mem_No(NzStr(v)) & " " & Mem_Name(NzStr(v))
+        Case "ChairMemberID": App_RecordDisplay = Cmt_Name(NzStr(v))          ' committee person (old files: a member)
+        Case "OwnerMemberID", "MemberID": App_RecordDisplay = Mem_No(NzStr(v)) & " " & Mem_Name(NzStr(v))
         Case "CollectorStaffID", "OfficerID", "StaffID": App_RecordDisplay = Staff_Name(NzStr(v))
         Case "PartnerID": App_RecordDisplay = Partner_Name(NzStr(v))
         Case "TxnType": App_RecordDisplay = ListLabel("PartnerTxnType", NzStr(v))

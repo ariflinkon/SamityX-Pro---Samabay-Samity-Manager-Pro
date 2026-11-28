@@ -156,14 +156,21 @@ Public Function UiCheck_Committee() As String
     WfStep "switch off: loan approved without a decision number", NzStr(Data_GetRecord("tblLoans", lid)("Status"))
     Setting_Set "CommitteeEnabled", "1"
     WfStep "switch on: committee menus shown", "meetings tile visible " & App_TileVisible("btnMeetings")
-    Set d = NewDict(): d("MemberID") = mem: d("Post") = NzStr(Data_Select("tblLists", "ListName", "CommitteePost")(1, Data_Col("tblLists", "Code")))
+    Set d = NewDict(): d("Name_bn") = "Rahim Uddin": d("Post") = "President": d("Mobile") = "01911000001"
     d("TermStart") = Date: d("IsActive") = 1
     cid = App_RecordSave("tblCommittee", "", d)
-    WfStep "committee member added (picked from the list)", cid
+    WfStep "committee person added to its own register (President)", cid & " " & Cmt_Name(cid)
+    WfStep "committee pick list (not customer members)", CStr(UBound(App_RefList("committee"), 1) + 1) & " person(s): " & App_RefList("committee")(0, 1)
+    Set d = NewDict(): d("MemberID") = mem: d("Post") = "Member": d("TermStart") = Date: d("IsActive") = 1
+    Data_Add "tblCommittee", d
+    Mig_V4
+    WfStep "old committee row (customer member) moved over by the upgrade", Cmt_Name(NzStr(Data_RecordAt("tblCommittee", Data_Count("tblCommittee"))("CommitteeID")))
     Set d = NewDict(): d("MeetingType") = NzStr(Data_Select("tblLists", "ListName", "MeetingType")(1, Data_Col("tblLists", "Code")))
-    d("MeetingNo") = "M-1": d("MeetingDate") = Date: d("ChairMemberID") = mem: d("Agenda") = "Loans"
+    d("MeetingNo") = "M-1": d("MeetingDate") = Date: d("ChairMemberID") = cid: d("Agenda") = "Loans"
+    d("AttendeesNote") = "0013 Linkon, 0014 Karim"
     mid_ = App_RecordSave("tblMeetings", "", d)
-    WfStep "meeting recorded", mid_
+    WfStep "meeting recorded", mid_ & ", chair " & App_RecordDisplay("tblMeetings", "ChairMemberID", cid) & ", attended: " & _
+        NzStr(Data_GetRecord("tblMeetings", mid_)("AttendeesNote"))
     Set d = NewDict(): d("ResolutionNo") = "R-2026-01": d("MeetingID") = mid_: d("ResDate") = Date: d("Subject") = "Loan approval"
     WfStep "decision recorded", App_RecordSave("tblResolutions", "", d)
     v = Res_List()

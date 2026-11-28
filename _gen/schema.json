@@ -4,7 +4,7 @@
   "code": "SAMITIPRO",
   "keyPrefix": "SMT",
   "version": "1.12.0",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "fileName": "SamityX Pro",
   "serverUrl": "https://license.geckox.net",
   "orgLabel_bn": "সমিতি",
@@ -35,7 +35,7 @@
    "muted": "6B7280"
   }
  },
- "schemaVersion": 3,
+ "schemaVersion": 4,
  "sheets": [
   {
    "codeName": "shHome",
@@ -2848,6 +2848,26 @@
      "width": 7
     },
     {
+     "name": "Name_bn",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "Mobile",
+     "type": "T",
+     "width": 13
+    },
+    {
+     "name": "NID",
+     "type": "T",
+     "width": 16
+    },
+    {
+     "name": "Address",
+     "type": "T",
+     "width": 30
+    },
+    {
      "name": "CreatedBy",
      "type": "T",
      "width": 12
@@ -2925,6 +2945,11 @@
      "name": "MinutesNote",
      "type": "T",
      "width": 30
+    },
+    {
+     "name": "AttendeesNote",
+     "type": "T",
+     "width": 40
     },
     {
      "name": "CreatedBy",

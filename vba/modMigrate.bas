@@ -150,6 +150,25 @@ Private Sub Nominees()
     If recs.Count > 0 Then Data_AddMany "tblNominees", recs
 End Sub
 
+' Schema 3 -> 4 (v1.12.0): the committee became its own register. Rows that point to a customer
+' member get that member's name and mobile, so nothing is lost.
+Public Sub Mig_V4()
+    Dim a As Variant, i As Long, d As Object, mid_ As String, m As Object
+    a = Data_GetAll("tblCommittee")
+    If IsEmpty(a) Then Exit Sub
+    For i = 1 To UBound(a, 1)
+        mid_ = NzStr(a(i, Data_Col("tblCommittee", "MemberID")))
+        If LenB(NzStr(a(i, Data_Col("tblCommittee", "Name_bn")))) = 0 And LenB(mid_) > 0 Then
+            Set m = Data_GetRecord("tblMembers", mid_)
+            If Not m Is Nothing Then
+                Set d = NewDict()
+                d("Name_bn") = NzStr(m("NameBn")): d("Mobile") = NzStr(m("Mobile")): d("NID") = NzStr(m("NID"))
+                Data_Update "tblCommittee", NzStr(a(i, 1)), d
+            End If
+        End If
+    Next i
+End Sub
+
 Public Sub Mig_V3()
     Dim t0 As Double
     t0 = Timer
