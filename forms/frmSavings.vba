@@ -109,31 +109,46 @@ Private Sub ProductChanged()
     UpdatePreview
 End Sub
 
-' Live preview while an account is being opened: maturity date and the profit it will pay.
+' Live preview while an account is being opened, in plain words (v1.12.0): what is deposited, the
+' yearly profit rate, the profit it will earn and what the member gets at the end.
 Private Sub UpdatePreview()
     Dim m As Double, r As Double, tn As Long, ok As Boolean, ok2 As Boolean, ok3 As Boolean, d As Variant, pm As String
+    Dim n As Double, ppy As Double, prof As Double
     If mLoading Then Exit Sub
     lblMatInfo.Caption = ""
+    m = ParseAmount(txtMonthly.Text, ok2): r = ParseAmount(txtRate.Text, ok3)
+    If Not ok2 Then m = 0
+    If Not ok3 Then r = 0
+    d = ParseDate(txtDate.Text)
     Select Case UI_ComboCode(cboProduct)
         Case "FDR", "DPS"
-        Case Else: Exit Sub
+            tn = TenureMonths(ok)
+            If Not ok Or tn <= 0 Or IsEmpty(d) Then Exit Sub
+        Case Else                                           ' general / compulsory savings: profit per year
+            If r > 0 Then lblMatInfo.Caption = TF("sav.calc.gen", r, FmtMoney(IIf(m > 0, m, 10000), False, 0), _
+                FmtMoney(IIf(m > 0, m, 10000) * r / 100#))
+            UI_FitWrapLabel lblMatInfo
+            Exit Sub
     End Select
-    tn = TenureMonths(ok)
-    m = ParseAmount(txtMonthly.Text, ok2): r = ParseAmount(txtRate.Text, ok3)
-    d = ParseDate(txtDate.Text)
-    If Not ok Or tn <= 0 Or IsEmpty(d) Then Exit Sub
     If UI_ComboCode(cboProduct) = "FDR" Then
         pm = UI_ComboCode(cboProfitMode)
-        If Not ok2 Or Not ok3 Or m <= 0 Then
+        If m <= 0 Or r <= 0 Then
             lblMatInfo.Caption = TF("fdr.preview0", FmtDate(DateAdd("m", tn, CDate(d))))
         Else
             lblMatInfo.Caption = TF("fdr.preview", FmtDate(DateAdd("m", tn, CDate(d))), ListLabel("ProfitMode", pm), _
                 FmtMoney(Fdr_PeriodProfit(m, r, tn, pm)), FmtMoney(Fdr_TermProfit(m, r, tn, pm)), _
-                FmtMoney(m + Fdr_TermProfit(m, r, tn, pm)))
+                FmtMoney(m + Fdr_TermProfit(m, r, tn, pm)), FmtMoney(m), r)
         End If
+    ElseIf m > 0 Then                                       ' DPS: same formula as Sav_MaturityValue
+        ppy = Loan_PeriodsPerYear(IIf(LenB(UI_ComboCode(cboFreq)) = 0, "Monthly", UI_ComboCode(cboFreq)))
+        n = tn * ppy / 12#
+        prof = RoundTaka(m * r / 100# / ppy * n * (n + 1) / 2#)
+        lblMatInfo.Caption = TF("sav.calc.dps", FmtMoney(m), n, FmtMoney(m * n), r, FmtMoney(prof), _
+            FmtDate(DateAdd("m", tn, CDate(d))), FmtMoney(m * n + prof))
     Else
         lblMatInfo.Caption = TF("fdr.preview0", FmtDate(DateAdd("m", tn, CDate(d))))
     End If
+    UI_FitWrapLabel lblMatInfo
 End Sub
 
 Private Sub cboProduct_Change()
