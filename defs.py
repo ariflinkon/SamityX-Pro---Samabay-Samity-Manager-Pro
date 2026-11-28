@@ -534,6 +534,7 @@ SETTINGS = [('OfficeUpazila', '', 'text', 'org', 15, 1),
  ('MinMembershipMonths', '6', 'int', 'rules', 27, 1),
  ('SavingsLoanRatioPct', '25', 'percent', 'rules', 28, 1),
  ('OneOpenLoanOnly', '1', 'bool', 'rules', 29, 1),
+ ('CommitteeEnabled', '0', 'bool', 'rules', 29, 1),   # v1.12.0: committee / meetings / decision numbers (off = not asked)
  ('SavingsProfitBasis', 'MIN', 'list:ProfitBasis', 'rules', 30, 1),
  ('DividendWeighted', '0', 'bool', 'rules', 31, 1),
  ('MonthlyCollectionTarget', '0', 'money', 'rules', 32, 1),

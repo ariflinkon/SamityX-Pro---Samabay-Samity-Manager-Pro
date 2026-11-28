@@ -19,6 +19,7 @@ SET016,WeeklyHoliday,Fri,list:WeekDay,rules,25,1
 SET017,LoanFundEnabled,1,bool,rules,26,1
 SET018,MinMembershipMonths,6,int,rules,27,1
 SET019,SavingsLoanRatioPct,25,percent,rules,28,1
+SET920,CommitteeEnabled,0,bool,rules,29,1
 SET020,OneOpenLoanOnly,1,bool,rules,29,1
 SET021,SavingsProfitBasis,MIN,list:ProfitBasis,rules,30,1
 SET022,DividendWeighted,0,bool,rules,31,1

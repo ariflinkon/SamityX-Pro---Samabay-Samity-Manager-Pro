@@ -198,7 +198,7 @@
    "props": {}
   },
   {
-   "type": "TextBox",
+   "type": "ComboBox",
    "name": "txtResNow",
    "left": 390,
    "top": 488,

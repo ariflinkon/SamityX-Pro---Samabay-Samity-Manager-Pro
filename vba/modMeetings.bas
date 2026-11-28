@@ -62,6 +62,38 @@ Public Function Res_Save(ByVal rec As Object, Optional ByVal id As String = "") 
     Res_Save = id
 End Function
 
+' v1.12.0: Settings > Rules "CommitteeEnabled". Off (default for small samities): no committee,
+' meeting or decision menus, and loans, shares and the year end do not ask for a decision number.
+Public Function Committee_On() As Boolean
+    Committee_On = (Setting_Get("CommitteeEnabled", "0") = "1")
+End Function
+
+' Decisions for a pick list: ResolutionNo, "date  subject" (newest first is not needed: few rows).
+Public Function Res_List() As Variant
+    Dim a As Variant, i As Long, r() As Variant
+    a = Data_GetAll("tblResolutions")
+    If IsEmpty(a) Then Exit Function
+    ReDim r(0 To UBound(a, 1) - 1, 0 To 1)
+    For i = 1 To UBound(a, 1)
+        r(i - 1, 0) = NzStr(a(i, Data_Col("tblResolutions", "ResolutionNo")))
+        r(i - 1, 1) = FmtDate(a(i, Data_Col("tblResolutions", "ResDate"))) & "  " & NzStr(a(i, Data_Col("tblResolutions", "Subject")))
+    Next i
+    Res_List = r
+End Function
+
+' Turns a decision-number text box (now a combo box) into a pick list of the recorded decisions;
+' typing a number still works.
+Public Sub Res_FillCombo(ByVal cbo As Object)
+    Dim v As Variant
+    On Error Resume Next
+    cbo.Clear
+    cbo.ColumnCount = 2: cbo.BoundColumn = 1: cbo.TextColumn = 1
+    cbo.ColumnWidths = "90 pt;260 pt": cbo.ListWidth = 360
+    cbo.Style = 0                                       ' a list to pick from, or type
+    v = Res_List()
+    If Not IsEmpty(v) Then cbo.List = v
+End Sub
+
 Public Function Res_Exists(ByVal resolutionNo As String) As Boolean
     Res_Exists = (Data_FindRow("tblResolutions", "ResolutionNo", Trim$(resolutionNo)) > 0)
 End Function

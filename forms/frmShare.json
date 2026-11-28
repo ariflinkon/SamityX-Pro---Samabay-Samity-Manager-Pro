@@ -115,7 +115,7 @@
    "props": {}
   },
   {
-   "type": "TextBox",
+   "type": "ComboBox",
    "name": "txtRes",
    "left": 242,
    "top": 178,

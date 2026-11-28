@@ -192,7 +192,7 @@ Public Function YE_Post(ByVal anyDateInFY As Date, ByVal agmResolutionNo As Stri
     Dim d As Object, yid As String, w As Object, totW As Double, recs As New Collection, divTot As Double, amt As Double
     Dim m As Date, undist As Double
     If Not Lic_CanWrite() Then Err.Raise vbObjectError + 3000, , T("post.err.licence")
-    If LenB(Trim$(agmResolutionNo)) = 0 Then Err.Raise vbObjectError + 3001, , T("ye.err.agm")
+    If Committee_On() And LenB(Trim$(agmResolutionNo)) = 0 Then Err.Raise vbObjectError + 3001, , T("ye.err.agm")
     Set r = YE_Compute(anyDateInFY, weighted)
     If YE_IsPosted(r("FY")) Then Err.Raise vbObjectError + 3002, , TF("ye.err.posted", r("FY"))
     If r("FYEnd") >= Date Then Err.Raise vbObjectError + 3003, , T("ye.err.notended")

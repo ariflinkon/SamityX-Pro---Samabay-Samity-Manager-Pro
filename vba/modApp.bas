@@ -47,7 +47,7 @@ Public Function App_ActionSpec(ByVal id As String, ByRef perm As String, ByRef i
         Case "btnBillGenerate": perm = "BILLING": isWrite = True: scope = "COLONY"
         Case "btnStaff":        perm = "PAYROLL": isWrite = True
         Case "btnSalary":       perm = "PAYROLL": isWrite = True
-        Case "btnCommittee", "btnMeetings", "btnResolutions": perm = "MEETINGS": isWrite = True
+        Case "btnCommittee", "btnMeetings", "btnResolutions": perm = "MEETINGS": isWrite = True: scope = "COMMITTEE"
         Case "btnYearEnd":      perm = "YEAREND": isWrite = True
         Case "btnAccounts", "btnLoanProducts", "btnFunds", "btnHolidays", "btnPeriods": perm = "MASTERS": isWrite = True
         Case "btnBillHeads":    perm = "MASTERS": isWrite = True: scope = "COLONY"
@@ -71,6 +71,7 @@ End Function
 
 Public Function App_ScopeOK(ByVal scope As String) As Boolean
     If scope = "PARTNERS" Then App_ScopeOK = Partner_IsEnabled(): Exit Function
+    If scope = "COMMITTEE" Then App_ScopeOK = Committee_On(): Exit Function
     App_ScopeOK = (LenB(scope) = 0) Or (SocietyType() = UCase$(scope))
 End Function
 
@@ -303,6 +304,7 @@ Public Function App_RefList(ByVal kind As String) As Variant
         Case "meeting": App_RefList = SimpleList("tblMeetings", "MeetingNo", "", "MeetingDate")
         Case "officer": App_RefList = Staff_List(True)
         Case "partner": App_RefList = Partner_List()
+        Case "member": App_RefList = MemberPickList()
         Case "recperiod": App_RefList = SimpleList("tblRecoveryPeriods", "Title", "IsActive")
         Case "maprole": App_RefList = Acc_List("")
     End Select
@@ -359,6 +361,20 @@ Private Function IdAt(ByVal tbl As String, ByVal r As Long) As String
     IdAt = NzStr(Data_Lo(tbl).DataBodyRange.Cells(r, 1).Value2)
 End Function
 
+' Active members for a pick list: MemberID, "0013  Name  (mobile)".
+Private Function MemberPickList() As Variant
+    Dim a As Variant, i As Long, r() As Variant, n As Long
+    a = Data_Select("tblMembers", "Status", "Active")
+    If IsEmpty(a) Then Exit Function
+    ReDim r(0 To UBound(a, 1) - 1, 0 To 1)
+    For i = 1 To UBound(a, 1)
+        r(i - 1, 0) = NzStr(a(i, 1))
+        r(i - 1, 1) = NzStr(a(i, Data_Col("tblMembers", "MemberNo"))) & "  " & NzStr(a(i, Data_Col("tblMembers", "NameBn"))) & _
+            IIf(LenB(NzStr(a(i, Data_Col("tblMembers", "Mobile")))) > 0, "  (" & NzStr(a(i, Data_Col("tblMembers", "Mobile"))) & ")", "")
+    Next i
+    MemberPickList = r
+End Function
+
 Public Function App_RefDisplay(ByVal kind As String, ByVal id As String) As String
     Dim r As Object
     If LenB(id) = 0 Then Exit Function
@@ -385,11 +401,11 @@ Public Function App_RecordSpec(ByVal tbl As String) As Variant
             "Designation|fld.Designation|text|", "Mobile|fld.Mobile|text|", "NID|fld.NID|text|", "JoinDate|fld.JoinDate|date|", _
             "BasicSalary|fld.BasicSalary|money|", "Allowance|fld.Allowance|money|", "IsCollector|fld.IsCollector|bool|", _
             "Status|fld.Status|list:StaffStatus|")
-        Case "tblCommittee": App_RecordSpec = Array("MemberID|fld.Member|lookup:member|req", "Post|fld.Post|list:CommitteePost|req", _
+        Case "tblCommittee": App_RecordSpec = Array("MemberID|fld.Member|ref:member|req", "Post|fld.Post|list:CommitteePost|req", _
             "TermStart|fld.TermStart|date|req", "TermEnd|fld.TermEnd|date|", "IsActive|fld.IsActive|bool|")
         Case "tblMeetings": App_RecordSpec = Array("MeetingType|fld.MeetingType|list:MeetingType|req", "MeetingNo|fld.MeetingNo|text|", _
             "MeetingDate|fld.MeetingDate|date|req", "Venue|fld.Venue|text|", "Agenda|fld.Agenda|memo|", _
-            "ChairMemberID|fld.Chair|lookup:member|", "Attendance|fld.Attendance|int|", "MinutesNote|fld.Minutes|memo|")
+            "ChairMemberID|fld.Chair|ref:member|", "Attendance|fld.Attendance|int|", "MinutesNote|fld.Minutes|memo|")
         Case "tblResolutions": App_RecordSpec = Array("ResolutionNo|fld.ResolutionNo|text|req", "MeetingID|fld.Meeting|ref:meeting|", _
             "ResDate|fld.ResDate|date|req", "Subject|fld.Subject|text|req", "ResolutionText|fld.ResolutionText|memo|")
         Case "tblLoanProducts": App_RecordSpec = Array("Code|fld.Code|text|req", "Name_bn|fld.Name_bn|text|req", "Name_en|fld.Name_en|text|", _

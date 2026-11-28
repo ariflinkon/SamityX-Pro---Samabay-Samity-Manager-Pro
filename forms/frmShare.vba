@@ -15,6 +15,9 @@ Private Sub UserForm_Initialize()
     UI_FillRef cboCashAcc, "cashacc", Acc_For("CASH")
     txtDate.Text = FmtDate(Date)
     txtMember.Font.Name = "Segoe UI": txtTo.Font.Name = "Segoe UI"
+    ' v1.12.0: decision number only when the committee is used (Settings > Rules); picked from a list
+    lblRes.Visible = Committee_On(): txtRes.Visible = Committee_On()
+    If Committee_On() Then Res_FillCombo txtRes
 End Sub
 
 Private Sub UserForm_Activate()

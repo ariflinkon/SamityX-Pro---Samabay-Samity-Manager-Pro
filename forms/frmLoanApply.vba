@@ -66,11 +66,14 @@ Private Sub UserForm_Initialize()
     chkApproveNow.Caption = T("easy.approvenow"): lblResNow.Caption = T("shr.resolution")
     chkApproveNow.Value = False: txtResNow.Enabled = False
     If cboProduct.ListCount > 0 And cboProduct.ListIndex < 0 Then cboProduct.ListIndex = 0   ' defaults of the first product
+    ' v1.12.0: decision number only when the committee is used (Settings > Rules); picked from a list
+    lblResNow.Visible = Committee_On(): txtResNow.Visible = Committee_On()
+    If Committee_On() Then Res_FillCombo txtResNow
 End Sub
 
 Private Sub chkApproveNow_Click()
     txtResNow.Enabled = chkApproveNow.Value
-    If chkApproveNow.Value Then txtResNow.SetFocus
+    If chkApproveNow.Value And txtResNow.Visible Then txtResNow.SetFocus   ' hidden when the committee is off
 End Sub
 
 '--- tabs: 1 guarantor 1, 2 guarantor 2, 3 references -------------------------------
@@ -138,7 +141,7 @@ End Sub
 Private Sub ShowMemberInfo(ByVal tb As Object, ByVal lb As Object)
     Dim gid As String
     lb.Caption = ""
-    If LenB(Trim$(tb.Text)) = 0 Then Exit Sub
+    If LenB(Trim$(tb.Text)) = 0 Then lb.Caption = T("loan.ghint"): lb.ForeColor = CLR_MUTED: Exit Sub
     gid = Mem_Resolve(tb.Text)
     If LenB(gid) = 0 Then
         lb.Caption = T("mem.err.notfound"): lb.ForeColor = CLR_ERR
@@ -382,7 +385,7 @@ Private Sub btnApply_Click()
     Set g2 = ReadGuarantor("G2", ok): If Not ok Then Exit Sub
     msg = Loan_CheckParties(mMember, UI_ComboCode(cboProduct), g1, g2, ReadReference(1), ReadReference(2), where)
     If LenB(msg) > 0 Then UI_SetError Me, msg: ShowTab where: Exit Sub
-    If chkApproveNow.Value And LenB(Trim$(txtResNow.Text)) = 0 Then     ' asked before saving, not after
+    If chkApproveNow.Value And Committee_On() And LenB(Trim$(txtResNow.Text)) = 0 Then     ' asked before saving, not after
         If Sec_Can("LOAN_APPROVE") Then UI_SetError Me, T("easy.err.resnow"): txtResNow.SetFocus: Exit Sub
     End If
     mLoan = Loan_ApplyWithParties(mMember, UI_ComboCode(cboProduct), amt, n, txtPurpose.Text, d, Options(), _
@@ -401,7 +404,7 @@ End Sub
 Private Sub ApproveAndDisburse(ByVal amt As Double, ByVal d As Date)
     Dim l As Object, firstDue As Date, id As String
     On Error GoTo EH
-    If LenB(Trim$(txtResNow.Text)) = 0 Then UI_SetError Me, T("easy.err.resnow"): txtResNow.SetFocus: Exit Sub
+    If Committee_On() And LenB(Trim$(txtResNow.Text)) = 0 Then UI_SetError Me, T("easy.err.resnow"): txtResNow.SetFocus: Exit Sub
     If Not Sec_Can("LOAN_APPROVE") Or Not Sec_Can("LOAN_DISBURSE") Then UI_SetError Me, T("easy.err.rightsnow"): Exit Sub
     Set l = Data_GetRecord("tblLoans", mLoan)
     If Not UI_Confirm(TF("easy.confirmnow", NzStr(l("LoanNo")), FmtMoney(amt))) Then Exit Sub

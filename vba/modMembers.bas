@@ -333,7 +333,14 @@ Public Function Mem_Resolve(ByVal key As String) As String
     End If
     If r = 0 Then r = Data_FindRow("tblMembers", "MemberID", UCase$(key))
     If r = 0 Then r = Data_FindRow("tblMembers", "Mobile", Mem_NormalizeMobile(key))
-    If r = 0 Then Exit Function
+    If r = 0 Then                                       ' v1.12.0: a name (or part of it) that fits one member
+        Dim hits As Variant
+        hits = Mem_Search(key, True)
+        If Not IsEmpty(hits) Then
+            If UBound(hits, 1) = 0 Then Mem_Resolve = NzStr(hits(0, 0))
+        End If
+        Exit Function
+    End If
     Mem_Resolve = NzStr(Data_Lo("tblMembers").DataBodyRange.Cells(r, 1).Value2)
 End Function
 

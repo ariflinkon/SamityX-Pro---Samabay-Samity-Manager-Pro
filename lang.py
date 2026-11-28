@@ -534,7 +534,7 @@ L += [
     ('loan.check', 'যোগ্যতা যাচাই', 'Check eligibility'),
     ('loan.apply', 'আবেদন সংরক্ষণ', 'Save application'),
     ('loan.ghead', 'জামিনদার', 'Guarantors'),
-    ('loan.gmember', 'সদস্য জামিনদার (নং)', 'Member guarantor (no.)'),
+    ('loan.gmember', 'সদস্য জামিনদার (নং/নাম/মোবাইল)', 'Member guarantor (no./name/mobile)'),
     ('loan.gname', 'বা বাইরের জামিনদারের নাম', 'or outside guarantor name'),
     ('loan.show', 'ঋণ (নং / সদস্য নং)', 'Loan (no. / member no.)'),
     ('loan.aphead', 'কমিটির অনুমোদন', 'Committee approval'),
@@ -1589,4 +1589,6 @@ L += [
     ('loan.calcsav', 'সঞ্চয়: প্রতি কিস্তির সাথে আরও {0} সদস্যের নিজের সঞ্চয় হিসাবে জমা হবে (এটা ঋণ শোধ নয়)। তাই প্রতি কিস্তিতে মোট দেবেন {1}।', 'Savings: {0} more is paid with each instalment into the own savings of the member (not loan repayment), so each payment is {1}.'),
     ('sav.calc.gen', 'মুনাফা বছরে {0}% হারে: {1} টাকা পুরো এক বছর জমা থাকলে প্রায় {2} মুনাফা পাবেন (যত দিন জমা থাকে সেই দিনের হিসাবে)।', 'Profit {0}% a year: {1} kept for a full year earns about {2} (counted by the days it stays).'),
     ('sav.calc.dps', 'প্রতি কিস্তিতে {0} × {1}টি কিস্তি = মোট জমা {2}। মুনাফা বছরে {3}% হারে প্রায় {4}। মেয়াদ শেষে ({5}) পাবেন প্রায় {6}।', 'Each instalment {0} x {1} instalments = deposits {2}. Profit at {3}% a year about {4}. At maturity ({5}) about {6}.'),
+    ('loan.ghint', 'সদস্য হলে নং, নাম বা মোবাইল লিখুন; আবেদনের সাথেই সংরক্ষণ হবে', 'Member: type no., name or mobile; saved with the application'),
+    ('set.CommitteeEnabled', 'কমিটি, সভা ও সিদ্ধান্ত নং ব্যবহার করুন (ঋণ অনুমোদনে সিদ্ধান্ত নং লাগবে)', 'Use committee, meetings and decision numbers (loan approval asks for one)'),
 ]

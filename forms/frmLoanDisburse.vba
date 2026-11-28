@@ -26,6 +26,10 @@ Private Sub UserForm_Initialize()
     lstLoans.ColumnCount = 6
     lstLoans.ColumnWidths = "0 pt;80 pt;70 pt;250 pt;110 pt;120 pt"
     cboShow.ListIndex = 0
+    ' v1.12.0: decision number only when the committee is used (Settings > Rules); picked from a list
+    lblRes.Visible = Committee_On(): txtRes.Visible = Committee_On()
+    lblRes2.Visible = Committee_On(): txtRes2.Visible = Committee_On()
+    If Committee_On() Then Res_FillCombo txtRes: Res_FillCombo txtRes2
 End Sub
 
 Private Sub UserForm_Activate()
@@ -91,7 +95,7 @@ Private Sub btnApprove_Click()
     If Not Sec_Require("LOAN_APPROVE") Then Exit Sub
     If Not UI_GetAmount(Me, txtApproved, amt) Then Exit Sub
     If Not UI_GetDate(Me, txtApDate, d) Then Exit Sub
-    If Not Res_Exists(txtRes.Text) Then
+    If Committee_On() And Not Res_Exists(txtRes.Text) Then
         If Not UI_Confirm(T("loan.warnres")) Then Exit Sub
     End If
     Loan_Approve mLoan, amt, txtRes.Text, d

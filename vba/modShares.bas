@@ -74,7 +74,7 @@ Public Function Shr_Transfer(ByVal fromID As String, ByVal toID As String, ByVal
     If fromID = toID Then Err.Raise vbObjectError + 2302, , T("shr.err.same")
     If Not Mem_IsActive(toID) Then Err.Raise vbObjectError + 2303, , T("shr.err.toinactive")
     If Shr_Qty(fromID) < qty Then Err.Raise vbObjectError + 2304, , TF("shr.err.notenough", Shr_Qty(fromID))
-    If LenB(Trim$(resolutionNo)) = 0 Then Err.Raise vbObjectError + 2305, , T("shr.err.resolution")
+    If Committee_On() And LenB(Trim$(resolutionNo)) = 0 Then Err.Raise vbObjectError + 2305, , T("shr.err.resolution")
     amt = RoundHalfUp(qty * Shr_FaceValue(), 2)
     Set lines = Post_NewLines()
     Post_AddLine lines, ACC_SHARE, amt, 0, fromID, "Share", fromID

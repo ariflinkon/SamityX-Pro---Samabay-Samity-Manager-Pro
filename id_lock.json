@@ -53,7 +53,8 @@
   "BackDateDaysCollector": "SET916",
   "DashTopOfficers": "SET917",
   "GuarantorMin": "SET918",
-  "LoanRefsRequired": "SET919"
+  "LoanRefsRequired": "SET919",
+  "CommitteeEnabled": "SET920"
  },
  "tblLists": {
   "Language|bn": "LST0001",

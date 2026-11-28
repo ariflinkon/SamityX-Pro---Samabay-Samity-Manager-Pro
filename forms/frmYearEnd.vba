@@ -22,6 +22,8 @@ Private Sub UserForm_Initialize()
     UI_FillRef cboYE, "yearend"
     txtPayDate.Text = FmtDate(Date)
     txtFY.Font.Name = "Segoe UI"
+    ' v1.12.0: AGM decision number only when the committee is used (Settings > Rules)
+    lblAGM.Visible = Committee_On(): txtAGM.Visible = Committee_On()
 End Sub
 
 Private Sub UserForm_Activate()
@@ -60,7 +62,7 @@ Private Sub btnPost_Click()
     If Not Lic_RequireWrite() Then Exit Sub
     If Not Sec_Require("YEAREND") Then Exit Sub
     If Not UI_GetDate(Me, txtFY, d) Then Exit Sub
-    If LenB(Trim$(txtAGM.Text)) = 0 Then UI_SetError Me, T("ye.err.agm"): txtAGM.SetFocus: Exit Sub
+    If Committee_On() And LenB(Trim$(txtAGM.Text)) = 0 Then UI_SetError Me, T("ye.err.agm"): txtAGM.SetFocus: Exit Sub
     If Not UI_Confirm(TF("ye.confirm", FYLabel(d), txtAGM.Text)) Then Exit Sub
     Application.Cursor = xlWait
     yid = YE_Post(d, txtAGM.Text, chkWeighted.Value)

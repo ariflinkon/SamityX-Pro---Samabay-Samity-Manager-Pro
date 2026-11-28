@@ -86,7 +86,7 @@
    "props": {}
   },
   {
-   "type": "TextBox",
+   "type": "ComboBox",
    "name": "txtRes",
    "left": 136,
    "top": 274,
@@ -275,7 +275,7 @@
    "props": {}
   },
   {
-   "type": "TextBox",
+   "type": "ComboBox",
    "name": "txtRes2",
    "left": 328,
    "top": 418,

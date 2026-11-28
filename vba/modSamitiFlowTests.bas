@@ -134,3 +134,51 @@ Public Function UiCheck_LoanCalc() As String
     gUIAuto = 0
     UiCheck_LoanCalc = mWf
 End Function
+
+' Committee / meetings / decisions: the Settings switch, picking members by name, loan approval.
+Public Function UiCheck_Committee() As String
+    Dim d As Object, mem As String, lid As String, cid As String, mid_ As String, v As Variant
+    mWf = "": gUIAuto = vbYes
+    On Error Resume Next
+    Setting_Set "OneOpenLoanOnly", "0": Setting_Set "MinMembershipMonths", "0": Setting_Set "SavingsLoanRatioPct", "0"
+    Set d = NewDict(): d("NameBn") = "Committee Member": d("FatherOrHusband") = "Father": d("Mobile") = "01712345691"
+    d("AdmissionDate") = Date - 400: d("NomineeName") = "Nominee": d("NomineeSharePct") = 100: d("DOB") = DateSerial(1990, 1, 1)
+    mem = Mem_Save(d)
+    WfStep "member found by name", "[" & Mem_Resolve("Committee Member") & "] = " & mem
+    WfStep "member found by mobile", "[" & Mem_Resolve("01712345691") & "]"
+    WfStep "member pick list", CStr(UBound(App_RefList("member"), 1) + 1) & " members"
+    Setting_Set "CommitteeEnabled", "0"
+    WfStep "switch off: committee menus hidden", "meetings tile visible " & App_TileVisible("btnMeetings")
+    Set d = NewDict(): d("RateBasis") = "Annual": d("Frequency") = "Monthly"
+    lid = Loan_Apply(mem, "LP001", 5000, 5, "Flow", Date, d)
+    Loan_AddGuarantor lid, "", "Guarantor", "", "01811000039", "Other", "Address", 1
+    Loan_Approve lid, 5000, "", Date
+    WfStep "switch off: loan approved without a decision number", NzStr(Data_GetRecord("tblLoans", lid)("Status"))
+    Setting_Set "CommitteeEnabled", "1"
+    WfStep "switch on: committee menus shown", "meetings tile visible " & App_TileVisible("btnMeetings")
+    Set d = NewDict(): d("MemberID") = mem: d("Post") = NzStr(Data_Select("tblLists", "ListName", "CommitteePost")(1, Data_Col("tblLists", "Code")))
+    d("TermStart") = Date: d("IsActive") = 1
+    cid = App_RecordSave("tblCommittee", "", d)
+    WfStep "committee member added (picked from the list)", cid
+    Set d = NewDict(): d("MeetingType") = NzStr(Data_Select("tblLists", "ListName", "MeetingType")(1, Data_Col("tblLists", "Code")))
+    d("MeetingNo") = "M-1": d("MeetingDate") = Date: d("ChairMemberID") = mem: d("Agenda") = "Loans"
+    mid_ = App_RecordSave("tblMeetings", "", d)
+    WfStep "meeting recorded", mid_
+    Set d = NewDict(): d("ResolutionNo") = "R-2026-01": d("MeetingID") = mid_: d("ResDate") = Date: d("Subject") = "Loan approval"
+    WfStep "decision recorded", App_RecordSave("tblResolutions", "", d)
+    v = Res_List()
+    WfStep "decision pick list", CStr(UBound(v, 1) + 1) & " decision(s), first " & v(0, 0)
+    Set d = NewDict(): d("RateBasis") = "Annual": d("Frequency") = "Monthly"
+    lid = Loan_Apply(mem, "LP001", 5000, 5, "Flow", Date, d)
+    Loan_AddGuarantor lid, "", "Guarantor", "", "01811000049", "Other", "Address", 1
+    Loan_Approve lid, 5000, "", Date
+    WfStep "switch on: approval without a number is refused (expected FAIL text next)", ""
+    Err.Clear
+    Loan_Approve lid, 5000, "", Date
+    If Err.Number <> 0 Then mWf = mWf & "     -> refused: " & Err.Description & vbLf: Err.Clear
+    Loan_Approve lid, 5000, "R-2026-01", Date
+    WfStep "switch on: approved with decision R-2026-01", NzStr(Data_GetRecord("tblLoans", lid)("Status"))
+    Setting_Set "CommitteeEnabled", "0"
+    gUIAuto = 0
+    UiCheck_Committee = mWf
+End Function
