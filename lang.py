@@ -1580,7 +1580,7 @@ L += [
     ('dash.hero.loans', 'চলমান ঋণ (৳)', 'Running loans (Tk)'),
     ('dash.hero.today', 'আজকের আদায় (৳)', "Today's collection (Tk)"),
     ('dash.hero.overdue', 'বকেয়া কিস্তি', 'Overdue instalments'),
-    ('dash.hero.overdueval', '{0} জন  |  ৳ {1}', '{0}  |  Tk {1}'),
+    ('dash.hero.overdueval', '{0} জন | ৳{1}', '{0} | Tk {1}'),
     ('home.menu', 'দৈনন্দিন কাজ', 'Daily work'),
     ('rb.btnChangePwd', 'পিন বদলান', 'Change PIN'),
     ('rbtip.btnChangePwd', 'নিজের ৪ অঙ্কের পিন বদলান', 'Change your own 4-digit PIN'),

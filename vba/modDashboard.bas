@@ -119,14 +119,20 @@ Public Sub Dash_Build(ByVal s As Worksheet)
     For i = s.ChartObjects.Count To 1 Step -1
         s.ChartObjects(i).Delete
     Next i
+    ' v1.12.0: the five cards form one solid strip (no gaps), one colour per part; one soft shadow
+    ' under the whole strip (hero_bg) instead of a border and shadow per card.
+    Set shp = s.Shapes.AddShape(msoShapeRectangle, 0, 0, HERO_MINW, HERO_H)
+    shp.Name = "hero_bg"
+    shp.Line.Visible = msoFalse
+    shp.Fill.ForeColor.RGB = RGB(255, 255, 255)
+    shp.Placement = xlFreeFloating
+    SoftShadow shp
     For i = 0 To UBound(HeroIds())
-        Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, HERO_MINW, HERO_H)
+        Set shp = s.Shapes.AddShape(msoShapeRectangle, 0, 0, HERO_MINW, HERO_H)
         shp.Name = "hero_" & HeroIds()(i)
         shp.Fill.ForeColor.RGB = HeroColor(CStr(HeroIds()(i)))
         shp.Line.Visible = msoFalse
-        shp.Adjustments.Item(1) = 0.14
         shp.OnAction = "Dash_HeroClick"
-        SoftShadow shp
         With shp.TextFrame2
             .MarginLeft = 16: .MarginRight = 10: .MarginTop = 6: .MarginBottom = 6
             .VerticalAnchor = msoAnchorMiddle
@@ -136,6 +142,12 @@ Public Sub Dash_Build(ByVal s As Worksheet)
         End With
         shp.Placement = xlFreeFloating
     Next i
+    Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 400, 100)
+    shp.Name = "dash_panel"                               ' tinted background of the data cards
+    shp.Line.Visible = msoFalse
+    shp.Fill.ForeColor.RGB = RGB(225, 239, 235)
+    shp.Adjustments.Item(1) = 0.04
+    shp.Placement = xlFreeFloating
     For i = 0 To UBound(ids)
         Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, KPI_MINW, KPI_H)
         shp.Name = "kpi_" & ids(i)
@@ -332,16 +344,17 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
     On Error Resume Next
     If region = "top" Then                              ' v1.12.0: only the five big cards above the menu
         n = UBound(HeroIds()) + 1
-        perRow = Int((w + GAP) / (HERO_MINW + GAP))
+        perRow = Int(w / HERO_MINW)
         If perRow < 1 Then perRow = 1
         If perRow > n Then perRow = n
         nRows = (n + perRow - 1) \ perRow
         perRow = (n + nRows - 1) \ nRows
-        cw = (w - (perRow - 1) * GAP) / perRow
+        cw = w / perRow                                   ' joined: no gap between the parts
         For i = 0 To n - 1
-            PlaceShape s, "hero_" & HeroIds()(i), x0 + (i Mod perRow) * (cw + GAP), y + (i \ perRow) * (HERO_H + GAP), cw, HERO_H
+            PlaceShape s, "hero_" & HeroIds()(i), x0 + (i Mod perRow) * cw, y + (i \ perRow) * HERO_H, cw, HERO_H
         Next i
-        Dash_Layout = y + nRows * (HERO_H + GAP) + 6
+        PlaceShape s, "hero_bg", x0, y, w, nRows * HERO_H
+        Dash_Layout = y + nRows * HERO_H + 18
         Exit Function
     End If
     ' the detailed cards, then the reconciliation banner and the charts below the menu
@@ -361,14 +374,15 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
         If perRow > n Then perRow = n
         nRows = (n + perRow - 1) \ perRow
         perRow = (n + nRows - 1) \ nRows                ' balanced rows (4 + 3, not 6 + 1)
-        cw = (w - (perRow - 1) * GAP) / perRow
+        cw = (w - 2 * GAP - (perRow - 1) * GAP) / perRow    ' inside the tinted panel
         For i = 0 To n - 1
-            x = x0 + (i Mod perRow) * (cw + GAP)
-            yy = y + (i \ perRow) * (KPI_H + GAP)
+            x = x0 + GAP + (i Mod perRow) * (cw + GAP)
+            yy = y + GAP + (i \ perRow) * (KPI_H + GAP)
             PlaceShape s, "kpi_" & ids(i), x, yy, cw, KPI_H
             PlaceShape s, "kpix_" & ids(i), x + 9, yy + 14, 4, KPI_H - 28
         Next i
-        y = y + nRows * (KPI_H + GAP) + 6
+        PlaceShape s, "dash_panel", x0, y, w, nRows * (KPI_H + GAP) + GAP
+        y = y + nRows * (KPI_H + GAP) + GAP + 14
     End If
     ' reconciliation banner, then charts: two per row on wide screens, one above the other on narrow ones
     PlaceShape s, "dash_recon", x0, y, w, 26
@@ -691,7 +705,7 @@ Private Sub HeroRefresh(ByVal s As Worksheet, ByVal fn As String, ByVal todayAmt
                 .Paragraphs(1).Font.Size = 14
                 .Paragraphs(1).Font.Bold = msoFalse
                 .Paragraphs(1).Characters(1, 2).Font.Name = "Segoe UI Emoji"
-                .Paragraphs(2).Font.Size = 24
+                .Paragraphs(2).Font.Size = IIf(id = "overdue", 17, 24)   ' "3 jon | Tk 5,842" stays on one line
                 .Paragraphs(2).Font.Bold = msoTrue
             End With
         End If
