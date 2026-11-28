@@ -1437,7 +1437,7 @@ L += [
 # v1.8.1: separate hand-cash / bank cards, DPS / FDR / total-disbursed cards
 L += [
     ('dash.kpi.cash', 'হাতে নগদ (৳)', 'Cash in hand (Tk)'),
-    ('dash.kpi.bank', 'ব্যাংক ও মোবাইল ব্যাংকিং (৳)', 'Bank and mobile banking (Tk)'),
+    ('dash.kpi.bank', 'ব্যাংক ও মোবাইল (৳)', 'Bank and mobile banking (Tk)'),
     ('dash.kpi.dps', 'ডিপিএস (সংখ্যা | ৳)', 'DPS (count | Tk)'),
     ('dash.kpi.fdr', 'এফডিআর (সংখ্যা | ৳)', 'FDR (count | Tk)'),
     ('dash.kpi.disbursedall', 'মোট বিতরণ (সংখ্যা | ৳)', 'Total disbursed (count | Tk)'),

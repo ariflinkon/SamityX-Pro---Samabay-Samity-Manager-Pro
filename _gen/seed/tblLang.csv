@@ -1809,7 +1809,7 @@ diag.accmap,হিসাবের ভূমিকা: সব খাত আছে
 diag.partners,অংশীদারদের মূলধন = উপ-খতিয়ান,Partners' capital = sub-ledger
 diag.recon,নগদ + ব্যাংক = সব আয় - সব ব্যয়,Cash + bank = all inflows - all outflows
 dash.kpi.cash,হাতে নগদ (৳),Cash in hand (Tk)
-dash.kpi.bank,ব্যাংক ও মোবাইল ব্যাংকিং (৳),Bank and mobile banking (Tk)
+dash.kpi.bank,ব্যাংক ও মোবাইল (৳),Bank and mobile banking (Tk)
 dash.kpi.dps,ডিপিএস (সংখ্যা | ৳),DPS (count | Tk)
 dash.kpi.fdr,এফডিআর (সংখ্যা | ৳),FDR (count | Tk)
 dash.kpi.disbursedall,মোট বিতরণ (সংখ্যা | ৳),Total disbursed (count | Tk)

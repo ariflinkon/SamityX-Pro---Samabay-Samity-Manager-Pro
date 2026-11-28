@@ -582,6 +582,9 @@ Public Sub Dash_Refresh()
             .ChartArea.Format.TextFrame2.TextRange.Font.NameComplexScript = fn
             .Axes(xlCategory).TickLabels.Font.Name = fn
             If .HasLegend Then .Legend.Font.Name = fn: .Legend.Font.Size = 10.5
+            If k = "chtMembers" Then                ' narrow chart: every 2nd month, so the names stay on one line
+                .Axes(xlCategory).TickLabelSpacing = 2
+            End If
         End With
     Next k
     Dim co As ChartObject
