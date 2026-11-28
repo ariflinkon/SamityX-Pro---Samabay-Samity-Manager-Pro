@@ -41,6 +41,7 @@ Public Function App_ActionSpec(ByVal id As String, ByRef perm As String, ByRef i
         Case "btnCashBook", "btnTrialBal", "btnLoanList": perm = "REPORTS"
         Case "btnLoanApply":    perm = "LOAN_APPLY": isWrite = True
         Case "btnLoanDisburse": perm = "LOAN_APPROVE": isWrite = True
+        Case "btnLoanClose":    perm = "COLLECT": isWrite = True         ' v2.0.0: pay the whole loan, it closes
         Case "btnTraderSheet":  perm = "COLLECT": isWrite = True: scope = "TRADER"
         Case "btnAreas":        perm = "MASTERS": isWrite = True: scope = "TRADER"
         Case "btnUnits":        perm = "MASTERS": isWrite = True: scope = "COLONY"
@@ -93,7 +94,7 @@ Public Function App_TileVisible(ByVal id As String) As Boolean
     If id = "btnBulkEntry" Then App_TileVisible = (SocietyType() = "MFI")
     ' v2.0.0 fix: loan tiles / buttons are hidden when the society does not lend (they showed anyway)
     Select Case id
-        Case "btnLoanApply", "btnLoanDisburse", "btnLoanList", "btnFundAdjust"
+        Case "btnLoanApply", "btnLoanDisburse", "btnLoanClose", "btnLoanList", "btnFundAdjust"
             If Not App_GroupVisible("grpLoans") Then App_TileVisible = False
     End Select
 End Function
@@ -113,7 +114,7 @@ End Function
 Public Function App_TileColor(ByVal id As String) As String
     Select Case id
         Case "btnSavings", "btnShare": App_TileColor = "16A34A"
-        Case "btnLoanApply", "btnLoanDisburse", "btnLoanList", "btnFundAdjust": App_TileColor = "2563EB"
+        Case "btnLoanApply", "btnLoanDisburse", "btnLoanClose", "btnLoanList", "btnFundAdjust": App_TileColor = "2563EB"
         Case "btnCollect", "btnTraderSheet", "btnBulkEntry", "btnCollSheet", "btnBillGenerate": App_TileColor = "EA580C"
         Case "btnOverdue": App_TileColor = "DC2626"
         Case "btnMemberFind", "btnMemberNew", "btnNominees", "btnPassbooks", "btnTransfer": App_TileColor = "0D9488"
@@ -142,6 +143,7 @@ End Function
 Public Function App_FormStyle(ByVal formName As String) As String
     Select Case formName
         Case "frmSavings": App_FormStyle = "16A34A|1F4B0"             ' money bag
+        Case "frmPrintAsk": App_FormStyle = "16A34A|1F9FE"            ' receipt
         Case "frmShare": App_FormStyle = "16A34A|1F4C8"
         Case "frmCollect": App_FormStyle = "EA580C|1F4B5"
         Case "frmBillGenerate": App_FormStyle = "EA580C|1F4C4"
@@ -201,6 +203,7 @@ Public Sub App_RunAction(ByVal id As String)
         Case "btnVoucher": UI_ShowForm "frmVoucher"
         Case "btnLoanApply": UI_ShowForm "frmLoanApply"
         Case "btnLoanDisburse": UI_ShowForm "frmLoanDisburse"
+        Case "btnLoanClose": UI_ShowLoanClose
         Case "btnBillGenerate": UI_ShowForm "frmBillGenerate"
         Case "btnSalary": UI_ShowForm "frmSalary"
         Case "btnYearEnd": UI_ShowForm "frmYearEnd"
@@ -827,7 +830,7 @@ End Sub
 '--- form helpers ------------------------------------------------------------------------
 ' Resolves txtMember (number / mobile) on a form, shows the member in lblMember.
 Public Function Frm_FindMember(ByVal frm As Object) As String
-    Dim id As String, m As Object, hits As Variant, i As Long, lst As String
+    Dim id As String, m As Object, hits As Variant, i As Long, lst As String, k As Object
     id = Mem_Resolve(frm.Controls("txtMember").Text)
     If LenB(id) = 0 And LenB(Trim$(frm.Controls("txtMember").Text)) > 0 Then
         ' not a number / ID / mobile: search names; one hit is taken, several are listed
@@ -838,7 +841,7 @@ Public Function Frm_FindMember(ByVal frm As Object) As String
             Else
                 For i = 0 To UBound(hits, 1)
                     If i > 14 Then lst = lst & "...": Exit For
-                    lst = lst & hits(i, 1) & "   " & hits(i, 2) & "   " & hits(i, 3) & vbLf
+                    lst = lst & hits(i, 1) & "   " & hits(i, 2) & "   " & hits(i, 3) & "   " & Mem_KindTag(NzStr(hits(i, 0))) & vbLf
                 Next i
                 UI_Info TF("mem.many", FmtNum(UBound(hits, 1) + 1)) & vbLf & vbLf & lst
                 UI_SetError frm, T("mem.err.pickno")
@@ -855,9 +858,68 @@ Public Function Frm_FindMember(ByVal frm As Object) As String
     Set m = Mem_Get(id)
     frm.Controls("lblMember").Caption = NzStr(m("MemberNo")) & " - " & NzStr(m("NameBn")) & "  (" & _
         ListLabel("MemberStatus", NzStr(m("Status"))) & ")" & vbLf & T("mem.Mobile") & ": " & NzStr(m("Mobile"))
+    On Error Resume Next                               ' v2.0.0: forms with lblKind show loan / savings at once
+    Set k = frm.Controls("lblKind")
+    On Error GoTo 0
+    If Not k Is Nothing Then k.Caption = Mem_KindText(id)
     UI_SetError frm, ""
     Frm_FindMember = id
 End Function
+
+' v2.0.0: what the member has with the society, so a borrower and a saver are told apart at a glance:
+' running loans (principal still owed) and savings accounts (their total).
+Public Function Mem_KindText(ByVal memberID As String) As String
+    Dim nL As Long, nS As Long, outL As Double, sav As Double, tx As String
+    MemHoldings memberID, nL, outL, nS, sav
+    If nL > 0 Then tx = TF("mem.kind.loan", FmtNum(nL), FmtMoney(outL))
+    If nS > 0 Then
+        If LenB(tx) > 0 Then tx = tx & "   |   "
+        tx = tx & TF("mem.kind.sav", FmtNum(nS), FmtMoney(sav))
+    End If
+    If LenB(tx) = 0 Then tx = T("mem.kind.none")
+    Mem_KindText = tx
+End Function
+
+' Short marks for a search list: [Loan] [Savings].
+Public Function Mem_KindTag(ByVal memberID As String) As String
+    Dim nL As Long, nS As Long, outL As Double, sav As Double
+    MemHoldings memberID, nL, outL, nS, sav
+    If nL > 0 Then Mem_KindTag = T("mem.tag.loan")
+    If nS > 0 Then Mem_KindTag = Trim$(Mem_KindTag & " " & T("mem.tag.sav"))
+End Function
+
+Private Sub MemHoldings(ByVal memberID As String, ByRef nL As Long, ByRef outL As Double, ByRef nS As Long, ByRef sav As Double)
+    Dim a As Variant, i As Long
+    a = Data_Select("tblLoans", "MemberID", memberID)
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            If NzStr(a(i, Data_Col("tblLoans", "Status"))) = "Active" Then
+                nL = nL + 1: outL = outL + Loan_OutstandingPrincipal(NzStr(a(i, 1)))
+            End If
+        Next i
+    End If
+    a = Data_Select("tblSavingsAcc", "MemberID", memberID)
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            Select Case NzStr(a(i, Data_Col("tblSavingsAcc", "Status")))
+                Case "Active", "Matured"
+                    nS = nS + 1: sav = sav + Sav_Balance(NzStr(a(i, 1)))
+            End Select
+        Next i
+    End If
+End Sub
+
+' v2.0.0: Loans > "Pay off and close a loan": the collection screen in pay-off mode (the whole amount
+' still owed on the picked loan; the loan closes by itself when the receipt is saved).
+Public Sub UI_ShowLoanClose()
+    Dim f As frmCollect
+    Set f = New frmCollect
+    f.PayoffMode
+    f.Show vbModal
+    Unload f
+    App_DashboardRefresh
+    UI_RunDeferred
+End Sub
 
 Public Sub UI_ShowCollect(ByVal memberID As String)
     Dim f As frmCollect

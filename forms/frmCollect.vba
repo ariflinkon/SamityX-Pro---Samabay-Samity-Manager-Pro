@@ -13,13 +13,15 @@ Option Explicit
 Private Const NEW_VOL As String = "NEW:Voluntary"
 Private mMember As String
 Private mEdit As Long                  ' line being changed (-1 = adding a new line)
+Private mPayoff As Boolean             ' v2.0.0: opened from Loans > "Pay off and close a loan"
 
 Private Sub UserForm_Initialize()
     UI_StyleForm Me, "rb.btnCollect"
     UI_Captions Me, Array("lblFind=col.member", "btnFind=frm.search", "lblLineType=col.linetype", "lblLineRef=col.lineref", _
         "lblQty=col.qty", "lblAmount=col.amount", "btnAddLine=col.add", "btnRemove=col.remove", "btnDues=col.dues", _
         "lblDate=col.date", "lblPayMode=col.paymode", "lblCashAcc=col.cashacc", "lblTrxRef=col.trxref", "lblNote=col.note", _
-        "btnSave=col.save")
+        "btnSave=col.save", "btnPayoff=loan.payoffbtn")
+    lblKind.Caption = "": lblKind.ForeColor = CLR_NAVY: lblKind.Font.Bold = True: lblKind.WordWrap = True
     lstLines.ColumnCount = 5
     lstLines.ColumnWidths = "0 pt;0 pt;0 pt;700 pt;200 pt"
     cboLineType.ColumnCount = 2: cboLineType.BoundColumn = 1: cboLineType.TextColumn = 2
@@ -36,6 +38,39 @@ End Sub
 
 Private Sub UserForm_Activate()
     UI_SetTitle Me, T("rb.btnCollect")
+End Sub
+
+' v2.0.0: Loans > "Pay off and close a loan": find the member, the whole amount still owed comes in
+' as one line; the loan closes by itself when the receipt is saved.
+Public Sub PayoffMode()
+    mPayoff = True
+    UI_SetBannerTitle Me, T("rb.btnLoanClose"), T("loan.payoffsub")
+End Sub
+
+' The whole amount still owed on a loan of this member (the one picked below, else the only one).
+Private Sub btnPayoff_Click()
+    Dim a As Variant, lid As String, amt As Double, d As Variant, i As Long
+    UI_SetError Me, ""
+    If LenB(mMember) = 0 Then UI_SetError Me, T("mem.err.notfound"): txtMember.SetFocus: Exit Sub
+    a = Loan_MemberLoans(mMember, Date)
+    If IsEmpty(a) Then UI_SetError Me, T("loan.err.noactive"): Exit Sub
+    If UI_ComboCode(cboLineType) = "Loan" And cboLineRef.ListIndex >= 0 Then lid = UI_ComboCode(cboLineRef)
+    If LenB(lid) = 0 And UBound(a, 1) = 0 Then lid = CStr(a(0, 0))
+    If LenB(lid) = 0 Then                                 ' several loans: pick one first
+        UI_SetComboCode cboLineType, "Loan"
+        UI_SetError Me, T("loan.err.pickloan")
+        Exit Sub
+    End If
+    d = ParseDate(txtDate.Text): If IsEmpty(d) Then d = Date
+    amt = Loan_PayoffAmount(lid, CDate(d))
+    If amt <= 0 Then UI_SetError Me, T("loan.err.noactive"): Exit Sub
+    For i = lstLines.ListCount - 1 To 0 Step -1           ' one line for this loan: the whole amount
+        If CStr(lstLines.List(i, 0)) = "Loan" And CStr(lstLines.List(i, 1)) = lid Then lstLines.RemoveItem i
+    Next i
+    AddLine "Loan", lid, 0, amt
+    EndEdit
+    UpdateTotal
+    UI_SetOK Me, TF("loan.payoffinfo", NzStr(Data_GetRecord("tblLoans", lid)("LoanNo")), FmtMoney(amt))
 End Sub
 
 Public Sub Preset(ByVal memberID As String)
@@ -59,9 +94,10 @@ Private Sub btnFind_Click()
     If LenB(mMember) = 0 Then UpdateTotal: Exit Sub
     Set c = Rcpt_SuggestDues(mMember, CDate(IIf(IsEmpty(ParseDate(txtDate.Text)), Date, ParseDate(txtDate.Text))))
     For Each ln In c
-        AddLine ln("LineType"), NzStr(ln("RefID")), 0, ln("Amount")
+        If Not (mPayoff And ln("LineType") <> "Loan") Then AddLine ln("LineType"), NzStr(ln("RefID")), 0, ln("Amount")
     Next ln
     UpdateTotal
+    If mPayoff Then btnPayoff_Click
 End Sub
 
 Private Sub btnDues_Click()

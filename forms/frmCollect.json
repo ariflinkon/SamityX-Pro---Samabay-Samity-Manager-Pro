@@ -18,7 +18,7 @@
    "left": 16,
    "top": 52,
    "width": 948,
-   "height": 96
+   "height": 108
   },
   {
    "type": "Label",
@@ -36,9 +36,9 @@
    "name": "pnl2",
    "props": {},
    "left": 16,
-   "top": 156,
+   "top": 168,
    "width": 948,
-   "height": 182
+   "height": 174
   },
   {
    "type": "Label",
@@ -47,7 +47,7 @@
     "Tag": "cap:step.col2"
    },
    "left": 16,
-   "top": 156,
+   "top": 168,
    "width": 948,
    "height": 28
   },
@@ -56,9 +56,9 @@
    "name": "pnl3",
    "props": {},
    "left": 16,
-   "top": 346,
+   "top": 350,
    "width": 948,
-   "height": 96
+   "height": 92
   },
   {
    "type": "Label",
@@ -67,7 +67,7 @@
     "Tag": "cap:step.col3"
    },
    "left": 16,
-   "top": 346,
+   "top": 350,
    "width": 948,
    "height": 28
   },
@@ -113,7 +113,7 @@
    "left": 484,
    "top": 84,
    "width": 468,
-   "height": 58,
+   "height": 40,
    "props": {
     "WordWrap": true
    }
@@ -122,16 +122,16 @@
    "type": "ListBox",
    "name": "lstLines",
    "left": 28,
-   "top": 190,
+   "top": 202,
    "width": 924,
-   "height": 84,
+   "height": 76,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblLineType",
    "left": 28,
-   "top": 278,
+   "top": 282,
    "width": 180,
    "height": 24,
    "props": {}
@@ -140,7 +140,7 @@
    "type": "ComboBox",
    "name": "cboLineType",
    "left": 28,
-   "top": 302,
+   "top": 306,
    "width": 180,
    "height": 28,
    "props": {}
@@ -149,7 +149,7 @@
    "type": "Label",
    "name": "lblLineRef",
    "left": 220,
-   "top": 278,
+   "top": 282,
    "width": 300,
    "height": 24,
    "props": {}
@@ -158,7 +158,7 @@
    "type": "ComboBox",
    "name": "cboLineRef",
    "left": 220,
-   "top": 302,
+   "top": 306,
    "width": 300,
    "height": 28,
    "props": {}
@@ -167,7 +167,7 @@
    "type": "Label",
    "name": "lblQty",
    "left": 532,
-   "top": 278,
+   "top": 282,
    "width": 70,
    "height": 24,
    "props": {}
@@ -176,7 +176,7 @@
    "type": "TextBox",
    "name": "txtQty",
    "left": 532,
-   "top": 302,
+   "top": 306,
    "width": 70,
    "height": 28,
    "props": {}
@@ -185,7 +185,7 @@
    "type": "Label",
    "name": "lblAmount",
    "left": 614,
-   "top": 278,
+   "top": 282,
    "width": 130,
    "height": 24,
    "props": {}
@@ -194,7 +194,7 @@
    "type": "TextBox",
    "name": "txtAmount",
    "left": 614,
-   "top": 302,
+   "top": 306,
    "width": 130,
    "height": 28,
    "props": {}
@@ -203,7 +203,7 @@
    "type": "CommandButton",
    "name": "btnAddLine",
    "left": 756,
-   "top": 302,
+   "top": 306,
    "width": 196,
    "height": 28,
    "props": {
@@ -214,7 +214,7 @@
    "type": "CommandButton",
    "name": "btnRemove",
    "left": 820,
-   "top": 158,
+   "top": 170,
    "width": 136,
    "height": 24,
    "props": {
@@ -225,7 +225,7 @@
    "type": "CommandButton",
    "name": "btnDues",
    "left": 676,
-   "top": 158,
+   "top": 170,
    "width": 136,
    "height": 24,
    "props": {}
@@ -234,7 +234,7 @@
    "type": "Label",
    "name": "lblDate",
    "left": 28,
-   "top": 380,
+   "top": 384,
    "width": 120,
    "height": 24,
    "props": {}
@@ -243,7 +243,7 @@
    "type": "TextBox",
    "name": "txtDate",
    "left": 28,
-   "top": 404,
+   "top": 408,
    "width": 120,
    "height": 28,
    "props": {}
@@ -252,7 +252,7 @@
    "type": "Label",
    "name": "lblPayMode",
    "left": 160,
-   "top": 380,
+   "top": 384,
    "width": 140,
    "height": 24,
    "props": {}
@@ -261,7 +261,7 @@
    "type": "ComboBox",
    "name": "cboPayMode",
    "left": 160,
-   "top": 404,
+   "top": 408,
    "width": 140,
    "height": 28,
    "props": {}
@@ -270,7 +270,7 @@
    "type": "Label",
    "name": "lblCashAcc",
    "left": 312,
-   "top": 380,
+   "top": 384,
    "width": 200,
    "height": 24,
    "props": {}
@@ -279,7 +279,7 @@
    "type": "ComboBox",
    "name": "cboCashAcc",
    "left": 312,
-   "top": 404,
+   "top": 408,
    "width": 200,
    "height": 28,
    "props": {}
@@ -288,7 +288,7 @@
    "type": "Label",
    "name": "lblTrxRef",
    "left": 524,
-   "top": 380,
+   "top": 384,
    "width": 140,
    "height": 24,
    "props": {}
@@ -297,7 +297,7 @@
    "type": "TextBox",
    "name": "txtTrxRef",
    "left": 524,
-   "top": 404,
+   "top": 408,
    "width": 140,
    "height": 28,
    "props": {}
@@ -306,7 +306,7 @@
    "type": "Label",
    "name": "lblNote",
    "left": 676,
-   "top": 380,
+   "top": 384,
    "width": 264,
    "height": 24,
    "props": {}
@@ -315,7 +315,7 @@
    "type": "TextBox",
    "name": "txtNote",
    "left": 676,
-   "top": 404,
+   "top": 408,
    "width": 264,
    "height": 28,
    "props": {}
@@ -359,6 +359,28 @@
    "width": 110,
    "height": 34,
    "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblKind",
+   "props": {
+    "WordWrap": true
+   },
+   "left": 484,
+   "top": 124,
+   "width": 468,
+   "height": 32
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnPayoff",
+   "props": {
+    "Tag": "role:main"
+   },
+   "left": 512,
+   "top": 170,
+   "width": 160,
+   "height": 24
   }
  ],
  "name": "frmCollect"

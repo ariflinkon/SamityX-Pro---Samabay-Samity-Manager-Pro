@@ -211,10 +211,11 @@
    "name": "lblCheck",
    "left": 16,
    "top": 418,
-   "width": 300,
+   "width": 600,
    "height": 30,
    "props": {
-    "WordWrap": true
+    "WordWrap": true,
+    "Visible": false
    }
   },
   {
@@ -242,9 +243,9 @@
   {
    "type": "Label",
    "name": "lblErr",
-   "left": 324,
+   "left": 16,
    "top": 418,
-   "width": 292,
+   "width": 600,
    "height": 30,
    "props": {
     "WordWrap": true

@@ -107,9 +107,9 @@
    "type": "Label",
    "name": "lblMember",
    "left": 28,
-   "top": 146,
+   "top": 144,
    "width": 440,
-   "height": 44,
+   "height": 42,
    "props": {
     "WordWrap": true
    }
@@ -118,9 +118,9 @@
    "type": "ListBox",
    "name": "lstAccounts",
    "left": 28,
-   "top": 214,
+   "top": 208,
    "width": 440,
-   "height": 110,
+   "height": 82,
    "props": {}
   },
   {
@@ -369,9 +369,9 @@
    "type": "Label",
    "name": "lblMatInfo",
    "left": 28,
-   "top": 330,
+   "top": 322,
    "width": 440,
-   "height": 46,
+   "height": 116,
    "props": {
     "WordWrap": true
    }
@@ -411,7 +411,7 @@
    "type": "Label",
    "name": "lblH1",
    "left": 30,
-   "top": 194,
+   "top": 188,
    "width": 80,
    "height": 20,
    "props": {}
@@ -420,7 +420,7 @@
    "type": "Label",
    "name": "lblH2",
    "left": 110,
-   "top": 194,
+   "top": 188,
    "width": 110,
    "height": 20,
    "props": {}
@@ -429,7 +429,7 @@
    "type": "Label",
    "name": "lblH3",
    "left": 220,
-   "top": 194,
+   "top": 188,
    "width": 110,
    "height": 20,
    "props": {}
@@ -438,7 +438,7 @@
    "type": "Label",
    "name": "lblH4",
    "left": 330,
-   "top": 194,
+   "top": 188,
    "width": 80,
    "height": 20,
    "props": {}
@@ -447,21 +447,19 @@
    "type": "Label",
    "name": "lblH5",
    "left": 410,
-   "top": 194,
+   "top": 188,
    "width": 56,
    "height": 20,
    "props": {}
   },
   {
    "type": "Label",
-   "name": "lblProfit",
-   "props": {
-    "WordWrap": true
-   },
+   "name": "lblSavTotal",
+   "props": {},
    "left": 28,
-   "top": 380,
+   "top": 294,
    "width": 440,
-   "height": 54
+   "height": 24
   }
  ],
  "name": "frmSavings"

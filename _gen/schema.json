@@ -36,7 +36,9 @@
   },
   "homeStyle": "sidebar",
   "bnFont": "SolaimanLipi",
-  "enFont": "Segoe UI"
+  "enFont": "Segoe UI",
+  "manualUrl": "https://ariflinkon.github.io/samityx-pro-manual/",
+  "manualDir": "docs/manual"
  },
  "schemaVersion": 4,
  "sheets": [

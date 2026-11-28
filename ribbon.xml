@@ -16,6 +16,7 @@
   <group id="grpLoans" dynamic="1">
     <button id="btnLoanApply" size="large" imageMso="FileNew"/>
     <button id="btnLoanDisburse" size="large" imageMso="ApproveApprovalRequest"/>
+    <button id="btnLoanClose" size="large" imageMso="AcceptInvitation"/>
     <button id="btnLoanList" imageMso="ListView"/>
     <button id="btnFundAdjust" imageMso="FileCheckIn"/>
   </group>

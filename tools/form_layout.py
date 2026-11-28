@@ -32,6 +32,7 @@ class Form:
         self.geo = {}
         self.new = []            # (name, type, props) of controls this layout adds
         self.back = []           # names drawn first (panels, strips, footer)
+        self.props = {}          # name -> props to set (kept with the control's other props)
 
     def put(self, n, x, y, w, h, typ=None, props=None, back=False):
         if n not in self.old and not any(a[0] == n for a in self.new):
@@ -41,6 +42,15 @@ class Form:
         self.geo[n] = (x, y, w, h)
         if back and n not in self.back:
             self.back.append(n)
+
+    def prop(self, n, **kv):
+        self.props.setdefault(n, {}).update(kv)
+
+    def drop(self, n):
+        """A control the form no longer has (its code was removed too)."""
+        if n in self.old:
+            del self.old[n]
+            self.order.remove(n)
 
     def field(self, lbl, ctl, x, y, w, ch=CH):
         self.put(lbl, x, y, w, LH)
@@ -55,8 +65,8 @@ class Form:
     def footer(self):
         self.put('lblFoot', 0, FOOT, W, H - FOOT, 'Label', {}, back=True)
 
-    def btn(self, n, x, w, y=BY, h=BH):
-        self.put(n, x, y, w, h)
+    def btn(self, n, x, w, y=BY, h=BH, typ=None, props=None):
+        self.put(n, x, y, w, h, typ, props)
 
     def save(self):
         self.put('lblHead', 0, 0, W, 40)
@@ -68,6 +78,8 @@ class Form:
             ctl[n] = dict(self.old[n])
         for n, typ, props in self.new:
             ctl[n] = {'type': typ, 'name': n, 'props': props}
+        for n, kv in self.props.items():
+            ctl[n]['props'] = dict(ctl[n].get('props') or {}, **kv)
         for n, c in ctl.items():
             x, y, w, h = self.geo[n]
             c['left'], c['top'], c['width'], c['height'] = x, y, w, h
@@ -96,13 +108,15 @@ def savings():
     f.panel('1', L, 52, LW, FOOT - 8 - 52, 'lblSec1', 'step.sav1')
     f.field('lblFind', 'txtMember', L + 12, 88, 300)
     f.btn('btnFind', L + 324, 128, 88 + LH, CH)
-    f.put('lblMember', L + 12, 146, LW - 24, 44)
+    f.put('lblMember', L + 12, 144, LW - 24, 42)
     x = [L + 14, L + 94, L + 204, L + 314, L + 394]
     for i, (n, w) in enumerate(zip(['lblH1', 'lblH2', 'lblH3', 'lblH4', 'lblH5'], [80, 110, 110, 80, 56])):
-        f.put(n, x[i], 194, w, 20)
-    f.put('lstAccounts', L + 12, 214, LW - 24, 110)
-    f.put('lblMatInfo', L + 12, 330, LW - 24, 46)
-    f.put('lblProfit', L + 12, 380, LW - 24, 54, 'Label', {'WordWrap': True})
+        f.put(n, x[i], 188, w, 20)
+    f.put('lstAccounts', L + 12, 208, LW - 24, 82)
+    f.put('lblSavTotal', L + 12, 294, LW - 24, 24, 'Label', {})      # total of all the member's accounts
+    f.drop('lblProfit')                                                   # v2.0.0: one big info box instead
+    f.put('lblMatInfo', L + 12, 322, LW - 24, FOOT - 8 - 4 - 322)
+    f.prop('lblMatInfo', WordWrap=True)
     # 2 open an account
     f.panel('2', RX, 52, RW, 194, 'lblOpenHead')
     row(f, [('lblProduct', 'cboProduct', 140), ('lblMonthly', 'txtMonthly', 140), ('lblTenure', 'cboTenure', 140)], RX + 12, 88)
@@ -152,19 +166,21 @@ def share():
 # ------------------------------------------------------------------ Collection
 def collect():
     f = Form('frmCollect')
-    f.panel('1', M, 52, R - M, 96, 'lblSec1', 'step.find')
+    f.panel('1', M, 52, R - M, 108, 'lblSec1', 'step.find')
     f.field('lblFind', 'txtMember', M + 12, 86, 300)
     f.btn('btnFind', M + 324, 128, 86 + LH, CH)
-    f.put('lblMember', 484, 84, 468, 58)
-    y = 156
-    f.panel('2', M, y, R - M, 182, 'lblSec2', 'step.col2')
+    f.put('lblMember', 484, 84, 468, 40)
+    f.put('lblKind', 484, 124, 468, 32, 'Label', {'WordWrap': True})     # loan / savings of the member
+    y = 168
+    f.panel('2', M, y, R - M, 174, 'lblSec2', 'step.col2')
+    f.btn('btnPayoff', 512, 160, y + 2, SEC - 4, 'CommandButton', {'Tag': 'role:main'})
     f.btn('btnDues', 676, 136, y + 2, SEC - 4)
     f.btn('btnRemove', 820, 136, y + 2, SEC - 4)
-    f.put('lstLines', M + 12, y + 34, R - M - 24, 84)
+    f.put('lstLines', M + 12, y + 34, R - M - 24, 76)
     x = row(f, [('lblLineType', 'cboLineType', 180), ('lblLineRef', 'cboLineRef', 300), ('lblQty', 'txtQty', 70),
-                ('lblAmount', 'txtAmount', 130)], M + 12, y + 122)
-    f.btn('btnAddLine', x, R - 12 - x, y + 122 + LH, CH)
-    y = 346
+                ('lblAmount', 'txtAmount', 130)], M + 12, y + 114)
+    f.btn('btnAddLine', x, R - 12 - x, y + 114 + LH, CH)
+    y = 350
     f.panel('3', M, y, R - M, FOOT - 8 - y, 'lblSec3', 'step.col3')
     row(f, [('lblDate', 'txtDate', 120), ('lblPayMode', 'cboPayMode', 140), ('lblCashAcc', 'cboCashAcc', 200),
             ('lblTrxRef', 'txtTrxRef', 140), ('lblNote', 'txtNote', 264)], M + 12, y + 34)
@@ -201,8 +217,9 @@ def loanapply():
     yy += P
     row(f, [('lblPurpose', 'txtPurpose', 200), ('lblProdDetails', 'txtProdDetails', 176), ('lblMortgage', 'txtMortgage', 176)],
         M + 12, yy, 12)
-    f.put('lblCheck', M, 418, 300, 30)
-    f.put('lblErr', M + 308, 418, LW - 308, 30)
+    f.put('lblCheck', M, 418, LW, 30)               # v2.0.0: the full result opens in a message window
+    f.prop('lblCheck', Visible=False)
+    f.put('lblErr', M, 418, LW, 30)
     # guarantors and references (tabs)
     RX, RW = 632, 332
     for i, (n, w) in enumerate([('btnTabG1', 108), ('btnTabG2', 108), ('btnTabRef', 108)]):
@@ -411,8 +428,9 @@ def member():
     f.btn('btnPhoto', 672, 136, 352, 28)
     bx, bw = 832, R - 832
     for i, n in enumerate(['btnNew', 'btnSave', 'btnCollect', 'btnStatement', 'btnExit']):
-        f.btn(n, bx, bw, 150 + i * 40, 34)
-    f.put('lblErr', bx, 356, bw, 100)
+        f.btn(n, bx, bw, 150 + i * 52, 46)            # two lines of text fit (long Bangla captions)
+        f.prop(n, WordWrap=True)
+    f.put('lblErr', bx, 412, bw, 50)
     f.btn('btnClose', bx, bw, INNER - 4 - 34, 34)
     f.save()
 

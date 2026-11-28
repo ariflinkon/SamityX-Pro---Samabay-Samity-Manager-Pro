@@ -65,9 +65,9 @@
    "type": "Label",
    "name": "lblErr",
    "left": 832,
-   "top": 356,
+   "top": 412,
    "width": 132,
-   "height": 100,
+   "height": 50,
    "props": {
     "WordWrap": true
    }
@@ -99,47 +99,55 @@
    "left": 832,
    "top": 150,
    "width": 132,
-   "height": 34,
+   "height": 46,
    "props": {
-    "Tag": "role:main"
+    "Tag": "role:main",
+    "WordWrap": true
    }
   },
   {
    "type": "CommandButton",
    "name": "btnSave",
    "left": 832,
-   "top": 190,
+   "top": 202,
    "width": 132,
-   "height": 34,
-   "props": {}
+   "height": 46,
+   "props": {
+    "WordWrap": true
+   }
   },
   {
    "type": "CommandButton",
    "name": "btnCollect",
    "left": 832,
-   "top": 230,
+   "top": 254,
    "width": 132,
-   "height": 34,
-   "props": {}
+   "height": 46,
+   "props": {
+    "WordWrap": true
+   }
   },
   {
    "type": "CommandButton",
    "name": "btnStatement",
    "left": 832,
-   "top": 270,
+   "top": 306,
    "width": 132,
-   "height": 34,
-   "props": {}
+   "height": 46,
+   "props": {
+    "WordWrap": true
+   }
   },
   {
    "type": "CommandButton",
    "name": "btnExit",
    "left": 832,
-   "top": 310,
+   "top": 358,
    "width": 132,
-   "height": 34,
+   "height": 46,
    "props": {
-    "Tag": "role:danger"
+    "Tag": "role:danger",
+    "WordWrap": true
    }
   },
   {

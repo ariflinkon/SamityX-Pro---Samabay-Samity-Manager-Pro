@@ -64,7 +64,9 @@ Private Sub UserForm_Initialize()
     EnableG2
     ShowTab 1
     chkApproveNow.Caption = T("easy.approvenow"): lblResNow.Caption = T("shr.resolution")
-    chkApproveNow.Value = False: txtResNow.Enabled = False
+    ' v2.0.0: without the committee there is nobody to wait for: approve and pay out at once (ticked);
+    ' with the committee on, the application waits for its decision (not ticked)
+    chkApproveNow.Value = Not Committee_On(): txtResNow.Enabled = chkApproveNow.Value
     If cboProduct.ListCount > 0 And cboProduct.ListIndex < 0 Then cboProduct.ListIndex = 0   ' defaults of the first product
     ' v1.12.0: decision number only when the committee is used (Settings > Rules); picked from a list
     lblResNow.Visible = Committee_On(): txtResNow.Visible = Committee_On()
@@ -330,8 +332,7 @@ Private Sub btnFind_Click()
     If LenB(mLoan) > 0 Then                         ' waiting application: complete / correct its parties
         LoadParties mLoan
         btnApply.Enabled = False: btnAddG.Enabled = True
-        lblCheck.Caption = TF("loan.openapp", NzStr(Data_GetRecord("tblLoans", mLoan)("LoanNo")))
-        lblCheck.ForeColor = CLR_OK
+        UI_SetOK Me, TF("loan.openapp", NzStr(Data_GetRecord("tblLoans", mLoan)("LoanNo")))
         ShowTab 1
     End If
 End Sub
@@ -349,6 +350,8 @@ Private Function ReadInputs(ByRef amt As Double, ByRef n As Long, ByRef d As Dat
     ReadInputs = True
 End Function
 
+' v2.0.0: the result is shown in full in a message window (it has up to six lines; on the form it was
+' cut off) and in one short line at the bottom of the form.
 Private Sub btnCheck_Click()
     Dim amt As Double, n As Long, d As Date, msg As String, p As Object, s As Variant, tot As Double, k As Long
     If Not ReadInputs(amt, n, d) Then Exit Sub
@@ -370,8 +373,17 @@ Private Sub btnCheck_Click()
         If s(1, 5) > 0 Then lblCheck.Caption = lblCheck.Caption & vbLf & _
             TF("loan.calcsav", FmtMoney(s(1, 5)), FmtMoney(s(1, 3) + s(1, 4) + s(1, 5)))
     End If
-    lblCheck.ForeColor = IIf(LenB(msg) = 0, CLR_OK, CLR_ERR)
-    UI_FitWrapLabel lblCheck
+    If LenB(msg) = 0 Then
+        If IsEmpty(s) Then
+            UI_SetOK Me, T("loan.eligible")
+        Else
+            UI_SetOK Me, T("loan.eligible") & "  " & TF("loan.checkshort", FmtMoney(s(1, 3) + s(1, 4) + s(1, 5)), FmtMoney(tot))
+        End If
+        UI_Msg lblCheck.Caption, MSG_INFO, "OK", T("loan.checktitle")
+    Else
+        UI_SetError Me, msg
+        UI_Msg lblCheck.Caption, MSG_WARN, "OK", T("loan.checktitle")
+    End If
 End Sub
 
 Private Sub btnApply_Click()
@@ -391,7 +403,7 @@ Private Sub btnApply_Click()
                                   g1, g2, ReadReference(1), ReadReference(2))
     btnApply.Enabled = False: btnAddG.Enabled = True
     ListParties mLoan
-    UI_SetOK Me, TF("loan.applied", NzStr(Data_GetRecord("tblLoans", mLoan)("LoanNo")))
+    UI_SetOK Me, TF(IIf(Committee_On(), "loan.applied", "loan.applied2"), NzStr(Data_GetRecord("tblLoans", mLoan)("LoanNo")))
     If chkApproveNow.Value Then ApproveAndDisburse amt, d
     Exit Sub
 EH:

@@ -246,6 +246,15 @@ Private Sub Test_Postings()
     Rcpt_Void rid2, "test void"
     Test_Check "void restores loan", Loan_OutstandingPrincipal(lid), 12000
     Test_Check "void marks receipt", NzNum(Data_GetRecord("tblReceipts", rid2)("IsVoid")), 1
+    ' v2.0.0: a search marks the borrower; paying the whole amount still owed closes the loan
+    Test_Check "search tag shows the loan", InStr(Mem_KindTag(a), T("mem.tag.loan")) > 0, True
+    Set lines = New Collection
+    lines.Add Rcpt_NewLine("Loan", Loan_PayoffAmount(lid, Date), lid)
+    Set hdr = NewDict()
+    hdr("ReceiptDate") = Date: hdr("MemberID") = a: hdr("PayMode") = "Cash"
+    Rcpt_Post hdr, lines
+    Test_Check "pay-off closes the loan", NzStr(Data_GetRecord("tblLoans", lid)("Status")), "Closed"
+    Test_Check "pay-off: nothing owed", Loan_OutstandingPrincipal(lid) + Loan_OutstandingSC(lid), 0
     Post_TrialBalance Date, tdr, tcr
     Test_Check "trial balance after void", tdr = tcr, True
     ' colony billing: never twice
