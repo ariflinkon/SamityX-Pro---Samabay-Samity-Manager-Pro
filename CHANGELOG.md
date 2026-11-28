@@ -46,6 +46,10 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
 - **Words**: loans say "interest" (সুদ) instead of "service charge" (rate, interest due / paid, receipt line, reports, account names of new files); savings say "profit" (মুনাফা). Colony monthly service-charge bills keep their name.
 - **Savings profit shown plainly** while opening an account: general / compulsory (rate a year and the profit on the amount for a year), DPS (instalment x number = deposits, profit, amount at maturity, same formula as the maturity value), FDR (deposit, rate, profit each time and in total, amount at maturity).
 - **Menu names match the screens**: "Savings account & deposit", "Loan application", "Loan approval & disbursement", "Collection & receipt", "Reprint a receipt", "Share account".
+- **Committee, meetings and decisions can be switched off** (Settings › Rules "CommitteeEnabled", off by default): when off, the committee / meeting / decision menus are hidden and loan approval, share transfer, reschedule / write-off and the year end do not ask for a decision number. When on, the decision number is picked from the list of recorded decisions (or typed).
+- **Managing committee member**: the member is picked from a list (no., name, mobile) instead of typing a number that was not found; the meeting chair likewise.
+- **Finding a member** by number, mobile or now also by name (when one member fits) everywhere a member is typed, e.g. the member guarantor of a loan. The guarantor box explains it and that guarantors are saved with the application.
+- Fixed: ticking "approve now" with the committee off tried to focus the hidden decision box (run-time error); the year end asked for the AGM decision when the committee is off.
 - **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).
