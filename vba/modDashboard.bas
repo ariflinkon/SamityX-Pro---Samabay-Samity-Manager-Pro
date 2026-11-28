@@ -713,7 +713,7 @@ Private Sub HeroRefresh(ByVal s As Worksheet, ByVal fn As String, ByVal todayAmt
                 .Paragraphs(1).Font.Size = 14
                 .Paragraphs(1).Font.Bold = msoFalse
                 .Paragraphs(1).Characters(1, 2).Font.Name = "Segoe UI Emoji"
-                .Paragraphs(2).Font.Size = IIf(id = "overdue", 17, 24)   ' "3 jon | Tk 5,842" stays on one line
+                .Paragraphs(2).Font.Size = 17                ' one size for all five (the overdue line must fit)
                 .Paragraphs(2).Font.Bold = msoTrue
             End With
         End If

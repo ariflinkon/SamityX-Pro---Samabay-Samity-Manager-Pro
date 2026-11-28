@@ -37,6 +37,9 @@ schemaVersion stays 3: no table, column, licence or calculation rule changed; ol
 - **No Excel / VBA error text in forms**: an Excel error in a form now shows a plain Bangla sentence with a code (details go to the audit log); the product's own Bangla messages are unchanged.
 - **Record forms (staff, meetings ...)**: the grey field area, grey labels and the Save button take the theme colours.
 - Dashboard charts are refreshed right after their data changes.
+- **Popup headers fixed**: the coloured header band of the forms was turned transparent by the grey-label rule (the white title then showed faintly on the light background). The rule now only touches field labels, so the green / task-coloured band is back as before.
+- **Home cards**: all five figures use the same size (17 pt).
+- **Workflow check** (dev-only `modSamitiFlowTests.UiCheck_Workflow`): runs the daily work of a society type with errors caught per step (nothing appears on screen). Micro-credit / partnership (MFI) and colony with demo data on protected sheets: field worker added, new member, member given to the field worker, savings deposit with receipt, loan application, guarantor, approval, disbursement, instalment collection with receipt (outstanding 10,000 -> 9,000), partner investment (+10,000 capital), trial balance equal and cash/bank reconciled, overdue list and receipt print. Compulsory savings of an active member cannot be withdrawn (rule works).
 - **Logo**: the SamityX logo in the Home header is about 30 % smaller.
 - **Messages**: own message box with a coloured title band (green done, orange warning, red error);
   an unexpected error shows a plain Bangla sentence with a code (the details go to the audit log).

@@ -1,0 +1,106 @@
+Attribute VB_Name = "modSamitiFlowTests"
+'===============================================================================
+' modSamitiFlowTests (DEV builds only): the daily work of one society type, step by step, as the
+' screens do it (field worker, member, savings, loan apply / approve / disburse, collection with
+' receipt, withdrawal, partner capital, books, reports). Each step's error is written to the
+' result; nothing is shown on screen. Run UiCheck_Workflow "MFI" (or COLONY / TRADER).
+'===============================================================================
+Option Explicit
+
+Private mWf As String
+
+'--- Workflow check (dev only): the daily work of one society type, step by step, as the screens do
+' it. Errors are caught per step and written to the result (no message box, nothing waits).
+Private Sub WfStep(ByVal what As String, ByVal result As String)
+    If Err.Number <> 0 Then
+        mWf = mWf & "FAIL " & what & ": " & Err.Description & vbLf
+        Err.Clear
+    Else
+        mWf = mWf & "OK   " & what & IIf(LenB(result) > 0, " -> " & result, "") & vbLf
+    End If
+End Sub
+
+Public Function UiCheck_Workflow(ByVal sType As String) As String
+    Dim d As Object, staffID As String, mem As String, sid As String, rid As String, lid As String, lines As Collection
+    Dim hdr As Object, r As String, agg As Object, pl As Variant, p0 As Double, bal As Double, dd As Date, rno As String
+    mWf = "": gUIAuto = vbYes: gUIErrors = ""
+    On Error Resume Next
+    Setting_Set "SocietyType", sType
+    WfStep "society type " & sType, "partners " & Partner_IsEnabled()
+    Set d = NewDict(): d("NameBn") = "Field Worker": d("Designation") = "Collector": d("Mobile") = "01712345670"
+    d("BasicSalary") = 15000: d("IsCollector") = True
+    staffID = App_RecordSave("tblStaff", "", d)
+    WfStep "field worker added", staffID
+    Set d = NewDict(): d("NameBn") = "Flow Member": d("FatherOrHusband") = "Father": d("Mobile") = "01712345671"
+    d("AdmissionDate") = Date - 400: d("NomineeName") = "Nominee": d("NomineeSharePct") = 100: d("DOB") = DateSerial(1990, 1, 1)
+    mem = Mem_Save(d)
+    WfStep "new member", mem & " status " & NzStr(Mem_Get(mem)("Status"))
+    Mem_TransferOfficer mem, staffID, Date, "flow"
+    WfStep "member given to the field worker", Mem_Officer(mem)
+    sid = Sav_FindAccount(mem, "Compulsory")
+    If LenB(sid) = 0 Then sid = Sav_Open(mem, "Compulsory", 200, 0, 0, Date)
+    WfStep "savings account", sid
+    Set lines = New Collection: lines.Add Rcpt_NewLine("Savings", 5000, sid)
+    Set hdr = NewDict(): hdr("ReceiptDate") = Date: hdr("MemberID") = mem: hdr("PayMode") = "Cash"
+    rid = Rcpt_Post(hdr, lines)
+    WfStep "savings deposit 5,000 with receipt", rid & ", balance " & Sav_Balance(sid)
+    Set d = NewDict(): d("RateBasis") = "Term": d("Frequency") = "Monthly": d("SavingsPerInst") = 0
+    lid = Loan_Apply(mem, "LP001", 10000, 10, "Flow", Date, d)
+    WfStep "loan application 10,000", lid & " status " & NzStr(Data_GetRecord("tblLoans", lid)("Status"))
+    If LenB(lid) = 0 Then
+        lid = Loan_Apply(mem, "LP001", 1000, 10, "Flow", Date, d)
+        WfStep "loan application 1,000 (within the savings rule)", lid
+    End If
+    Loan_AddGuarantor lid, "", "Flow Guarantor", "", "01811000019", "Other", "Address", 1
+    WfStep "guarantor", ""
+    Loan_Approve lid, NzNum(Data_GetRecord("tblLoans", lid)("AppliedAmount")), "RES-FLOW", Date
+    WfStep "loan approval", NzStr(Data_GetRecord("tblLoans", lid)("Status"))
+    Loan_Disburse lid, Date, Date + 30, Acc_For("CASH")
+    WfStep "loan disbursement", "status " & NzStr(Data_GetRecord("tblLoans", lid)("Status")) & ", outstanding " & _
+        Loan_OutstandingPrincipal(lid) & ", instalment " & NzNum(Data_GetRecord("tblLoans", lid)("InstallmentAmount")) & _
+        ", due on " & FmtDate(dd) & ": " & Loan_DueNow(lid, Date + 30)
+    dd = Date + 30
+    Set lines = Rcpt_SuggestDues(mem, dd)
+    r = ""
+    For Each hdr In lines
+        r = r & hdr("LineType") & " " & hdr("Amount") & "; "
+    Next hdr
+    WfStep "dues suggested for " & FmtDate(dd), r
+    ' today's collection at the counter: one instalment (as the collection screen posts it)
+    Set lines = New Collection: lines.Add Rcpt_NewLine("Loan", NzNum(Data_GetRecord("tblLoans", lid)("InstallmentAmount")), lid)
+    Set hdr = NewDict(): hdr("ReceiptDate") = Date: hdr("MemberID") = mem: hdr("PayMode") = "Cash"
+    rid = Rcpt_Post(hdr, lines)
+    rno = NzStr(Data_GetRecord("tblReceipts", rid)("ReceiptNo"))
+    WfStep "instalment collection + receipt", rno & ", loan outstanding " & Loan_OutstandingPrincipal(lid)
+    pl = Coll_SheetRows(NzStr(Mem_Get(mem)("AreaID")), dd, staffID)
+    WfStep "field worker's collection sheet", IIf(IsEmpty(pl), "0", CStr(UBound(pl, 1))) & " row(s)"
+    bal = Sav_Balance(sid)
+    r = Sav_Withdraw(sid, 300, Date, Acc_For("CASH"), "flow")
+    If Err.Number = 0 Then
+        Data_ClearCache
+        pl = Data_Select("tblSavingsTxn", "SavAccID", sid)
+        r = "voucher " & r & ", balance " & bal & " -> " & Sav_Balance(sid) & ", savings rows " & _
+            IIf(IsEmpty(pl), 0, UBound(pl, 1))
+    End If
+    WfStep "savings withdrawal 300 (compulsory account; only the Admin may)", r
+    If Partner_IsEnabled() Then
+        pl = Partner_List()
+        p0 = Partner_TotalCapital(Date)
+        Set d = NewDict(): d("TxnDate") = Date: d("PartnerID") = pl(0, 0): d("TxnType") = "Invest": d("Amount") = 10000
+        d("CashAccount") = Acc_For("CASH")
+        Partner_Post d
+        WfStep "partner investment 10,000", "partner " & pl(0, 0) & ", capital +" & (Partner_TotalCapital(Date) - p0)
+    End If
+    Set agg = Dash_Agg(dd)
+    WfStep "books: trial balance and cash/bank", "Dr " & agg("tbDr") & " Cr " & agg("tbCr") & " reconcile " & Dash_ReconOK(agg)
+    Set d = NewDict(): d("D1") = Date: d("D2") = Date + 60
+    App_RunReport "DUELIST", d
+    WfStep "overdue list report", ActiveSheet.Name
+    Set d = NewDict(): d("TEXT") = rno
+    App_RunReport "RECEIPT", d
+    WfStep "receipt print", ActiveSheet.Name
+    Dash_Refresh
+    WfStep "home dashboard", gUIErrors
+    gUIAuto = 0
+    UiCheck_Workflow = mWf
+End Function
