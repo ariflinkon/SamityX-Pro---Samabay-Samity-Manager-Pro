@@ -144,7 +144,9 @@
    "top": 112,
    "width": 66,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:main"
+   }
   },
   {
    "type": "ListBox",
@@ -162,7 +164,9 @@
    "top": 300,
    "width": 120,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "Label",
@@ -245,7 +249,9 @@
    "top": 442,
    "width": 158,
    "height": 28,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "CommandButton",

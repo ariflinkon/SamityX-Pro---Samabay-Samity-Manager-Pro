@@ -96,11 +96,10 @@ Private Sub ShowTab(ByVal k As Long)
             Me.Controls(c).Visible = (i = k)
         Next c
     Next i
-    For Each b In Array("btnTabG1", "btnTabG2", "btnTabRef")
-        Me.Controls(b).Font.Bold = False: Me.Controls(b).BackColor = RGB(241, 245, 249)
+    For Each b In Array("btnTabG1", "btnTabG2", "btnTabRef")      ' v2.0: the open tab is dark blue
+        UI_SetButtonRole Me.Controls(b), "tab"
     Next b
-    b = Choose(k, "btnTabG1", "btnTabG2", "btnTabRef")
-    Me.Controls(b).Font.Bold = True: Me.Controls(b).BackColor = RGB(219, 234, 254)
+    UI_SetButtonRole Me.Controls(Choose(k, "btnTabG1", "btnTabG2", "btnTabRef")), "tabon"
     lblGHead.Caption = T(Choose(k, "loan.g1head", "loan.g2head", "loan.refhead"))
 End Sub
 

@@ -48,7 +48,7 @@ SET915,BackDateDaysAccountant,31,int,rules,46,1
 SET031,PwdIterations,5000,readonly,system,46,1
 SET916,BackDateDaysCollector,0,int,rules,47,1
 SET032,SchemaVersion,4,readonly,system,47,1
-SET033,AppVersion,1.12.0,readonly,system,48,1
+SET033,AppVersion,2.0.0,readonly,system,48,1
 SET917,DashTopOfficers,5,int,rules,48,1
 SET918,GuarantorMin,1,int,rules,49,1
 SET034,SupportPhone,,readonly,system,49,1

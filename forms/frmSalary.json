@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 396,
+   "width": 620,
+   "height": 74,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblMonth",
    "left": 10,
    "top": 48,
@@ -36,7 +45,9 @@
    "top": 64,
    "width": 180,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:main"
+   }
   },
   {
    "type": "Label",
@@ -153,7 +164,9 @@
    "top": 310,
    "width": 120,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",

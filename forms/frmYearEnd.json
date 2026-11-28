@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 424,
+   "width": 640,
+   "height": 112,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblFY",
    "left": 10,
    "top": 48,
@@ -45,7 +54,9 @@
    "top": 62,
    "width": 160,
    "height": 28,
-   "props": {}
+   "props": {
+    "Tag": "role:main"
+   }
   },
   {
    "type": "ListBox",
@@ -81,7 +92,9 @@
    "top": 320,
    "width": 200,
    "height": 30,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",
@@ -171,7 +184,9 @@
    "top": 432,
    "width": 200,
    "height": 30,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",

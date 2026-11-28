@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 402,
+   "width": 540,
+   "height": 74,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblPreview",
    "left": 10,
    "top": 48,
@@ -112,7 +121,9 @@
    "top": 410,
    "width": 140,
    "height": 30,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "CommandButton",

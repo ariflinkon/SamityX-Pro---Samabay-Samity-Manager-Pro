@@ -91,17 +91,21 @@ Public Function App_TileVisible(ByVal id As String) As Boolean
     If App_ActionSpec(id, perm, isWrite, scope, phase) Then App_TileVisible = App_ScopeOK(scope)
     ' the bulk-entry tile shares the colony / trader slot: shown for the micro-credit type
     If id = "btnBulkEntry" Then App_TileVisible = (SocietyType() = "MFI")
+    ' v2.0.0 fix: loan tiles / buttons are hidden when the society does not lend (they showed anyway)
+    Select Case id
+        Case "btnLoanApply", "btnLoanDisburse", "btnLoanList", "btnFundAdjust"
+            If Not App_GroupVisible("grpLoans") Then App_TileVisible = False
+    End Select
 End Function
 
 ' "id" or "id|same" (= shares the previous tile's slot; only one of them is visible)
 Public Function App_HomeTiles() As Variant
-    ' v1.12.0: the daily work in the order it happens: member (new / find) -> savings deposit -> loan
-    ' application -> approval -> instalment collection -> receipt -> overdue list -> bills / trader
-    ' sheet -> voucher -> meetings -> reports -> backup -> settings. Every other task is in the top bar.
+    ' v2.0.0: quick links in one row, in the order the daily work happens: new member -> find member ->
+    ' savings deposit -> loan application -> approval -> instalment collection -> bills / trader sheet /
+    ' bulk entry (by society type) -> overdue list. Every other task is in the left menu; reports, backup
+    ' and settings are big buttons at the bottom of Home.
     App_HomeTiles = Array("btnMemberNew", "btnMemberFind", "btnSavings", "btnLoanApply", "btnApprovals", _
-                          "btnCollect", "btnReceiptPrint", "btnOverdue", _
-                          "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnVoucher", _
-                          "btnMeetings", "btnReports", "btnBackup", "btnSettings")
+                          "btnCollect", "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnOverdue")
 End Function
 
 ' Colour of each kind of work (Home tiles, form headers): savings green, loans blue, instalments
@@ -117,26 +121,47 @@ Public Function App_TileColor(ByVal id As String) As String
         Case "btnReceiptPrint": App_TileColor = "0F766E"
         Case "btnVoucher", "btnCashBook", "btnTrialBal", "btnReports", "btnYearEnd": App_TileColor = "475569"
         Case "btnAllTasks": App_TileColor = "B7860B"
+        ' v2.0.0: icon badges of the menu cards
+        Case "btnDashboard", "btnCollSheet", "btnTargets": App_TileColor = "0284C7"
+        Case "btnFollowUp", "btnSurvey": App_TileColor = "DB2777"
+        Case "btnPartnerTxn", "btnPartners": App_TileColor = "7C3AED"
+        Case "btnUnits", "btnAreas": App_TileColor = "0D9488"
+        Case "btnStaff", "btnSalary", "btnAdvance": App_TileColor = "CA8A04"
+        Case "btnAccounts", "btnLoanProducts", "btnBillHeads", "btnFunds", "btnHolidays", "btnAccountMap", _
+             "btnRecPeriods", "btnPeriods": App_TileColor = "64748B"
+        Case "btnSettings", "btnUsers", "btnBackup", "btnExport", "btnRestore", "btnDiagnostics": App_TileColor = "475569"
+        Case "btnLicense", "btnGuide": App_TileColor = "B45309"
+        Case "btnLang", "btnChangePwd", "btnLogout": App_TileColor = "1565C0"
         Case Else: App_TileColor = "6B7280"
     End Select
 End Function
 
-' Header colour and icon of each product form: "RRGGBB|icon hex" (UI_StyleForm, UI_RICH).
+' Icon badge colour and icon of each product form: "RRGGBB|icon hex" (UI_StyleForm, UI_RICH). v2.0.0:
+' the banner itself is dark blue for every popup; the badge keeps the colour of the work (savings green,
+' loans blue, collection orange, members teal, approvals purple, accounts slate) and its icon.
 Public Function App_FormStyle(ByVal formName As String) As String
     Select Case formName
-        Case "frmSavings": App_FormStyle = "16A34A|09F3"              ' taka sign
-        Case "frmShare": App_FormStyle = "16A34A|2605"
-        Case "frmCollect", "frmBillGenerate": App_FormStyle = "EA580C|2714"
-        Case "frmLoanApply", "frmLoanDisburse", "frmSettle": App_FormStyle = "2563EB|270E"
-        Case "frmMember", "frmTransfer": App_FormStyle = "0D9488|263A"
-        Case "frmApprovals": App_FormStyle = "7C3AED|2611"
-        Case "frmVoucher", "frmYearEnd", "frmSalary": App_FormStyle = "475569|2211"
+        Case "frmSavings": App_FormStyle = "16A34A|1F4B0"             ' money bag
+        Case "frmShare": App_FormStyle = "16A34A|1F4C8"
+        Case "frmCollect": App_FormStyle = "EA580C|1F4B5"
+        Case "frmBillGenerate": App_FormStyle = "EA580C|1F4C4"
+        Case "frmLoanApply": App_FormStyle = "2563EB|1F4DD"
+        Case "frmLoanDisburse": App_FormStyle = "2563EB|1F3E6"
+        Case "frmSettle": App_FormStyle = "2563EB|1F6AA"
+        Case "frmMember": App_FormStyle = "0D9488|1F464"
+        Case "frmTransfer": App_FormStyle = "0D9488|1F504"
+        Case "frmApprovals": App_FormStyle = "7C3AED|2705"
+        Case "frmVoucher": App_FormStyle = "475569|270E"
+        Case "frmYearEnd": App_FormStyle = "475569|1F4C5"
+        Case "frmSalary": App_FormStyle = "CA8A04|1F4B5"
         ' record editors (frmRecord passes the table name)
-        Case "tblMeetings", "tblCommittee", "tblResolutions": App_FormStyle = "7C3AED|231A"
-        Case "tblNominees", "tblPassbooks", "tblFollowUp", "tblSurveyLog": App_FormStyle = "0D9488|263A"
-        Case "tblLoanProducts", "tblFunds", "tblFundAdjust": App_FormStyle = "2563EB|270E"
-        Case "tblPartners", "tblPartnerTxn": App_FormStyle = "16A34A|09F3"
-        Case Else: App_FormStyle = "0F766E|25C6"
+        Case "tblMeetings", "tblCommittee", "tblResolutions": App_FormStyle = "7C3AED|1F4C5"
+        Case "tblNominees", "tblPassbooks", "tblFollowUp", "tblSurveyLog": App_FormStyle = "0D9488|1F465"
+        Case "tblLoanProducts", "tblFunds", "tblFundAdjust": App_FormStyle = "2563EB|1F3E6"
+        Case "tblPartners", "tblPartnerTxn": App_FormStyle = "7C3AED|1F4BC"
+        Case "tblStaff", "tblStaffAdvance": App_FormStyle = "CA8A04|1F465"
+        Case "tblUnits", "tblAreas": App_FormStyle = "0D9488|1F3E2"
+        Case Else: App_FormStyle = "64748B|1F4CB"
     End Select
 End Function
 

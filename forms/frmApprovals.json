@@ -14,6 +14,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 452,
+   "width": 720,
+   "height": 48,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblHint",
    "left": 10,
    "top": 46,
@@ -93,7 +102,9 @@
    "top": 394,
    "width": 150,
    "height": 30,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "CommandButton",
@@ -102,7 +113,9 @@
    "top": 394,
    "width": 150,
    "height": 30,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "CommandButton",

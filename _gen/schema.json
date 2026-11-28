@@ -3,7 +3,7 @@
   "name": "SamityX Pro",
   "code": "SAMITIPRO",
   "keyPrefix": "SMT",
-  "version": "1.12.0",
+  "version": "2.0.0",
   "schemaVersion": 4,
   "fileName": "SamityX Pro",
   "serverUrl": "https://license.geckox.net",
@@ -19,21 +19,22 @@
   "loginMode": "PIN",
   "kioskMode": true,
   "theme": {
-   "primary": "0F766E",
-   "accent": "D4A017",
-   "navy": "0B5D57",
-   "navy2": "0F766E",
-   "bg": "F4F7F5",
+   "primary": "1565C0",
+   "accent": "22C55E",
+   "navy": "0B2A5B",
+   "navy2": "1550A8",
+   "bg": "EEF3FA",
    "surface": "FFFFFF",
-   "soft": "EAF2EE",
-   "border": "C9D6CF",
-   "line": "E2E8E4",
-   "text": "1F2937",
+   "soft": "E6ECF5",
+   "border": "B9C6D8",
+   "line": "DCE3EE",
+   "text": "0F172A",
    "ok": "16A34A",
    "warn": "EA580C",
    "err": "DC2626",
-   "muted": "6B7280"
-  }
+   "muted": "5B6B82"
+  },
+  "homeStyle": "sidebar"
  },
  "schemaVersion": 4,
  "sheets": [

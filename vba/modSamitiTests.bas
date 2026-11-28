@@ -44,7 +44,9 @@ Private Sub Test_Dashboard()
     Set co = WS("shHome").ChartObjects("chtAgeing")
     Test_Check "ageing chart plots hidden data", co.Chart.PlotVisibleOnly, False
     Test_Check "ageing chart buckets", UBound(co.Chart.SeriesCollection(1).XValues), 5
-    Test_Check "chart title follows language", co.Chart.ChartTitle.Text, T("dash.chart2")
+    Test_Check "chart title follows language", InStr(1, WS("shHome").Shapes("dash_ch2_hdr").TextFrame2.TextRange.Text, T("dash.chart2")) > 0, True
+    Test_Check "action buttons", WS("shHome").Shapes("act_btnCollect").Visible, msoTrue
+    Test_Check "due table title", WS("shHome").Shapes("dash_due_hdr").Visible, msoTrue
     Test_Check "month label is text", VarType(WS("shHome").Range("AA2").Value2), vbString
     Test_Check "kpi cards", WS("shHome").Shapes("kpi_members").Width > 100, True
 End Sub

@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 422,
+   "width": 600,
+   "height": 74,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblFind",
    "left": 10,
    "top": 48,
@@ -148,7 +157,9 @@
    "top": 176,
    "width": 114,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",
@@ -220,7 +231,9 @@
    "top": 250,
    "width": 114,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",

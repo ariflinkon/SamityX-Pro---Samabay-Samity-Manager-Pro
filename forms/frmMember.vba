@@ -80,14 +80,14 @@ Private Sub BuildPayBox(ByVal y As Double)
     Set mPay = NewDict(): Set mPayLbl = New Collection
     Set lbl = mpTabs.Pages(0).Controls.Add("Forms.Label.1", "lblPayHead", True)
     lbl.Left = 8: lbl.Top = y: lbl.Width = 620: lbl.Height = 18
-    lbl.Caption = T("easy.payhead"): lbl.Font.Name = UI_Font(): lbl.Font.Size = 11: lbl.Font.Bold = True
+    lbl.Caption = T("easy.payhead"): lbl.Font.Name = UI_Font(): lbl.Font.Size = UI_FontSize() - 1: lbl.Font.Bold = True
     mPayLbl.Add lbl
     keys = Array("Adm", "Share", "Sav")
     caps = Array("easy.payadm", "easy.payshare", "easy.paysav")
     For i = 0 To 2
         Set lbl = mpTabs.Pages(0).Controls.Add("Forms.Label.1", "lblPay" & keys(i), True)
         lbl.Left = 8 + i * 210: lbl.Top = y + 22: lbl.Width = 200: lbl.Height = 18
-        lbl.Caption = T(caps(i)): lbl.Font.Name = UI_Font(): lbl.Font.Size = 11
+        lbl.Caption = T(caps(i)): lbl.Font.Name = UI_Font(): lbl.Font.Size = UI_FontSize() - 1
         mPayLbl.Add lbl
         Set tb = mpTabs.Pages(0).Controls.Add("Forms.TextBox.1", "txtPay" & keys(i), True)
         tb.Left = 8 + i * 210: tb.Top = y + 40: tb.Width = 190: tb.Height = 22

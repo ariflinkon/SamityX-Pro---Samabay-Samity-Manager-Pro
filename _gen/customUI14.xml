@@ -12,16 +12,26 @@
         </group>
         <group id="grpMembers" getLabel="Rb_GetLabel" imageMso="DistributionListAddNewMember">
           <button id="btnMemberNew" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="DistributionListAddNewMember"/>
-          <button id="btnMemberFind" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FindDialog"/>
-          <button id="btnShare" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="PercentStyle"/>
-          <button id="btnSavings" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="AccountingFormat"/>
+          <button id="btnMemberFind" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="FindDialog"/>
           <button id="btnNominees" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="DistributionListAddNewMember"/>
           <button id="btnPassbooks" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
         </group>
+        <group id="grpSavings" getLabel="Rb_GetLabel" imageMso="AccountingFormat">
+          <button id="btnSavings" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="AccountingFormat"/>
+          <button id="btnShare" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="PercentStyle"/>
+        </group>
+        <group id="grpLoans" getLabel="Rb_GetLabel" imageMso="FileNew" getVisible="Rb_GetGroupVisible">
+          <button id="btnLoanApply" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="FileNew"/>
+          <button id="btnLoanDisburse" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="ApproveApprovalRequest"/>
+          <button id="btnLoanList" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>
+          <button id="btnFundAdjust" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
+        </group>
         <group id="grpCollect" getLabel="Rb_GetLabel" imageMso="DollarSign">
           <button id="btnCollect" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="DollarSign"/>
-          <button id="btnDashboard" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="ChartInsert"/>
+          <button id="btnReceiptPrint" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FilePrint"/>
+          <button id="btnOverdue" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ReviewNewComment"/>
           <button id="btnApprovals" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="ApproveApprovalRequest"/>
+          <button id="btnDashboard" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ChartInsert"/>
         </group>
         <group id="grpField" getLabel="Rb_GetLabel" imageMso="FilePrintPreview">
           <button id="btnCollSheet" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="FilePrintPreview"/>
@@ -43,16 +53,11 @@
           <button id="btnTraderSheet" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="TableInsert"/>
           <button id="btnAreas" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>
         </group>
-        <group id="grpLoans" getLabel="Rb_GetLabel" imageMso="FileNew" getVisible="Rb_GetGroupVisible">
-          <button id="btnLoanApply" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="FileNew"/>
-          <button id="btnLoanDisburse" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ApproveApprovalRequest"/>
-          <button id="btnLoanList" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>
-          <button id="btnFundAdjust" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
-        </group>
         <group id="grpAccounts" getLabel="Rb_GetLabel" imageMso="AutoSum">
           <button id="btnVoucher" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="AutoSum"/>
           <button id="btnCashBook" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="PivotTableLayoutReportLayout"/>
           <button id="btnTrialBal" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="Calculator"/>
+          <button id="btnYearEnd" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="CalendarMonthDetailsSplitButton"/>
         </group>
         <group id="grpSociety" getLabel="Rb_GetLabel" imageMso="DistributionListAddNewMember">
           <button id="btnStaff" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="DistributionListAddNewMember"/>
@@ -61,7 +66,6 @@
           <button id="btnCommittee" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="MeetingsWorkspace"/>
           <button id="btnMeetings" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="NewAppointment"/>
           <button id="btnResolutions" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
-          <button id="btnYearEnd" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="CalendarMonthDetailsSplitButton"/>
           <menu id="mnuMasters" getLabel="Rb_GetLabel" size="large" imageMso="DatabaseSqlServer">
             <button id="btnAccounts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="AccountingFormat"/>
             <button id="btnLoanProducts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>

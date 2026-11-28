@@ -1,5 +1,31 @@
 # Changelog — SamityX Pro
 
+## 2.0.0 (2026-11-28) — new look: sidebar menu, simple step-by-step popups
+সংক্ষেপে: বাম পাশে আইকনসহ মেনু, নতুন ড্যাশবোর্ড, আর প্রতিটি কাজের পপআপে উপরে ধাপগুলো লেখা থাকে; সবুজ বোতাম = সংরক্ষণ।
+schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.
+Needs GeckoX Excel Kit 1.5.0.
+- **Blue-green theme** (product.json `theme`, `"homeStyle": "sidebar"`): navy #0B2A5B, blue #1565C0,
+  green #22C55E, page #EEF3FA. Bangla text uses **Nirmala UI** (comes with Windows 10/11), else Nikosh.
+- **Home**: dark-blue sidebar with icons (Home, Members, Savings, Loans, Collection, Field work,
+  Partners / Colony / Traders when used, Accounts, Society, Reports, Settings, Licence). A click shows
+  that section's tasks as cards with an icon and one plain sentence each, in the order the work is done
+  (loan: step 1 application, step 2 approve and pay out, step 3 collect). Header with the date, the
+  signed-in user (language, change PIN, sign out) and the version.
+- **Dashboard**: Quick links; 12 figure cards in rows of 4 (a click opens that work); collection and
+  expense for the last 12 months; loan ageing; today's due instalments with a total; big buttons Add
+  member, New collection, New loan, Reports, Backup and Settings. The cash/bank warning shows only when
+  the books do not balance. Removed: the 7-day chart, the collection-mix chart and the old big cards
+  (the same figures are on the cards and in the full dashboard).
+- **Menu order**: new **Savings** section (savings account, share account) split from Members; Loans
+  follow the work (application, approve and disburse, loan list, insurance fund); "Staff" is now
+  "Staff list" (salary has its own card).
+- **Popups**: every form has a banner with its icon, name and a one-line guide of the steps (e.g. loan
+  application: 1 find the member, 2 loan details, 3 guarantors, 4 press the green button); the main
+  button is green, reject / close account / write-off / reverse are light red, the close button sits on
+  a light footer band. Loan application: Check, Save and Close moved to the footer next to "Approve
+  and disburse now"; the guarantor tabs show the open tab in dark blue.
+- **Fixes**: loan quick tiles stayed visible when the society does not lend (loans turned off).
+
 ## 1.12.0 (2026-11-28) — new app look, PIN sign-in, own folders
 সংক্ষেপে: SamityX Pro এখন Excel-এর মতো নয়, একটি রঙিন অ্যাপের মতো দেখায়; লগইন হয় ৪ অঙ্কের পিন দিয়ে।
 schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.

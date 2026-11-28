@@ -137,7 +137,9 @@
    "top": 244,
    "width": 86,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:main"
+   }
   },
   {
    "type": "CommandButton",
@@ -146,7 +148,9 @@
    "top": 276,
    "width": 150,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "CommandButton",

@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 482,
+   "width": 980,
+   "height": 90,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblFind",
    "left": 10,
    "top": 48,
@@ -153,28 +162,32 @@
   {
    "type": "CommandButton",
    "name": "btnCheck",
-   "left": 10,
-   "top": 408,
-   "width": 150,
-   "height": 28,
-   "props": {}
+   "left": 560,
+   "top": 488,
+   "width": 130,
+   "height": 34,
+   "props": {
+    "Tag": "role:main"
+   }
   },
   {
    "type": "CommandButton",
    "name": "btnApply",
-   "left": 166,
-   "top": 408,
+   "left": 698,
+   "top": 488,
    "width": 150,
-   "height": 28,
-   "props": {}
+   "height": 34,
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",
    "name": "lblErr",
    "left": 10,
-   "top": 442,
+   "top": 410,
    "width": 620,
-   "height": 40,
+   "height": 66,
    "props": {
     "WordWrap": true
    }
@@ -182,8 +195,8 @@
   {
    "type": "CheckBox",
    "name": "chkApproveNow",
-   "left": 10,
-   "top": 488,
+   "left": 14,
+   "top": 494,
    "width": 250,
    "height": 22,
    "props": {}
@@ -191,9 +204,9 @@
   {
    "type": "Label",
    "name": "lblResNow",
-   "left": 266,
-   "top": 490,
-   "width": 120,
+   "left": 268,
+   "top": 496,
+   "width": 118,
    "height": 18,
    "props": {}
   },
@@ -201,18 +214,18 @@
    "type": "ComboBox",
    "name": "txtResNow",
    "left": 390,
-   "top": 488,
-   "width": 120,
+   "top": 494,
+   "width": 140,
    "height": 22,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnClose",
-   "left": 520,
-   "top": 502,
-   "width": 110,
-   "height": 30,
+   "left": 856,
+   "top": 488,
+   "width": 114,
+   "height": 34,
    "props": {}
   },
   {
@@ -860,19 +873,21 @@
    "type": "ListBox",
    "name": "lstG",
    "left": 645,
-   "top": 374,
+   "top": 366,
    "width": 325,
-   "height": 90,
+   "height": 82,
    "props": {}
   },
   {
    "type": "CommandButton",
    "name": "btnAddG",
    "left": 645,
-   "top": 470,
+   "top": 452,
    "width": 200,
-   "height": 28,
-   "props": {}
+   "height": 26,
+   "props": {
+    "Tag": "role:main"
+   }
   }
  ],
  "name": "frmLoanApply"

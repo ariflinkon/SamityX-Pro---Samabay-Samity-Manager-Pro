@@ -13,6 +13,15 @@
   },
   {
    "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 444,
+   "width": 700,
+   "height": 74,
+   "props": {}
+  },
+  {
+   "type": "Label",
    "name": "lblShow",
    "left": 10,
    "top": 48,
@@ -119,7 +128,9 @@
    "top": 272,
    "width": 140,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "CommandButton",
@@ -128,7 +139,9 @@
    "top": 272,
    "width": 144,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "Label",
@@ -200,7 +213,9 @@
    "top": 344,
    "width": 200,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:ok"
+   }
   },
   {
    "type": "Label",
@@ -299,7 +314,9 @@
    "top": 416,
    "width": 94,
    "height": 26,
-   "props": {}
+   "props": {
+    "Tag": "role:danger"
+   }
   },
   {
    "type": "CommandButton",
