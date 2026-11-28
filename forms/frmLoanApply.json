@@ -1,6 +1,6 @@
 {
  "width": 980,
- "height": 540,
+ "height": 572,
  "controls": [
   {
    "type": "Label",
@@ -145,7 +145,7 @@
    "left": 10,
    "top": 324,
    "width": 618,
-   "height": 48,
+   "height": 80,
    "props": {
     "WordWrap": true
    }
@@ -154,7 +154,7 @@
    "type": "CommandButton",
    "name": "btnCheck",
    "left": 10,
-   "top": 376,
+   "top": 408,
    "width": 150,
    "height": 28,
    "props": {}
@@ -163,7 +163,7 @@
    "type": "CommandButton",
    "name": "btnApply",
    "left": 166,
-   "top": 376,
+   "top": 408,
    "width": 150,
    "height": 28,
    "props": {}
@@ -172,7 +172,7 @@
    "type": "Label",
    "name": "lblErr",
    "left": 10,
-   "top": 410,
+   "top": 442,
    "width": 620,
    "height": 40,
    "props": {
@@ -183,7 +183,7 @@
    "type": "CheckBox",
    "name": "chkApproveNow",
    "left": 10,
-   "top": 456,
+   "top": 488,
    "width": 250,
    "height": 22,
    "props": {}
@@ -192,7 +192,7 @@
    "type": "Label",
    "name": "lblResNow",
    "left": 266,
-   "top": 458,
+   "top": 490,
    "width": 120,
    "height": 18,
    "props": {}
@@ -201,7 +201,7 @@
    "type": "TextBox",
    "name": "txtResNow",
    "left": 390,
-   "top": 456,
+   "top": 488,
    "width": 120,
    "height": 22,
    "props": {}
@@ -210,7 +210,7 @@
    "type": "CommandButton",
    "name": "btnClose",
    "left": 520,
-   "top": 470,
+   "top": 502,
    "width": 110,
    "height": 30,
    "props": {}

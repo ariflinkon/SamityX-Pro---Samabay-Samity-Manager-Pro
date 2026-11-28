@@ -780,7 +780,7 @@ loan.err.product,ঋণের ধরন বেছে নিন।,Choose a loan 
 loan.err.max,এই ধরনের ঋণের সর্বোচ্চ সীমা {0}।,The maximum for this loan product is {0}.
 loan.err.tenure,কিস্তির সংখ্যা ১ থেকে {0}-এর মধ্যে হতে হবে।,Instalments must be between 1 and {0}.
 loan.err.membership,ঋণের জন্য কমপক্ষে {0} মাস সদস্যপদ প্রয়োজন। (নিয়মটি সেটিংস > নিয়ম-এ বদলানো বা ০ করা যায়),"At least {0} months of membership is needed for a loan. (Change it, or set 0, in Settings › Rules.)"
-loan.err.savings,ঋণের কমপক্ষে {0}% সঞ্চয় থাকতে হবে; বর্তমান সঞ্চয় {1}। (নিয়মটি সেটিংস > নিয়ম-এ বদলানো বা ০ করা যায়),"Savings must be at least {0}% of the loan; current savings {1}. (Change it, or set 0, in Settings › Rules.)"
+loan.err.savings,ঋণের কমপক্ষে {0}% সঞ্চয় থাকতে হবে; বর্তমান সঞ্চয় {1}। (সেটিংস > নিয়ম-এ ০ করলে এই নিয়ম বন্ধ হয়; শতাংশ বদলাতে ঋণের ধরন দেখুন),"Savings must be at least {0}% of the loan; current savings {1}. (Change it, or set 0, in Settings › Rules.)"
 loan.err.openloan,সদস্যের ঋণ {0} এখনো চালু আছে।,The member still has open loan {0}.
 loan.err.notfound,ঋণ পাওয়া যায়নি।,Loan not found.
 loan.err.select,আগে একটি ঋণ বেছে নিন।,Select a loan first.
@@ -1468,7 +1468,7 @@ hdr.RefStaffID,রেফারেন্স কর্মী,Reference officer
 hdr.ReqDate,আবেদনের তারিখ,Request date
 hdr.ReqID,আবেদন আইডি,Request ID
 hdr.SavingsDue,সঞ্চয় (কিস্তির সাথে),Savings due
-hdr.SavingsPerInst,প্রতি কিস্তিতে সঞ্চয়,Savings per instalment
+hdr.SavingsPerInst,কিস্তির সাথে সঞ্চয় (ঐচ্ছিক),Savings with each instalment (optional)
 hdr.SharePct,অংশ (%),Share (%)
 hdr.SignaturePath,স্বাক্ষরের ছবি,Signature image
 hdr.SurveyDate,পরিদর্শনের তারিখ,Survey date
@@ -1897,3 +1897,6 @@ dash.hero.loans,চলমান ঋণ (৳),Running loans (Tk)
 dash.hero.today,আজকের আদায় (৳),Today's collection (Tk)
 dash.hero.overdue,বকেয়া কিস্তি,Overdue instalments
 dash.hero.overdueval,{0} জন | ৳{1},{0} | Tk {1}
+loan.calc1,"হিসাব: {0} টাকার ঋণ, {1}টি কিস্তি → প্রতি কিস্তিতে আসল {2} + সার্ভিস চার্জ {3} = {4}","Calculation: loan {0}, {1} instalments -> each instalment principal {2} + service charge {3} = {4}"
+loan.calc2,মোট সার্ভিস চার্জ {0} (বছরে {1}% হারে) | মোট ফেরত দেবেন {2} | জামিনদার লাগবে {3} জন,Total service charge {0} ({1}% a year) | total to repay {2} | guarantors needed {3}
+loan.calcsav,সঞ্চয়: প্রতি কিস্তির সাথে আরও {0} সদস্যের নিজের সঞ্চয় হিসাবে জমা হবে (এটা ঋণ শোধ নয়)। তাই প্রতি কিস্তিতে মোট দেবেন {1}।,"Savings: {0} more is paid with each instalment into the own savings of the member (not loan repayment), so each payment is {1}."

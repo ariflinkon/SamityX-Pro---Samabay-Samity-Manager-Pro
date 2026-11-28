@@ -223,8 +223,7 @@ Public Function Loan_Eligibility(ByVal memberID As String, ByVal productID As St
     If n < 1 Or (NzNum(p("MaxTenure")) > 0 And n > NzNum(p("MaxTenure"))) Then Loan_Eligibility = TF("loan.err.tenure", NzNum(p("MaxTenure"))): Exit Function
     months = DateDiff("m", CDate(m("AdmissionDate")), Date)
     If months < Val(Setting_Get("MinMembershipMonths", "0")) Then Loan_Eligibility = TF("loan.err.membership", Setting_Get("MinMembershipMonths")): Exit Function
-    ratio = NzNum(p("MinSavingsPct"))
-    If ratio <= 0 Then ratio = Val(Setting_Get("SavingsLoanRatioPct", "0"))
+    ratio = Loan_SavingsRatio(p)
     sav = Sav_MemberTotal(memberID)
     If ratio > 0 And sav < amount * ratio / 100# Then Loan_Eligibility = TF("loan.err.savings", ratio, FmtMoney(sav)): Exit Function
     If Setting_Get("OneOpenLoanOnly", "1") = "1" Then
@@ -627,8 +626,7 @@ Public Function Loan_Disburse(ByVal loanID As String, ByVal disburseDate As Date
     d("InsuranceFee") = ins: d("EndDate") = s(UBound(s, 1), 2): d("Status") = "Active"
     Data_Update "tblLoans", loanID, d
     ' lien on compulsory savings for the required savings ratio
-    ratio = NzNum(p("MinSavingsPct"))
-    If ratio <= 0 Then ratio = Val(Setting_Get("SavingsLoanRatioPct", "0"))
+    ratio = Loan_SavingsRatio(p)
     sid = Sav_FindAccount(NzStr(l("MemberID")), "Compulsory")
     If ratio > 0 And LenB(sid) > 0 Then
         lien = RoundTaka(amt * ratio / 100#)
@@ -642,6 +640,18 @@ End Function
 '--- Schedule state --------------------------------------------------------------
 ' Index of the whole schedule table, built once (one pass over up to 200k rows) and
 ' dropped after every schedule write. LoanID -> "r1,r2,..." row numbers in mSA.
+
+' Savings the member must hold, % of the loan. Settings > Rules "SavingsLoanRatioPct" is the
+' society's switch: 0 turns the rule off for every loan type (v1.12.0: a loan type's own
+' MinSavingsPct used to keep asking 25% after the setting was set to 0). Otherwise the loan type's
+' own percentage, when it has one, comes first.
+Public Function Loan_SavingsRatio(ByVal p As Object) As Double
+    Dim s As Double
+    s = Val(Setting_Get("SavingsLoanRatioPct", "0"))
+    If s <= 0 Then Exit Function
+    Loan_SavingsRatio = NzNum(p("MinSavingsPct"))
+    If Loan_SavingsRatio <= 0 Then Loan_SavingsRatio = s
+End Function
 
 Public Sub Loan_InvalidateCache()
     Set mSIdx = Nothing

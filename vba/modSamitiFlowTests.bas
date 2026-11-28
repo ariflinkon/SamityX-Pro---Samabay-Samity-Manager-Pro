@@ -104,3 +104,33 @@ Public Function UiCheck_Workflow(ByVal sType As String) As String
     gUIAuto = 0
     UiCheck_Workflow = mWf
 End Function
+
+' Loan application screen: the savings rule switch and the numbers shown in the calculation.
+Public Function UiCheck_LoanCalc() As String
+    Dim d As Object, mem As String, s As Variant, k As Long, tot As Double, lid As String
+    mWf = "": gUIAuto = vbYes
+    On Error Resume Next
+    Set d = NewDict(): d("NameBn") = "Loan Calc": d("FatherOrHusband") = "Father": d("Mobile") = "01712345690"
+    d("AdmissionDate") = Date - 400: d("NomineeName") = "Nominee": d("NomineeSharePct") = 100: d("DOB") = DateSerial(1990, 1, 1)
+    mem = Mem_Save(d)
+    WfStep "member without savings", mem & ", savings " & Sav_MemberTotal(mem)
+    Setting_Set "OneOpenLoanOnly", "0": Setting_Set "MinMembershipMonths", "0"
+    Setting_Set "SavingsLoanRatioPct", "25"
+    WfStep "rule 25% in Settings, loan type 25%", "[" & Loan_Eligibility(mem, "LP001", 10000, 5) & "]"
+    Setting_Set "SavingsLoanRatioPct", "0"
+    WfStep "rule 0 in Settings", "[" & Loan_Eligibility(mem, "LP001", 10000, 5) & "] (empty = eligible)"
+    s = Loan_BuildSchedule(10000, 12, 5, "Flat", "Monthly", Date + 30, "Annual", "", 3000)
+    For k = 1 To UBound(s, 1): tot = tot + s(k, 3) + s(k, 4): Next k
+    WfStep "10,000 / 5 instalments at 12% a year", "principal " & s(1, 3) & " + charge " & s(1, 4) & " = " & (s(1, 3) + s(1, 4)) & _
+        ", total charge " & (tot - 10000) & ", total repay " & tot & ", savings " & s(1, 5) & ", pay each time " & (s(1, 3) + s(1, 4) + s(1, 5))
+    Set d = NewDict(): d("RateBasis") = "Annual": d("Frequency") = "Monthly": d("SavingsPerInst") = 3000
+    lid = Loan_Apply(mem, "LP001", 10000, 5, "Flow", Date, d)
+    WfStep "application saved", lid
+    Loan_AddGuarantor lid, "", "Guarantor", "", "01811000029", "Other", "Address", 1
+    Loan_Approve lid, 10000, "RES-CALC", Date
+    WfStep "approved", NzStr(Data_GetRecord("tblLoans", lid)("Status"))
+    Loan_Disburse lid, Date, Date + 30, Acc_For("CASH")
+    WfStep "disbursed", "instalment " & NzNum(Data_GetRecord("tblLoans", lid)("InstallmentAmount")) & ", outstanding " & Loan_OutstandingPrincipal(lid)
+    gUIAuto = 0
+    UiCheck_LoanCalc = mWf
+End Function

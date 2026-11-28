@@ -359,12 +359,17 @@ Private Sub btnCheck_Click()
             NzStr(o("RateBasis")), NzStr(o("CollectDays")), NzNum(o("SavingsPerInst")))
     lblCheck.Caption = IIf(LenB(msg) = 0, T("loan.eligible"), msg)
     If Not IsEmpty(s) Then
+        ' v1.12.0: the calculation in plain words: principal + service charge per instalment, totals,
+        ' and the savings deposit collected with each instalment shown apart (it is not loan repayment)
         For k = 1 To UBound(s, 1): tot = tot + s(k, 3) + s(k, 4): Next k
         lblCheck.Caption = lblCheck.Caption & vbLf & _
-            TF("loan.preview", FmtMoney(s(1, 3) + s(1, 4)), FmtMoney(tot - amt), FmtMoney(tot), Loan_GuarantorsNeeded(UI_ComboCode(cboProduct)))
-        If s(1, 5) > 0 Then lblCheck.Caption = lblCheck.Caption & "  " & TF("loan.previewsav", FmtMoney(s(1, 5)), FmtMoney(s(1, 3) + s(1, 4) + s(1, 5)))
+            TF("loan.calc1", FmtMoney(amt, False, 0), n, FmtMoney(s(1, 3)), FmtMoney(s(1, 4)), FmtMoney(s(1, 3) + s(1, 4))) & vbLf & _
+            TF("loan.calc2", FmtMoney(tot - amt), NzNum(p("RatePct")), FmtMoney(tot), Loan_GuarantorsNeeded(UI_ComboCode(cboProduct)))
+        If s(1, 5) > 0 Then lblCheck.Caption = lblCheck.Caption & vbLf & _
+            TF("loan.calcsav", FmtMoney(s(1, 5)), FmtMoney(s(1, 3) + s(1, 4) + s(1, 5)))
     End If
     lblCheck.ForeColor = IIf(LenB(msg) = 0, CLR_OK, CLR_ERR)
+    UI_FitWrapLabel lblCheck
 End Sub
 
 Private Sub btnApply_Click()
