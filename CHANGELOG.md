@@ -41,6 +41,29 @@ Needs GeckoX Excel Kit 1.5.0.
   chosen by hand. FDR profit is paid in cash with "মুনাফা উত্তোলন (নগদ)"; DPS profit comes at maturity
   (or monthly when chosen). Picking an account shows a box that says how and when that member gets
   profit and how much has been added so far.
+- **Closing a loan made clear**: new card Loans > "Pay off and close a loan" (step 4). It opens the
+  collection popup for pay-off: find the member, the button "পুরো ঋণ শোধ" adds one line with the full
+  pay-off amount (principal left + interest due), save, and the loan is closed. The same button is in the
+  normal collection popup. The receipt popup says "ঋণ … পুরো শোধ হয়ে বন্ধ হয়েছে" for a loan the payment closed.
+- **Approve now follows the committee setting**: when the committee is off in Settings, "এখনই অনুমোদন ও
+  বিতরণ করুন" in the loan application is ticked from the start, so nothing waits for committee approval;
+  when the committee is on it starts unticked.
+- **Receipt popup**: after a receipt, one popup with Print, Save PDF, WhatsApp and imo, Back and Home
+  (no more yes/no question and no buttons drawn on the receipt page). WhatsApp opens the chat with the
+  member's mobile (from the member record, can be changed) and a short message; the PDF is saved in
+  `PDF\` next to the workbook and copied, so it is attached with Ctrl+V. imo has no link to a number:
+  the app opens and the PDF is copied for pasting.
+- **Member marks**: the collection popup shows under the member's name whether they have a loan (how
+  many, principal owed) and/or savings (how many accounts, total); the list shown when a search finds
+  several members marks each one [ঋণ] / [সঞ্চয়].
+- **Savings total**: the savings popup shows the total balance of all the member's open accounts under
+  the list.
+- **Text that was cut**: long button captions wrap or get a slightly smaller font instead of being cut
+  (e.g. "সদস্যপদ বাতিল ও নিষ্পত্তি"); member popup buttons are taller; the loan eligibility result opens
+  in its own message window; the savings profit box is larger and resets its font for each account.
+- **Guide page and user manual**: the Guide page lists the 2.0 steps and has two buttons: the online
+  user manual (`manualUrl`) and the copy that ships next to the workbook (`Manual\index.html`, from
+  `docs\manual`). The manual is new: modern HTML with screenshots of 2.0, search, dark mode and print.
 - **Fixes**: the New member popup was cut at the bottom (the payment box sat below the page); loan
   quick tiles stayed visible when the society does not lend (loans turned off).
 

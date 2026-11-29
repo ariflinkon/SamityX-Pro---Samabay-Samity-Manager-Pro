@@ -688,6 +688,7 @@ Public Sub Dash_Refresh()
     For i = 1 To c.Count
         If i > 28 Then Exit For
         s.Cells(r0 + i, 2).Value2 = IIf(UseBnDigits(), ToBnDigits(CStr(i)), i)
+        s.Range(s.Cells(r0 + i, 3), s.Cells(r0 + i, 6)).NumberFormat = "@"     ' keep the 0 of 0002 / 01711...
         s.Range(s.Cells(r0 + i, 3), s.Cells(r0 + i, 7)).Value2 = c(i)
         n = n + 1
     Next i

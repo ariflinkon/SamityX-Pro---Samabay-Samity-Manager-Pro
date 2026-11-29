@@ -118,16 +118,16 @@
    "left": 240,
    "top": 86,
    "width": 712,
-   "height": 96,
+   "height": 90,
    "props": {}
   },
   {
    "type": "Label",
    "name": "lblInfo",
    "left": 28,
-   "top": 188,
+   "top": 180,
    "width": 924,
-   "height": 44,
+   "height": 54,
    "props": {
     "WordWrap": true
    }

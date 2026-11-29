@@ -70,6 +70,7 @@ Private Sub lstLoans_Click()
         lblInfo.Caption = lblInfo.Caption & vbLf & TF("loan.feeinfo", FmtMoney(Loan_FeeTotal(mLoan)), FmtMoney(NzNum(l("FeePaid"))), _
             NzNum(Loan_Product(NzStr(l("ProductID")))("InsuranceFeePct")), ListLabel("RateBasis", Loan_RateBasis(l)))
     End If
+    UI_FitWrapLabel lblInfo, UI_FontSize()                  ' three lines: smaller font instead of a cut line
 End Sub
 
 Private Sub txtDbDate_AfterUpdate()

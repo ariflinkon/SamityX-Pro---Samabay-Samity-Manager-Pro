@@ -173,9 +173,10 @@ def collect():
     f.put('lblKind', 484, 124, 468, 32, 'Label', {'WordWrap': True})     # loan / savings of the member
     y = 168
     f.panel('2', M, y, R - M, 174, 'lblSec2', 'step.col2')
-    f.btn('btnPayoff', 512, 160, y + 2, SEC - 4, 'CommandButton', {'Tag': 'role:main'})
-    f.btn('btnDues', 676, 136, y + 2, SEC - 4)
-    f.btn('btnRemove', 820, 136, y + 2, SEC - 4)
+    # taller than the strip: a 24 pt button cut the vowel signs under the line (u-kar in "পুরো")
+    f.btn('btnPayoff', 512, 160, y, SEC + 3, 'CommandButton', {'Tag': 'role:main'})
+    f.btn('btnDues', 676, 136, y, SEC + 3)
+    f.btn('btnRemove', 820, 136, y, SEC + 3)
     f.put('lstLines', M + 12, y + 34, R - M - 24, 76)
     x = row(f, [('lblLineType', 'cboLineType', 180), ('lblLineRef', 'cboLineRef', 300), ('lblQty', 'txtQty', 70),
                 ('lblAmount', 'txtAmount', 130)], M + 12, y + 114)
@@ -212,8 +213,10 @@ def loanapply():
     yy += P
     f.field('lblMonthDay', 'txtMonthDay', M + 12, yy, 80)
     f.put('lblCollectDays', M + 104, yy, 480, LH)
-    for i, d in enumerate(['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']):
-        f.put('chkD' + d, M + 104 + i * 69, yy + LH + 2, 68, 24)
+    dx = M + 104                                    # Thursday is the longest day name in Bangla
+    for d, w in zip(['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [62, 62, 66, 72, 62, 92, 68]):
+        f.put('chkD' + d, dx, yy + LH + 2, w - 2, 24)
+        dx += w
     yy += P
     row(f, [('lblPurpose', 'txtPurpose', 200), ('lblProdDetails', 'txtProdDetails', 176), ('lblMortgage', 'txtMortgage', 176)],
         M + 12, yy, 12)
@@ -268,8 +271,9 @@ def loandisburse():
     f = Form('frmLoanDisburse')
     f.panel('1', M, 52, R - M, 186, 'lblSec1', 'step.ld1')
     f.field('lblShow', 'cboShow', M + 12, 86, 200)
-    f.put('lstLoans', M + 224, 86, R - M - 236, 96)
-    f.put('lblInfo', M + 12, 188, R - M - 24, 44)
+    f.put('lstLoans', M + 224, 86, R - M - 236, 90)
+    f.put('lblInfo', M + 12, 180, R - M - 24, 54)
+    f.prop('lblInfo', WordWrap=True)
     y, ph = 246, FOOT - 8 - 246
     cols = [(M, 308), (M + 316, 308), (M + 632, R - M - 632)]
     f.panel('2', cols[0][0], y, cols[0][1], ph, 'lblApHead')

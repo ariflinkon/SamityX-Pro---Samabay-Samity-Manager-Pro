@@ -214,9 +214,9 @@
    "type": "CommandButton",
    "name": "btnRemove",
    "left": 820,
-   "top": 170,
+   "top": 168,
    "width": 136,
-   "height": 24,
+   "height": 31,
    "props": {
     "Tag": "role:danger"
    }
@@ -225,9 +225,9 @@
    "type": "CommandButton",
    "name": "btnDues",
    "left": 676,
-   "top": 170,
+   "top": 168,
    "width": 136,
-   "height": 24,
+   "height": 31,
    "props": {}
   },
   {
@@ -378,9 +378,9 @@
     "Tag": "role:main"
    },
    "left": 512,
-   "top": 170,
+   "top": 168,
    "width": 160,
-   "height": 24
+   "height": 31
   }
  ],
  "name": "frmCollect"
