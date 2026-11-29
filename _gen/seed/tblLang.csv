@@ -904,7 +904,7 @@ col.paymode,পরিশোধের মাধ্যম,Paid by
 col.cashacc,নগদ / ব্যাংক হিসাব,Cash / bank account
 col.trxref,ট্রানজেকশন আইডি,Transaction ID
 col.note,মন্তব্য,Note
-col.save,জমা নিন ও রসিদ দিন,Receive and print receipt
+col.save,জমা নিন ও রসিদ দিন,Receive + receipt
 bill.month,মাস (YYYY-MM),Month (YYYY-MM)
 bill.heads,বিলের খাত,Bill heads
 bill.levy,বিশেষ চাঁদা (এককালীন),Special levy (one-off)

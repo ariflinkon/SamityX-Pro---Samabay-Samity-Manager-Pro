@@ -214,7 +214,7 @@ def loanapply():
     f.field('lblMonthDay', 'txtMonthDay', M + 12, yy, 80)
     f.put('lblCollectDays', M + 104, yy, 480, LH)
     dx = M + 104                                    # Thursday is the longest day name in Bangla
-    for d, w in zip(['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [62, 62, 66, 72, 62, 92, 68]):
+    for d, w in zip(['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [64, 60, 64, 70, 78, 88, 66]):
         f.put('chkD' + d, dx, yy + LH + 2, w - 2, 24)
         dx += w
     yy += P
