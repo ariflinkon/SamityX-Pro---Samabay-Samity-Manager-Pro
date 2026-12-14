@@ -3,8 +3,8 @@
   "name": "SamityX Pro",
   "code": "SAMITIPRO",
   "keyPrefix": "SMT",
-  "version": "2.0.0",
-  "schemaVersion": 4,
+  "version": "2.1.0",
+  "schemaVersion": 5,
   "fileName": "SamityX Pro",
   "serverUrl": "https://license.geckox.net",
   "orgLabel_bn": "সমিতি",
@@ -40,7 +40,7 @@
   "manualUrl": "https://ariflinkon.github.io/samityx-pro-manual/",
   "manualDir": "docs/manual"
  },
- "schemaVersion": 4,
+ "schemaVersion": 5,
  "sheets": [
   {
    "codeName": "shHome",
@@ -4227,6 +4227,209 @@
      "name": "Note",
      "type": "T",
      "width": 24
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 19
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 19
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPendingReceipts",
+   "sheet": "dsReceipts",
+   "idPrefix": "PN",
+   "idWidth": 6,
+   "audit": true,
+   "columns": [
+    {
+     "name": "PendingID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ReceiptDate",
+     "type": "D",
+     "width": 11
+    },
+    {
+     "name": "MemberID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PayerName",
+     "type": "T",
+     "width": 22
+    },
+    {
+     "name": "PayMode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "CashBankAccount",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "TrxRef",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "TotalAmount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "OfficerID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "SubmittedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "SubmittedRole",
+     "type": "T",
+     "width": 10
+    },
+    {
+     "name": "SubmittedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "Status",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "ReviewedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "ReviewedAt",
+     "type": "DT",
+     "width": 16
+    },
+    {
+     "name": "ReviewNote",
+     "type": "T",
+     "width": 24
+    },
+    {
+     "name": "ApprovedReceiptID",
+     "type": "T",
+     "width": 11
+    },
+    {
+     "name": "CreatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "CreatedAt",
+     "type": "DT",
+     "width": 19
+    },
+    {
+     "name": "UpdatedBy",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "UpdatedAt",
+     "type": "DT",
+     "width": 19
+    },
+    {
+     "name": "IsVoid",
+     "type": "B",
+     "width": 6
+    }
+   ]
+  },
+  {
+   "name": "tblPendingReceiptLines",
+   "sheet": "dsReceipts",
+   "idPrefix": "PL",
+   "idWidth": 7,
+   "audit": true,
+   "columns": [
+    {
+     "name": "LineID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "PendingID",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "LineType",
+     "type": "T",
+     "width": 12
+    },
+    {
+     "name": "RefID",
+     "type": "T",
+     "width": 14
+    },
+    {
+     "name": "Qty",
+     "type": "I",
+     "width": 6
+    },
+    {
+     "name": "Amount",
+     "type": "M",
+     "width": 12
+    },
+    {
+     "name": "AccountCode",
+     "type": "T",
+     "width": 9
+    },
+    {
+     "name": "Note",
+     "type": "T",
+     "width": 20
+    },
+    {
+     "name": "OrigAmount",
+     "type": "M",
+     "width": 12
     },
     {
      "name": "CreatedBy",

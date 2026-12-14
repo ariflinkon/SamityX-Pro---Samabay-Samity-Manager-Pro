@@ -7,6 +7,8 @@
 ' v1.11.0 easy entry: click a line to change its amount (Add becomes Change), pick a type /
 ' account and the due amount fills in by itself, and money for a member without a voluntary
 ' savings account goes to "New voluntary savings" - the account is opened with the receipt.
+' v2.1.0: a field officer's collection (Settings > FieldEntryApproval) is not posted: it is checked
+' and kept for the Admin's approval (modFieldApproval); no receipt is printed until it is approved.
 '===============================================================================
 Option Explicit
 
@@ -293,6 +295,7 @@ End Sub
 
 Private Sub btnSave_Click()
     Dim hdr As Object, lines As New Collection, i As Long, d As Date, rid As String, ok As Boolean, newSav As String
+    Dim waits As Boolean
     On Error GoTo EH
     UI_SetError Me, ""
     If Not Lic_RequireWrite() Then Exit Sub
@@ -301,8 +304,9 @@ Private Sub btnSave_Click()
     If lstLines.ListCount = 0 Then UI_SetError Me, T("rcpt.err.nolines"): Exit Sub
     If Not UI_GetDate(Me, txtDate, d) Then Exit Sub
     If Not UI_Confirm(TF("col.confirm", FmtMoney(Total()), Mem_Name(mMember))) Then Exit Sub
+    waits = Fa_Required()
     For i = 0 To lstLines.ListCount - 1                     ' "new voluntary savings": open the account now
-        If CStr(lstLines.List(i, 1)) = NEW_VOL Then
+        If CStr(lstLines.List(i, 1)) = NEW_VOL And Not waits Then   ' (for approval: when the Admin approves)
             If LenB(newSav) = 0 Then newSav = Sav_Open(mMember, "Voluntary", 0, 0, Easy_LastRate("Voluntary"), d)
             lstLines.List(i, 1) = newSav
         End If
@@ -314,6 +318,12 @@ Private Sub btnSave_Click()
     Set hdr = NewDict()
     hdr("ReceiptDate") = d: hdr("MemberID") = mMember: hdr("PayMode") = UI_ComboCode(cboPayMode)
     hdr("CashBankAccount") = UI_ComboCode(cboCashAcc): hdr("TrxRef") = txtTrxRef.Text: hdr("Note") = txtNote.Text
+    If waits Then                                           ' field officer: kept for the Admin
+        Fa_Submit hdr, lines
+        Me.Hide
+        UI_Info T("fa.submitted")
+        Exit Sub
+    End If
     rid = Rcpt_Post(hdr, lines)
     Me.Hide
     UI_Defer "R_Receipt", rid

@@ -38,6 +38,8 @@ Public Function App_ActionSpec(ByVal id As String, ByRef perm As String, ByRef i
         Case "btnSavings":      perm = "SAVINGS": isWrite = True
         Case "btnCollect":      perm = "COLLECT": isWrite = True
         Case "btnVoucher":      perm = "VOUCHER": isWrite = True
+        Case "btnCashTransfer": perm = "VOUCHER": isWrite = True           ' v2.1.0 cash <-> bank transfer
+        Case "btnCloudBackup":  perm = "SETTINGS"                         ' v2.1.0 Google Drive backup (Admin)
         Case "btnCashBook", "btnTrialBal", "btnLoanList": perm = "REPORTS"
         Case "btnLoanApply":    perm = "LOAN_APPLY": isWrite = True
         Case "btnLoanDisburse": perm = "LOAN_APPROVE": isWrite = True
@@ -121,6 +123,8 @@ Public Function App_TileColor(ByVal id As String) As String
         Case "btnMeetings", "btnCommittee", "btnResolutions", "btnApprovals": App_TileColor = "7C3AED"
         Case "btnReceiptPrint": App_TileColor = "0F766E"
         Case "btnVoucher", "btnCashBook", "btnTrialBal", "btnReports", "btnYearEnd": App_TileColor = "475569"
+        Case "btnCashTransfer": App_TileColor = "1E40AF"
+        Case "btnCloudBackup": App_TileColor = "0284C7"
         Case "btnAllTasks": App_TileColor = "B7860B"
         ' v2.0.0: icon badges of the menu cards
         Case "btnDashboard", "btnCollSheet", "btnTargets": App_TileColor = "0284C7"
@@ -154,6 +158,8 @@ Public Function App_FormStyle(ByVal formName As String) As String
         Case "frmTransfer": App_FormStyle = "0D9488|1F504"
         Case "frmApprovals": App_FormStyle = "7C3AED|2705"
         Case "frmVoucher": App_FormStyle = "475569|270E"
+        Case "frmCashBankTransfer": App_FormStyle = "1E40AF|1F3E7"     ' cash machine
+        Case "frmCloudBackup": App_FormStyle = "0284C7|2601"          ' cloud
         Case "frmYearEnd": App_FormStyle = "475569|1F4C5"
         Case "frmSalary": App_FormStyle = "CA8A04|1F4B5"
         ' record editors (frmRecord passes the table name)
@@ -185,6 +191,12 @@ End Sub
 
 Public Sub App_OnLogin()
     Fdr_AutoRun
+    Cloud_AutoSchedule                            ' v2.1.0: today's Google Drive backup, a little later
+End Sub
+
+' Kit 1.6 optional hook: workbook closing (before the local automatic backup).
+Public Sub App_OnClose()
+    Cloud_OnClose                                 ' v2.1.0: no timer left behind; today's Drive backup if still due
 End Sub
 
 Public Sub App_BuildInit()
@@ -201,6 +213,8 @@ Public Sub App_RunAction(ByVal id As String)
         Case "btnSavings": UI_ShowForm "frmSavings"
         Case "btnCollect": UI_ShowForm "frmCollect"
         Case "btnVoucher": UI_ShowForm "frmVoucher"
+        Case "btnCashTransfer": UI_ShowForm "frmCashBankTransfer"
+        Case "btnCloudBackup": UI_ShowForm "frmCloudBackup"
         Case "btnLoanApply": UI_ShowForm "frmLoanApply"
         Case "btnLoanDisburse": UI_ShowForm "frmLoanDisburse"
         Case "btnLoanClose": UI_ShowLoanClose
@@ -313,6 +327,7 @@ Public Sub App_Migrate(ByVal fromVersion As Long)
         Case 1: Mig_V2
         Case 2: Mig_V3
         Case 3: Mig_V4
+        Case 4: Mig_V5
     End Select
 End Sub
 

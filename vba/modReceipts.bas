@@ -13,6 +13,8 @@ Attribute VB_Name = "modReceipts"
 '===============================================================================
 Option Explicit
 
+Public Const RCPT_NEWVOL As String = "NEW:Voluntary"     ' v2.1.0: savings line for a voluntary account opened with the receipt
+
 Public Function Rcpt_NewLine(ByVal lineType As String, ByVal amount As Double, Optional ByVal refID As String = "", _
                              Optional ByVal qty As Long = 0, Optional ByVal accountCode As String = "", _
                              Optional ByVal note As String = "") As Object
@@ -27,9 +29,14 @@ Private Function NextReceiptNo(ByVal d As Date) As String
     NextReceiptNo = Seq_NextAuto("DOC.Receipt." & FYLabel(d), Setting_Get("ReceiptPrefix", "RCP") & "-" & FYLabel(d) & "-", 5)
 End Function
 
-' hdr: ReceiptDate, MemberID, PayerName, PayMode, TrxRef, CashBankAccount (optional), Note
+' hdr: ReceiptDate, MemberID, PayerName, PayMode, TrxRef, CashBankAccount (optional), Note,
+'      OfficerID (optional), CollectedBy (optional, v2.1.0: the field officer when an Admin approves)
 ' lines: Collection of Rcpt_NewLine dictionaries. Returns ReceiptID.
-Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection) As String
+' checkOnly (v2.1.0): every check of a real posting (lines, accounts, loan / bill plans, period lock,
+' back-date limit, Dr = Cr) but nothing is written; returns "". Used before a field collection is
+' put in the pending list, so the officer hears about a mistake at once. A "new voluntary savings"
+' line (RefID NEW:Voluntary) is accepted here: the account is opened when the Admin approves.
+Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection, Optional ByVal checkOnly As Boolean = False) As String
     Dim rid As String, vid As String, vl As Collection, ln As Object, total As Currency, memberID As String
     Dim rDate As Date, cashAcc As String, plans As Collection, plan As Object, rl As Collection, sid As String
     Dim acc As Object, fee As Double, mname As String, h As Object, d As Object, i As Long, savs As Collection
@@ -55,7 +62,7 @@ Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection) As Str
     End If
 
     ' ---- validate every line and build the voucher lines (no writes yet)
-    rid = Data_NextID("tblReceipts")
+    If Not checkOnly Then rid = Data_NextID("tblReceipts")     ' a check must not use up a receipt ID
     Set vl = Post_NewLines()
     Set plans = New Collection
     Set rl = New Collection
@@ -72,6 +79,10 @@ Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection) As Str
                 AddRL rl, "Share", memberID, ln("Amount"), ACC_SHARE, CStr(ln("Qty"))
             Case "Savings"
                 RequireActive memberID
+                If checkOnly And NzStr(ln("RefID")) = RCPT_NEWVOL Then
+                    Post_AddLine vl, Sav_ProductAccount("Voluntary"), 0, ln("Amount"), memberID, "Savings", ""
+                    GoTo NextLine
+                End If
                 Set acc = Data_GetRecord("tblSavingsAcc", NzStr(ln("RefID")))
                 If acc Is Nothing Then Err.Raise vbObjectError + 2509, , T("sav.err.noaccount")
                 If NzStr(acc("MemberID")) <> memberID Then Err.Raise vbObjectError + 2510, , T("sav.err.membersonly")
@@ -137,9 +148,15 @@ Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection) As Str
             Case Else
                 Err.Raise vbObjectError + 2515, , T("rcpt.err.linetype")
         End Select
+NextLine:
         total = total + CCur(ln("Amount"))
     Next ln
     Post_AddLine vl, cashAcc, CDbl(total), 0, memberID, "", "", NzStr(hdr("PayMode")) & " " & NzStr(hdr("TrxRef"))
+    If checkOnly Then
+        msg = Post_Validate(VT_RECEIPT, rDate, vl)
+        If LenB(msg) > 0 Then Err.Raise vbObjectError + 2102, "Rcpt_Post", msg
+        Exit Function
+    End If
 
     ' ---- write: voucher, receipt, lines, module rows
     vid = Post_Voucher(VT_RECEIPT, rDate, TF("rcpt.narr", mname), "Receipts", rid, vl)
@@ -149,6 +166,9 @@ Public Function Rcpt_Post(ByVal hdr As Object, ByVal lines As Collection) As Str
     h("ReceiptDate") = rDate: h("MemberID") = memberID: h("PayerName") = mname
     h("TotalAmount") = CDbl(total): h("PayMode") = hdr("PayMode"): h("TrxRef") = Trim$(NzStr(hdr("TrxRef")))
     h("CashBankAccount") = cashAcc: h("CollectedBy") = Sec_UserName(): h("VoucherID") = vid
+    If hdr.Exists("CollectedBy") Then
+        If LenB(NzStr(hdr("CollectedBy"))) > 0 Then h("CollectedBy") = NzStr(hdr("CollectedBy"))
+    End If
     h("Note") = NzStr(hdr("Note"))
     If LenB(memberID) > 0 Then h("AreaID") = NzStr(Data_GetRecord("tblMembers", memberID)("AreaID"))
     If hdr.Exists("OfficerID") Then h("OfficerID") = NzStr(hdr("OfficerID"))

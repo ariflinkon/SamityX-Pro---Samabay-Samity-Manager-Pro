@@ -1571,7 +1571,7 @@ rb.btnRecPeriods,আদায়ের সময়কাল,Recovery periods
 rbtip.btnNominees,সদস্যের একাধিক নমিনি ও অংশ (%),Several nominees per member with share %
 rbtip.btnPassbooks,পাসবই ইস্যুর রেজিস্টার,Passbook issue register
 rbtip.btnDashboard,"সব হিসাব এক পাতায়: অংশীদার, নগদ-ব্যাংক, সঞ্চয়, ঋণ, আয়, তহবিল, খরচ, মুনাফা","Everything on one page: partners, cash and bank, savings, loans, income, fund, expenses, profit"
-rbtip.btnApprovals,"অপেক্ষমাণ সদস্য, সঞ্চয় হিসাব, উত্তোলন ও ঋণ","Pending members, savings accounts, withdrawals and loans"
+rbtip.btnApprovals,"অপেক্ষমাণ সদস্য, সঞ্চয় হিসাব, উত্তোলন, ঋণ ও মাঠের আদায়","Pending members, savings accounts, withdrawals, loans and field collections"
 rbtip.btnCollSheet,মাঠকর্মী ও গ্রুপ অনুযায়ী দিনের আদায় শিট,Day's collection sheet by officer and group
 rbtip.btnBulkEntry,এক পাতায় সবার আদায় লিখে একবারে পোস্ট,Type everyone's collection on one sheet and post at once
 rbtip.btnFollowUp,বকেয়া সদস্যের নোট ও প্রতিশ্রুত তারিখ,Notes and promise dates for members in arrears
@@ -1657,7 +1657,7 @@ pay.advvoid,অগ্রিম বেতন বাতিল,Salary advance voide
 pay.err.advance,অগ্রিম বাকি আছে {0}; এর বেশি কাটা যাবে না।,Advance due is {0}; no more can be deducted.
 pay.err.staff,কর্মী বেছে নিন।,Choose the staff member.
 pay.narr.advance,অগ্রিম বেতন - {0},Salary advance - {0}
-appr.hint,"অপেক্ষমাণ কাজ বেছে নিয়ে অনুমোদন বা প্রত্যাখ্যান করুন। ঋণ অনুমোদন হয় ""ঋণ অনুমোদন ও বিতরণ"" স্ক্রিনে (কমিটি চালু থাকলে রেজোলিউশন নম্বর লাগে)।",Pick an item and approve or reject it. Loans are approved in the loan approve and disburse screen (resolution number needed when the committee is on).
+appr.hint,"এক বা একাধিক কাজে টিক দিয়ে অনুমোদন বা প্রত্যাখ্যান করুন। মাঠের আদায়ে ক্লিক করলে নিচে বিবরণ আসে; ভুল টাকা ঠিক করা যায় (শুধু অ্যাডমিন)। ঋণ অনুমোদন হয় ""ঋণ অনুমোদন ও বিতরণ"" স্ক্রিনে।",Tick one or more items and approve or reject them. Click a field collection to see its lines below and correct a wrong amount (Admin only). Loans are approved in the loan approve and disburse screen.
 appr.approve,অনুমোদন,Approve
 appr.reject,প্রত্যাখ্যান,Reject
 appr.approved,অনুমোদিত,Approved
@@ -2111,10 +2111,115 @@ sub.frmShare,১) সদস্য খুঁজুন   ২) শেয়ার �
 sub.frmLoanApply,১) সদস্য খুঁজুন   ২) ঋণের তথ্য দিন   ৩) জামিনদার দিন   ৪) সবুজ বোতাম চাপুন,1) Find the member   2) Loan details   3) Guarantors   4) Press the green button
 sub.frmLoanDisburse,১) তালিকা থেকে ঋণ বাছুন   ২) অনুমোদন দিন   ৩) টাকা বিতরণ করুন,1) Pick a loan   2) Approve it   3) Pay it out
 sub.frmCollect,"১) সদস্য খুঁজুন   ২) টাকা মিলিয়ে নিন   ৩) সবুজ বোতাম চাপুন, রসিদ বের হবে",1) Find the member   2) Check the amounts   3) Press the green button for a receipt
-sub.frmApprovals,"তালিকা থেকে একটি বাছুন, তারপর সবুজ (অনুমোদন) বা লাল (বাতিল) বোতাম চাপুন","Pick one, then press green (approve) or red (reject)"
+sub.frmApprovals,"তালিকায় টিক দিন, তারপর সবুজ (অনুমোদন) বা লাল (বাতিল) বোতাম চাপুন","Tick items, then press green (approve) or red (reject)"
 sub.frmSettle,সদস্যপদ শেষ করার আগে পাওনা ও দেনা মিলিয়ে নিন,Check what is owed both ways before closing the membership
 sub.frmSalary,১) মাস লিখুন   ২) বেতনশিট তৈরি করুন   ৩) প্রত্যেককে বেতন দিন,1) Month   2) Make the salary sheet   3) Pay each person
 sub.frmTransfer,"পুরনো ও নতুন মাঠকর্মী বাছুন, তারপর সবুজ বোতাম চাপুন","Pick the old and new officer, then press the green button"
 sub.frmVoucher,১) ধরন ও তারিখ   ২) খাত ও টাকা যোগ করুন   ৩) সবুজ বোতাম চাপুন,1) Type and date   2) Add heads and amounts   3) Press the green button
 sub.frmYearEnd,১) বছর লিখে হিসাব করুন   ২) বণ্টন পোস্ট করুন   ৩) লভ্যাংশ দিন,1) Compute the year   2) Post the split   3) Pay dividends
 sub.frmBillGenerate,১) মাস লিখুন   ২) বিল তৈরি করুন   ৩) প্রিন্ট করুন,1) Month   2) Make the bills   3) Print
+rb.btnCashTransfer,নগদ ↔ ব্যাংক স্থানান্তর,Cash ↔ bank transfer
+rbtip.btnCashTransfer,"নগদ টাকা ব্যাংকে জমা, ব্যাংক থেকে উত্তোলন বা বিকাশ/নগদ/রকেটে স্থানান্তর","Deposit cash in the bank, withdraw from the bank or move to bKash/Nagad/Rocket"
+hint.btnCashTransfer,নগদ থেকে ব্যাংকে বা ব্যাংক থেকে নগদে টাকা সরান,Move money between cash and bank
+icon.btnCashTransfer,1F3E7,1F3E7
+sub.frmCashBankTransfer,১) ধরন বাছুন   ২) কোন হিসাব থেকে কোথায়   ৩) টাকা লিখে সবুজ বোতাম চাপুন,"1) Pick the kind   2) From and to   3) Amount, then the green button"
+step.ctr1,১  কী ধরনের স্থানান্তর,1  Kind of transfer
+step.ctr2,২  কোন হিসাব থেকে কোন হিসাবে,2  From which account to which
+step.ctr3,৩  টাকা ও বিবরণ,3  Amount and details
+ctr.c2b,নগদ → ব্যাংক (ব্যাংকে জমা),Cash → Bank (deposit)
+ctr.b2c,ব্যাংক → নগদ (ব্যাংক থেকে উত্তোলন),Bank → Cash (withdrawal)
+ctr.any,"অন্য নগদ/ব্যাংক হিসাব (বিকাশ, নগদ, রকেট…)","Other cash/bank account (bKash, Nagad, Rocket…)"
+ctr.from,উৎস হিসাব (যেখান থেকে যাবে),From account (money leaves)
+ctr.to,গন্তব্য হিসাব (যেখানে যাবে),To account (money arrives)
+ctr.swap,⇄ উল্টান,⇄ Swap
+ctr.amount,টাকার পরিমাণ,Amount
+ctr.refno,রেফারেন্স/চেক/স্লিপ নং,Reference / cheque / slip no.
+ctr.ref,রেফারেন্স,Ref
+ctr.note,বিবরণ,Narration
+ctr.save,স্থানান্তর সংরক্ষণ,Save transfer
+ctr.view,ভাউচার দেখুন,Show voucher
+ctr.balance,{0} তারিখে স্থিতি: {1},Balance on {0}: {1}
+ctr.narr,নগদ/ব্যাংক স্থানান্তর: {0} থেকে {1},Cash/bank transfer: {0} to {1}
+ctr.confirm,{3} তারিখে {1} থেকে {2}-এ {0} স্থানান্তর করবেন?,Move {0} from {1} to {2} on {3}?
+ctr.warnbal,"{0}-এ এখন আছে {1}, কিন্তু স্থানান্তর {2}। তবুও স্থানান্তর করবেন?","{0} holds {1}, but the transfer is {2}. Transfer anyway?"
+ctr.saved,স্থানান্তর সংরক্ষিত হয়েছে। ভাউচার নং {0},Transfer saved. Voucher no. {0}
+ctr.err.pick,উৎস ও গন্তব্য দুটি হিসাবই বাছুন।,Pick both the from and the to account.
+ctr.err.same,উৎস ও গন্তব্য একই হিসাব হতে পারবে না।,The from and to account cannot be the same.
+ctr.err.amount,টাকার পরিমাণ শূন্যের বেশি হতে হবে।,The amount must be more than zero.
+set.FieldEntryApproval,মাঠকর্মীর আদায় অ্যাডমিন অনুমোদনের পর হিসাবে যাবে,Field officers' collections post after the Admin approves
+set.FieldApprovalAccountant,হিসাবরক্ষকের আদায়ও অ্যাডমিন অনুমোদন করবেন,The Admin also approves accountants' collections
+tbl.tblPendingReceipts,অনুমোদনের অপেক্ষায় আদায়,Collections waiting for approval
+tbl.tblPendingReceiptLines,অপেক্ষমাণ আদায়ের বিবরণ,Lines of waiting collections
+hdr.PendingID,অপেক্ষমাণ নং,Pending no.
+hdr.SubmittedBy,জমা দিয়েছেন,Submitted by
+hdr.SubmittedRole,ভূমিকা,Role
+hdr.SubmittedAt,জমার সময়,Submitted at
+hdr.ReviewedBy,যাচাই করেছেন,Reviewed by
+hdr.ReviewedAt,যাচাইয়ের সময়,Reviewed at
+hdr.ReviewNote,যাচাইয়ের মন্তব্য/কারণ,Review note / reason
+hdr.ApprovedReceiptID,রসিদ আইডি (অনুমোদনের পর),Receipt ID (after approval)
+hdr.OrigAmount,মাঠকর্মীর লেখা টাকা,Officer's amount
+appr.k.COLL,মাঠের আদায়,Field collection
+fa.submitted,তথ্যটি অনুমোদনের জন্য অপেক্ষমাণ (Pending) তালিকায় জমা হয়েছে। অ্যাডমিন অনুমোদন করলে ড্যাশবোর্ডে যুক্ত হবে।,The entry has been sent to the Pending list for approval. It will be added to the dashboard when the Admin approves it.
+fa.bulkresult,"{0}টি সারি অনুমোদনের জন্য অপেক্ষমাণ (Pending) তালিকায় জমা হয়েছে, {1}টি সারিতে সমস্যা (স্ট্যাটাস কলাম দেখুন)। অ্যাডমিন অনুমোদন করলে ড্যাশবোর্ডে যুক্ত হবে।","{0} rows were sent to the Pending list for approval, {1} rows had problems (see the status column). They will be added to the dashboard when the Admin approves them."
+fa.mark,অনুমোদনের অপেক্ষায়,Waiting for approval
+fa.by.short,জমা:,by
+fa.note,মন্তব্য / বাতিল বা সংশোধনের কারণ,Note / reason for a rejection or correction
+fa.lines,বাছাই করা মাঠের আদায়ের বিবরণ (লাইনে ক্লিক করে টাকা ঠিক করুন),Lines of the picked field collection (click a line to correct its amount)
+fa.lineamt,সঠিক টাকা,Correct amount
+fa.linesave,টাকা ঠিক করুন,Correct amount
+fa.linesaved,টাকা ঠিক করা হয়েছে (অডিট লগে রাখা হয়েছে)। এখন অনুমোদন করুন।,Amount corrected (kept in the audit log). Now approve it.
+fa.was,আগে ছিল,was
+fa.info,"জমা দিয়েছেন: {0} ({1}), {2}\nপদ্ধতি: {3}","Submitted by {0} ({1}), {2}\nPaid by: {3}"
+fa.approveall,সব মাঠের আদায় অনুমোদন,Approve all collections
+fa.confirmall,"অপেক্ষমাণ {0}টি মাঠের আদায়, মোট {1}, এখন অনুমোদন করবেন? প্রতিটির রসিদ ও ভাউচার আদায়ের তারিখেই তৈরি হবে।","Approve the {0} waiting field collections, {1} in total? Each gets its receipt and voucher on its collection date."
+fa.done,{0}টি অনুমোদিত হয়েছে।,{0} approved.
+fa.partial,{0}টি অনুমোদিত; বাকিগুলোতে সমস্যা:,{0} approved; problems with the rest:
+fa.err.adminonly,"মাঠের আদায় শুধু অ্যাডমিন অনুমোদন, বাতিল বা সংশোধন করতে পারেন।","Only the Admin can approve, reject or correct field collections."
+fa.err.reason,মাঠের আদায় বাতিল করতে মন্তব্যের ঘরে কারণ লিখুন।,Write the reason in the note box to reject a field collection.
+fa.err.pickline,নিচের তালিকা থেকে একটি লাইন বাছুন।,Pick a line in the list below.
+fa.err.none,অনুমোদনের অপেক্ষায় কোনো মাঠের আদায় নেই।,No field collection is waiting.
+dash.fieldwait,মাঠ {0},field {0}
+rb.btnCloudBackup,গুগল ড্রাইভ ব্যাকআপ,Google Drive backup
+rbtip.btnCloudBackup,সমিতির নিজের জিমেইলের গুগল ড্রাইভে প্রতিদিন নিজে থেকে ব্যাকআপ (অ্যাডমিন),Daily automatic backup to the society's own Google Drive (Admin)
+hint.btnCloudBackup,সমিতির জিমেইলের গুগল ড্রাইভে প্রতিদিনের ব্যাকআপ চালু করুন,Turn on the daily backup to the society's Google Drive
+icon.btnCloudBackup,2601,2601
+sub.frmCloudBackup,১) গুগল ড্রাইভ যুক্ত করুন   ২) সংযোগ যাচাই করুন   ৩) প্রতিদিন নিজে থেকে ব্যাকআপ হবে,1) Connect Google Drive   2) Check the connection   3) Backups run by themselves every day
+step.cloud1,১  গুগল ড্রাইভ যুক্ত করুন,1  Connect Google Drive
+step.cloud2,২  অবস্থা,2  Status
+step.cloud3,৩  প্রতিদিনের ব্যাকআপ,3  Daily backup
+set.GDriveBackupEnabled,প্রতিদিন গুগল ড্রাইভে ব্যাকআপ,Daily backup to Google Drive
+set.GDriveKeepCount,ড্রাইভে কয়টি ব্যাকআপ থাকবে,Backups kept in Drive
+set.GDriveEmail,যুক্ত জিমেইল,Connected Gmail
+set.GDriveFolderId,ড্রাইভ ফোল্ডার আইডি,Drive folder ID
+set.GDriveLastBackupAt,শেষ গুগল ড্রাইভ ব্যাকআপ,Last Google Drive backup
+set.GDriveLastStatus,শেষ ব্যাকআপের ফল,Last backup result
+cloud.hint,"""গুগল ড্রাইভ যুক্ত করুন"" চাপলে ব্রাউজারে গুগলের পাতা খুলবে। সমিতির জিমেইল দিয়ে ঢুকে অনুমতি দিন, তারপর এখানে ফিরে ""সংযোগ যাচাই"" চাপুন। ব্যাকআপ ফাইল সরাসরি এই কম্পিউটার থেকে আপনার ড্রাইভে যায়; প্রোগ্রাম শুধু নিজের তৈরি ফাইল দেখতে পায়।","Press ""Connect Google Drive"": Google's page opens in the browser. Sign in with the society's Gmail and allow, then come back and press ""Check connection"". The backup goes straight from this PC to your Drive; the program can only see the files it made."
+cloud.connect,গুগল ড্রাইভ যুক্ত করুন,Connect Google Drive
+cloud.verify,সংযোগ যাচাই,Check connection
+cloud.disconnect,সংযোগ বিচ্ছিন্ন করুন,Disconnect
+cloud.now,এখনই ড্রাইভে ব্যাকআপ,Back up to Drive now
+cloud.local,কম্পিউটারের ব্যাকআপ ফোল্ডারে প্রতিদিনের ব্যাকআপও আগের মতো চলবে।,The daily backup to this PC's backup folder keeps running as before.
+cloud.opened,"ব্রাউজারে গুগলের পাতা খোলা হয়েছে। অনুমতি দেওয়া হলে ""সংযোগ যাচাই"" চাপুন (লিংকটি ১০ মিনিট চালু থাকে)।","Google's page is open in the browser. After you allow, press ""Check connection"" (the link works for 10 minutes)."
+cloud.pending,"গুগলের পাতায় অনুমতি দেওয়া এখনও শেষ হয়নি। শেষ করে আবার ""সংযোগ যাচাই"" চাপুন।","The step on Google's page is not finished yet. Finish it, then press ""Check connection"" again."
+cloud.denied,"গুগলের পাতায় অনুমতি দেওয়া হয়নি (বাতিল চাপা হয়েছে)। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","Permission was not given on Google's page (Cancel was pressed). Press ""Connect Google Drive"" again."
+cloud.expired,"লিংকের সময় শেষ (১০ মিনিট)। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","The link has expired (10 minutes). Press ""Connect Google Drive"" again."
+cloud.scope,গুগলের পাতায় ড্রাইভের অনুমতির টিক দেওয়া হয়নি। আবার যুক্ত করে ড্রাইভের ঘরে টিক দিন।,The Drive permission box was not ticked on Google's page. Connect again and tick the Drive box.
+cloud.retry,"গুগলের সাথে সংযোগ শেষ হয়নি। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","Google did not finish the connection. Press ""Connect Google Drive"" again."
+cloud.connected,যুক্ত হয়েছে,Connected
+cloud.connectedas,গুগল ড্রাইভ যুক্ত হয়েছে: {0}। প্রতিদিনের ব্যাকআপ চালু হয়েছে।,Google Drive connected: {0}. The daily backup is on.
+cloud.disconnected,গুগল ড্রাইভের সংযোগ বিচ্ছিন্ন করা হয়েছে। ড্রাইভের আগের ব্যাকআপ ফাইল থেকে যাবে।,Google Drive is disconnected. The backups already in Drive stay there.
+cloud.confirmdisconnect,{0}-এর গুগল ড্রাইভ বিচ্ছিন্ন করবেন? প্রতিদিনের ড্রাইভ ব্যাকআপ বন্ধ হবে।,Disconnect the Google Drive of {0}? The daily Drive backup stops.
+cloud.notconnected,গুগল ড্রাইভ যুক্ত নেই,Google Drive is not connected
+cloud.howto,যুক্ত করতে উপরের নীল বোতাম চাপুন।,Press the blue button above to connect.
+cloud.never,এখনও হয়নি,not yet
+cloud.line,গুগল ড্রাইভ ব্যাকআপ: {0}  |  শেষ ব্যাকআপ: {1},Google Drive backup: {0}  |  last backup: {1}
+cloud.lineerr,গুগল ড্রাইভ ব্যাকআপ: {0}  |  শেষ সফল: {1}  |  সমস্যা: {2},Google Drive backup: {0}  |  last good: {1}  |  problem: {2}
+cloud.keepinfo,প্রতিদিন একবার নিজে থেকে ব্যাকআপ হয়; ড্রাইভে সর্বশেষ {0}টি রাখা হয়।,A backup runs by itself once a day; the newest {0} are kept in Drive.
+cloud.working,গুগল ড্রাইভে ব্যাকআপ হচ্ছে…,Backing up to Google Drive…
+cloud.done,গুগল ড্রাইভে ব্যাকআপ হয়েছে: {0},Backed up to Google Drive: {0}
+cloud.err.notconnected,"গুগল ড্রাইভ যুক্ত নেই। আগে ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","Google Drive is not connected. Press ""Connect Google Drive"" first."
+cloud.err.revoked,গুগল ড্রাইভের অনুমতি তুলে নেওয়া হয়েছে। আবার যুক্ত করুন।,The Google Drive permission was withdrawn. Connect again.
+cloud.err.offline,ইন্টারনেট নেই বা সার্ভারে পৌঁছানো যায়নি; পরের বার প্রোগ্রাম খুললে আবার চেষ্টা হবে।,No internet or the server could not be reached; it will try again the next time the program opens.
+cloud.err.server,সার্ভারের উত্তর বোঝা যায়নি। পরে আবার চেষ্টা করুন।,The server reply could not be read. Try again later.
+cloud.err.keep,১ থেকে ৩৬৫-এর মধ্যে একটি সংখ্যা লিখুন।,Type a number from 1 to 365.

@@ -36,10 +36,68 @@
    "type": "ListBox",
    "name": "lstItems",
    "left": 16,
-   "top": 100,
+   "top": 98,
    "width": 948,
-   "height": 266,
+   "height": 150,
    "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblLines",
+   "left": 16,
+   "top": 254,
+   "width": 600,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "ListBox",
+   "name": "lstLines",
+   "left": 16,
+   "top": 278,
+   "width": 600,
+   "height": 92,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblLineAmt",
+   "left": 628,
+   "top": 254,
+   "width": 160,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtLineAmt",
+   "left": 628,
+   "top": 278,
+   "width": 160,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnLineSave",
+   "left": 796,
+   "top": 278,
+   "width": 168,
+   "height": 28,
+   "props": {
+    "Tag": "role:main"
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblInfo",
+   "left": 628,
+   "top": 312,
+   "width": 336,
+   "height": 58,
+   "props": {
+    "WordWrap": true
+   }
   },
   {
    "type": "Label",
@@ -96,11 +154,33 @@
    "props": {}
   },
   {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 16,
+   "top": 454,
+   "width": 200,
+   "height": 46,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
    "type": "CommandButton",
-   "name": "btnApprove",
-   "left": 330,
+   "name": "btnApproveAll",
+   "left": 224,
    "top": 460,
    "width": 160,
+   "height": 34,
+   "props": {
+    "Tag": "role:main"
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnApprove",
+   "left": 392,
+   "top": 460,
+   "width": 130,
    "height": 34,
    "props": {
     "Tag": "role:ok"
@@ -109,9 +189,9 @@
   {
    "type": "CommandButton",
    "name": "btnReject",
-   "left": 498,
+   "left": 530,
    "top": 460,
-   "width": 140,
+   "width": 110,
    "height": 34,
    "props": {
     "Tag": "role:danger"
@@ -120,22 +200,11 @@
   {
    "type": "CommandButton",
    "name": "btnLoanScreen",
-   "left": 646,
+   "left": 648,
    "top": 460,
-   "width": 200,
+   "width": 198,
    "height": 34,
    "props": {}
-  },
-  {
-   "type": "Label",
-   "name": "lblErr",
-   "left": 16,
-   "top": 454,
-   "width": 300,
-   "height": 46,
-   "props": {
-    "WordWrap": true
-   }
   },
   {
    "type": "CommandButton",

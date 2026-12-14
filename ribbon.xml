@@ -49,6 +49,7 @@
   </group>
   <group id="grpAccounts">
     <button id="btnVoucher" size="large" imageMso="AutoSum"/>
+    <button id="btnCashTransfer" size="large" imageMso="AccountingFormat"/>
     <button id="btnCashBook" imageMso="PivotTableLayoutReportLayout"/>
     <button id="btnTrialBal" imageMso="Calculator"/>
     <button id="btnYearEnd" size="large" imageMso="CalendarMonthDetailsSplitButton"/>
@@ -60,6 +61,7 @@
     <button id="btnCommittee" imageMso="MeetingsWorkspace"/>
     <button id="btnMeetings" imageMso="NewAppointment"/>
     <button id="btnResolutions" imageMso="FileCheckIn"/>
+    <button id="btnCloudBackup" imageMso="FileSaveAs"/>
     <menu id="mnuMasters" size="large" imageMso="DatabaseSqlServer">
       <button id="btnAccounts" imageMso="AccountingFormat"/>
       <button id="btnLoanProducts" imageMso="ListView"/>

@@ -56,6 +56,7 @@
         </group>
         <group id="grpAccounts" getLabel="Rb_GetLabel" imageMso="AutoSum">
           <button id="btnVoucher" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="AutoSum"/>
+          <button id="btnCashTransfer" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="AccountingFormat"/>
           <button id="btnCashBook" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="PivotTableLayoutReportLayout"/>
           <button id="btnTrialBal" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="Calculator"/>
           <button id="btnYearEnd" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="CalendarMonthDetailsSplitButton"/>
@@ -67,6 +68,7 @@
           <button id="btnCommittee" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="MeetingsWorkspace"/>
           <button id="btnMeetings" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="NewAppointment"/>
           <button id="btnResolutions" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
+          <button id="btnCloudBackup" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileSaveAs"/>
           <menu id="mnuMasters" getLabel="Rb_GetLabel" size="large" imageMso="DatabaseSqlServer">
             <button id="btnAccounts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="AccountingFormat"/>
             <button id="btnLoanProducts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>

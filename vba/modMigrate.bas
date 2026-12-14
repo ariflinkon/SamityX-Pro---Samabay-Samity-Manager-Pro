@@ -150,6 +150,22 @@ Private Sub Nominees()
     If recs.Count > 0 Then Data_AddMany "tblNominees", recs
 End Sub
 
+' Schema 4 -> 5 (v2.1.0): two new tables (field collections waiting for approval, their lines) start
+' empty, and the new settings (FieldEntryApproval, FieldApprovalAccountant, GDrive*) come in with
+' their defaults through the settings merge. Receipts already posted stay as they are: nothing old
+' is moved into the pending list. Google Drive starts disconnected (the permission belongs to a PC's
+' licence device, not to the file).
+Public Sub Mig_V5()
+    Dim k As Variant
+    For Each k In Array("GDriveEmail", "GDriveFolderId", "GDriveLastBackupAt", "GDriveLastStatus")
+        If LenB(Setting_Get(CStr(k))) > 0 Then Setting_Set CStr(k), ""
+    Next k
+    If Setting_Get("GDriveBackupEnabled", "0") <> "0" Then Setting_Set "GDriveBackupEnabled", "0"
+    Data_ClearCache
+    App_ClearCache
+    Audit_Log "MIGRATE", "Schema", "5", "v2.1.0 field approval and Google Drive backup tables / settings"
+End Sub
+
 ' Schema 3 -> 4 (v1.12.0): the committee became its own register. Rows that point to a customer
 ' member get that member's name and mobile, so nothing is lost.
 Public Sub Mig_V4()

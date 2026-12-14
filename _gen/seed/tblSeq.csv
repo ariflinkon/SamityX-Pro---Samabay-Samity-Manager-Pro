@@ -1,5 +1,5 @@
 ﻿SeqKey,Prefix,Width,LastValue
-tblSettings,SET,3,55
+tblSettings,SET,3,63
 tblLists,LST,4,141
 tblUsers,USR,3,0
 tblAudit,AU,8,0
@@ -44,6 +44,8 @@ tblFollowUp,FU,6,0
 tblTargets,TG,4,0
 tblRecoveryPeriods,RP,4,0
 tblSurveyLog,SL,6,0
+tblPendingReceipts,PN,6,0
+tblPendingReceiptLines,PL,7,0
 DOC.MemberNo,,4,0
 DOC.LoanNo,LN-,5,0
 DOC.VoucherNo,,5,0

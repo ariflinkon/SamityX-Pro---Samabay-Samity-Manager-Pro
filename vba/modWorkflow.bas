@@ -5,7 +5,8 @@ Attribute VB_Name = "modWorkflow"
 ' and savings withdrawals wait for approval; loans always do (Applied -> Approved by
 ' resolution in the loan screen). The approval screen (frmApprovals) lists everything
 ' pending; the dashboard shows the count.
-' Item kinds: MEM (member), SAV (savings account), WDR (withdrawal request), LOAN.
+' Item kinds: MEM (member), SAV (savings account), WDR (withdrawal request), LOAN,
+' COLL (v2.1.0: a field officer's collection waiting for the Admin, modFieldApproval).
 '===============================================================================
 Option Explicit
 
@@ -47,6 +48,12 @@ Public Function Wf_Pending() As Variant
                         FmtMoney(NzNum(a(i, Data_Col("tblLoans", "AppliedAmount"))), False))
         Next i
     End If
+    a = Fa_PendingRows()                              ' v2.1.0 field collections (already 0-based rows)
+    If Not IsEmpty(a) Then
+        For i = 0 To UBound(a, 1)
+            c.Add Array(a(i, 0), a(i, 1), a(i, 2), a(i, 3), a(i, 4), a(i, 5))
+        Next i
+    End If
     If c.Count = 0 Then Exit Function
     ReDim r(0 To c.Count - 1, 0 To 5)
     i = 0
@@ -64,7 +71,7 @@ Public Function Wf_PendingCount() As Long
 End Function
 
 ' Approves or rejects one item. Loans are approved in the loan screen (resolution number).
-' Returns a VoucherID when a withdrawal was paid, else "".
+' Returns a VoucherID when a withdrawal was paid, else "". COLL: Admin only; returns "".
 Public Function Wf_Decide(ByVal kind As String, ByVal id As String, ByVal approve As Boolean, _
                           ByVal cashAccount As String, ByVal onDate As Date, ByVal note As String) As String
     If Not Sec_Require("APPROVE") Then Exit Function
@@ -73,6 +80,9 @@ Public Function Wf_Decide(ByVal kind As String, ByVal id As String, ByVal approv
             If approve Then Mem_Approve id Else Mem_Reject id, note
         Case "SAV": Sav_Approve id, approve
         Case "WDR": Wf_Decide = Sav_DecideWithdraw(id, approve, cashAccount, onDate)
+        Case "COLL"
+            If Not Fa_CanDecide() Then Err.Raise vbObjectError + 3701, , T("fa.err.adminonly")
+            If approve Then Fa_Approve id, note Else Fa_Reject id, note
         Case "LOAN"
             If approve Then
                 Err.Raise vbObjectError + 3600, , T("appr.err.loanscreen")

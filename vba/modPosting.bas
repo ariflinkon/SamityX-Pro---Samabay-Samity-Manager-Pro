@@ -304,6 +304,41 @@ Public Function Post_Reverse(ByVal voucherID As String, ByVal reason As String, 
     Post_Reverse = newID
 End Function
 
+' v2.1.0: money moved between two cash / bank / mobile wallet accounts (deposit cash in the bank,
+' withdraw from the bank, bKash to cash ...). One Contra voucher (CV-): Dr the destination, Cr the
+' source, SourceModule "CashTransfer" (reversed from the voucher screen like any voucher). No income
+' or expense is touched, so only the cash book, bank book and the cash / bank figures change.
+' Raises with a clear message when something is wrong; returns the VoucherID.
+Public Function Post_CashBankTransfer(ByVal fromAcc As String, ByVal toAcc As String, ByVal d As Date, _
+                                      ByVal amount As Double, Optional ByVal refNo As String = "", _
+                                      Optional ByVal note As String = "") As String
+    Dim msg As String, lines As Collection, narr As String
+    msg = Post_TransferProblem(fromAcc, toAcc, d, amount)
+    If LenB(msg) > 0 Then Err.Raise vbObjectError + 2130, "Post_CashBankTransfer", msg
+    amount = RoundHalfUp(amount, 2)
+    narr = TF("ctr.narr", Acc_Name(fromAcc), Acc_Name(toAcc))
+    If LenB(Trim$(refNo)) > 0 Then narr = narr & " | " & T("ctr.ref") & ": " & Trim$(refNo)
+    If LenB(Trim$(note)) > 0 Then narr = narr & " | " & Trim$(note)
+    Set lines = Post_NewLines()
+    Post_AddLine lines, toAcc, amount, 0, "", "", "", Trim$(refNo)
+    Post_AddLine lines, fromAcc, 0, amount, "", "", "", Trim$(refNo)
+    Post_CashBankTransfer = Post_Voucher(VT_CONTRA, d, narr, "CashTransfer", "", lines)
+End Function
+
+' "" when the transfer may be posted, else the reason (also used by the form before it asks).
+Public Function Post_TransferProblem(ByVal fromAcc As String, ByVal toAcc As String, ByVal d As Date, _
+                                     ByVal amount As Double) As String
+    If LenB(fromAcc) = 0 Or LenB(toAcc) = 0 Then Post_TransferProblem = T("ctr.err.pick"): Exit Function
+    If fromAcc = toAcc Then Post_TransferProblem = T("ctr.err.same"): Exit Function
+    If Not Acc_Exists(fromAcc) Then Post_TransferProblem = TF("post.err.account", fromAcc): Exit Function
+    If Not Acc_Exists(toAcc) Then Post_TransferProblem = TF("post.err.account", toAcc): Exit Function
+    If Not Acc_IsActive(fromAcc) Then Post_TransferProblem = TF("post.err.inactive", fromAcc): Exit Function
+    If Not Acc_IsActive(toAcc) Then Post_TransferProblem = TF("post.err.inactive", toAcc): Exit Function
+    If Not Acc_IsCashBank(fromAcc) Or Not Acc_IsCashBank(toAcc) Then Post_TransferProblem = T("post.err.contra"): Exit Function
+    If RoundHalfUp(amount, 2) <= 0 Then Post_TransferProblem = T("ctr.err.amount"): Exit Function
+    If Post_IsLocked(d) Then Post_TransferProblem = TF("post.err.locked", MonthKey(d)): Exit Function
+End Function
+
 '--- Balances ------------------------------------------------------------------
 ' Net balance (Dr - Cr, opening included) of an account up to and including asOf.
 ' fromDate given: only movements from fromDate (no opening).

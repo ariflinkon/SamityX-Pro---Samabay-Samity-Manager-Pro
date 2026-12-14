@@ -7,6 +7,8 @@ Attribute VB_Name = "modCollect"
 ' columns are unlocked. "Post" turns every filled row into a normal receipt through
 ' Rcpt_Post (one receipt per member, credited to the chosen officer), writes the receipt
 ' number back, and never posts a row twice. Everything reaches the ledger in one run.
+' v2.1.0: for a field officer (Settings > FieldEntryApproval) each row goes to the Admin's approval
+' list instead (modFieldApproval); the status column says "Waiting for approval <PendingID>".
 '===============================================================================
 Option Explicit
 
@@ -115,6 +117,7 @@ End Sub
 Public Sub Coll_PostEntry()
     Dim s As Worksheet, last As Long, r As Long, lp As Double, sp As Double, dp As Double, ok As Boolean, hdr As Object
     Dim lines As Collection, rid As String, d As Date, posted As Long, failed As Long, mark As String, tot As Double
+    Dim waits As Boolean, pmark As String, st As String
     On Error GoTo EH
     If Not Lic_RequireWrite() Then Exit Sub
     If Not Sec_Require("COLLECT") Then Exit Sub
@@ -122,15 +125,19 @@ Public Sub Coll_PostEntry()
     If Not IsNumeric(s.Range("C2").Value2) Then Exit Sub
     d = CDate(s.Range("C2").Value2)
     mark = T("coll.posted")
+    pmark = T("fa.mark")
+    waits = Fa_Required()
     last = s.Cells(s.Rows.Count, C_NO).End(xlUp).Row
     For r = R0 To last
-        If Left$(NzStr(s.Cells(r, C_STATUS).Value2), Len(mark)) <> mark Then
+        st = NzStr(s.Cells(r, C_STATUS).Value2)
+        If Left$(st, Len(mark)) <> mark And Left$(st, Len(pmark)) <> pmark Then
             tot = tot + NzNum(s.Cells(r, C_LOANPAID).Value2) + NzNum(s.Cells(r, C_SAVPAID).Value2) + NzNum(s.Cells(r, C_DPSPAID).Value2)
         End If
     Next r
     If Not UI_Confirm(TF("coll.confirm2", FmtDate(d), FmtMoney(tot))) Then Exit Sub
     For r = R0 To last
-        If Left$(NzStr(s.Cells(r, C_STATUS).Value2), Len(mark)) <> mark Then
+        st = NzStr(s.Cells(r, C_STATUS).Value2)
+        If Left$(st, Len(mark)) <> mark And Left$(st, Len(pmark)) <> pmark Then
             lp = ParseAmount(NzStr(s.Cells(r, C_LOANPAID).Text), ok): If Not ok Then lp = -1
             sp = ParseAmount(NzStr(s.Cells(r, C_SAVPAID).Text), ok): If Not ok Then sp = -1
             dp = ParseAmount(NzStr(s.Cells(r, C_DPSPAID).Text), ok): If Not ok Then dp = -1
@@ -147,9 +154,13 @@ Public Sub Coll_PostEntry()
                 If LenB(NzStr(s.Range("A3").Value2)) > 0 Then hdr("OfficerID") = NzStr(s.Range("A3").Value2)
                 On Error Resume Next
                 Err.Clear
-                rid = Rcpt_Post(hdr, lines)
+                If waits Then rid = Fa_Submit(hdr, lines) Else rid = Rcpt_Post(hdr, lines)
                 If Err.Number <> 0 Then
                     s.Cells(r, C_STATUS).Value2 = Err.Description: failed = failed + 1
+                ElseIf waits Then
+                    s.Cells(r, C_STATUS).Value2 = pmark & " " & rid
+                    s.Range(s.Cells(r, C_LOANPAID), s.Cells(r, C_DPSPAID)).Locked = True
+                    posted = posted + 1
                 Else
                     s.Cells(r, C_STATUS).Value2 = mark & " " & NzStr(Data_GetRecord("tblReceipts", rid)("ReceiptNo"))
                     s.Range(s.Cells(r, C_LOANPAID), s.Cells(r, C_DPSPAID)).Locked = True
@@ -159,7 +170,11 @@ Public Sub Coll_PostEntry()
             End If
         End If
     Next r
-    UI_Info TF("coll.result", posted, failed)
+    If waits Then
+        UI_Info TF("fa.bulkresult", posted, failed)
+    Else
+        UI_Info TF("coll.result", posted, failed)
+    End If
     Exit Sub
 EH:
     ReportError "Coll_PostEntry"

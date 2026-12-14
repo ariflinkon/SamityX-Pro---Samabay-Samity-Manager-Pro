@@ -1,0 +1,310 @@
+{
+ "width": 980,
+ "height": 534,
+ "name": "frmCashBankTransfer",
+ "controls": [
+  {
+   "type": "Label",
+   "name": "lblHead",
+   "left": 0,
+   "top": 0,
+   "width": 980,
+   "height": 40,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "pnl1",
+   "left": 16,
+   "top": 52,
+   "width": 948,
+   "height": 84,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblSec1",
+   "left": 16,
+   "top": 52,
+   "width": 948,
+   "height": 28,
+   "props": {
+    "Tag": "cap:step.ctr1"
+   }
+  },
+  {
+   "type": "Label",
+   "name": "pnl2",
+   "left": 16,
+   "top": 144,
+   "width": 948,
+   "height": 128,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblSec2",
+   "left": 16,
+   "top": 144,
+   "width": 948,
+   "height": 28,
+   "props": {
+    "Tag": "cap:step.ctr2"
+   }
+  },
+  {
+   "type": "Label",
+   "name": "pnl3",
+   "left": 16,
+   "top": 280,
+   "width": 948,
+   "height": 162,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblSec3",
+   "left": 16,
+   "top": 280,
+   "width": 948,
+   "height": 28,
+   "props": {
+    "Tag": "cap:step.ctr3"
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblFoot",
+   "left": 0,
+   "top": 450,
+   "width": 980,
+   "height": 84,
+   "props": {}
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnCashToBank",
+   "left": 28,
+   "top": 92,
+   "width": 300,
+   "height": 34,
+   "props": {
+    "Tag": "role:tab"
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnBankToCash",
+   "left": 340,
+   "top": 92,
+   "width": 300,
+   "height": 34,
+   "props": {
+    "Tag": "role:tab"
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnCustom",
+   "left": 652,
+   "top": 92,
+   "width": 300,
+   "height": 34,
+   "props": {
+    "Tag": "role:tab"
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblFrom",
+   "left": 28,
+   "top": 178,
+   "width": 400,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboFrom",
+   "left": 28,
+   "top": 202,
+   "width": 400,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblFromBal",
+   "left": 28,
+   "top": 234,
+   "width": 400,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnSwap",
+   "left": 440,
+   "top": 202,
+   "width": 80,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblTo",
+   "left": 532,
+   "top": 178,
+   "width": 420,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "ComboBox",
+   "name": "cboTo",
+   "left": 532,
+   "top": 202,
+   "width": 420,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblToBal",
+   "left": 532,
+   "top": 234,
+   "width": 420,
+   "height": 30,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblDate",
+   "left": 28,
+   "top": 314,
+   "width": 150,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtDate",
+   "left": 28,
+   "top": 338,
+   "width": 150,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblAmount",
+   "left": 190,
+   "top": 314,
+   "width": 180,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtAmount",
+   "left": 190,
+   "top": 338,
+   "width": 180,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblRef",
+   "left": 382,
+   "top": 314,
+   "width": 230,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtRef",
+   "left": 382,
+   "top": 338,
+   "width": 230,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblWords",
+   "left": 624,
+   "top": 314,
+   "width": 328,
+   "height": 52,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "Label",
+   "name": "lblNote",
+   "left": 28,
+   "top": 372,
+   "width": 924,
+   "height": 24,
+   "props": {}
+  },
+  {
+   "type": "TextBox",
+   "name": "txtNote",
+   "left": 28,
+   "top": 396,
+   "width": 924,
+   "height": 28,
+   "props": {}
+  },
+  {
+   "type": "Label",
+   "name": "lblErr",
+   "left": 16,
+   "top": 454,
+   "width": 436,
+   "height": 46,
+   "props": {
+    "WordWrap": true
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnView",
+   "left": 460,
+   "top": 460,
+   "width": 162,
+   "height": 34,
+   "props": {
+    "Tag": "role:main"
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnSave",
+   "left": 630,
+   "top": 460,
+   "width": 216,
+   "height": 34,
+   "props": {
+    "Tag": "role:ok"
+   }
+  },
+  {
+   "type": "CommandButton",
+   "name": "btnClose",
+   "left": 854,
+   "top": 460,
+   "width": 110,
+   "height": 34,
+   "props": {}
+  }
+ ]
+}
