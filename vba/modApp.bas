@@ -189,6 +189,52 @@ Public Sub App_DashboardRefresh()
     If Lic_CanUse() Then Dash_Refresh
 End Sub
 
+' v2.2.0 (kit 1.7 hook): notifications under the bell in the Home header, one Note_Line each, joined with
+' vbLf: field collections and other requests waiting for approval, cash / bank not reconciling, the
+' Google Drive backup (status and last backup; moved here from the dashboard) and today's dues. The
+' ledger figures come from the last Dash_Refresh (hidden cells AG9:AG11 of Home), so this stays quick.
+Public Function App_Notifications(ByVal arg As String) As String
+    Dim out As String, s As Worksheet, n As Long, nAll As Long, st As String
+    On Error Resume Next
+    If Not Sec_IsLoggedIn() Then Exit Function
+    Set s = WS("shHome")
+    n = Fa_PendingCount()
+    If n > 0 Then
+        If Fa_CanDecide() Then
+            out = out & vbLf & Note_Line("warn", "1F4E5", TF("note.fa.title", FmtNum(n)), _
+                                         TF("note.fa.admin", FmtMoney(Fa_PendingTotal(), False, 0)), "btnApprovals")
+        Else
+            out = out & vbLf & Note_Line("info", "1F4E5", TF("note.fa.title", FmtNum(n)), _
+                                         TF("note.fa.other", FmtMoney(Fa_PendingTotal(), False, 0)), "btnApprovals")
+        End If
+    End If
+    nAll = Wf_PendingCount() - n
+    If nAll > 0 Then out = out & vbLf & Note_Line("warn", "231B", TF("note.appr.title", FmtNum(nAll)), T("note.appr.sub"), "btnApprovals")
+    If Not s Is Nothing Then
+        If CStr(s.Range("AG9").Value2) = "0" Then out = out & vbLf & Note_Line("err", "26A0", T("dash.recon.bad"), T("note.recon.sub"), "btnCashBook")
+    End If
+    If Cloud_IsEnabled() Then
+        st = Setting_Get("GDriveLastStatus")
+        If Not Cloud_IsConnected() Then
+            out = out & vbLf & Note_Line("warn", "2601", T("cloud.notconnected"), Cloud_StatusLine(), "btnCloudBackup")
+        ElseIf Cloud_DoneToday() Then
+            out = out & vbLf & Note_Line("ok", "2601", T("note.cloud.ok"), Cloud_StatusLine(), "btnCloudBackup")
+        ElseIf st <> "OK" And LenB(st) > 0 Then
+            out = out & vbLf & Note_Line("err", "2601", T("note.cloud.err"), Cloud_StatusLine(), "btnCloudBackup")
+        Else
+            out = out & vbLf & Note_Line("warn", "2601", T("note.cloud.wait"), Cloud_StatusLine(), "btnCloudBackup")
+        End If
+    ElseIf Act_Enabled("btnCloudBackup") Then
+        out = out & vbLf & Note_Line("info", "2601", T("note.cloud.off"), T("note.cloud.offsub"), "btnCloudBackup")
+    End If
+    If Not s Is Nothing Then
+        n = CLng(Val(s.Range("AG10").Value2))
+        If n > 0 Then out = out & vbLf & Note_Line("info", "1F4C5", TF("note.due.title", FmtNum(n), _
+                                         FmtMoney(Val(s.Range("AG11").Value2), False, 0)), T("note.due.sub"), "btnCollect")
+    End If
+    App_Notifications = out
+End Function
+
 Public Sub App_OnLogin()
     Fdr_AutoRun
     Cloud_AutoSchedule                            ' v2.1.0: today's Google Drive backup, a little later

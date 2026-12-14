@@ -61,7 +61,6 @@
     <button id="btnCommittee" imageMso="MeetingsWorkspace"/>
     <button id="btnMeetings" imageMso="NewAppointment"/>
     <button id="btnResolutions" imageMso="FileCheckIn"/>
-    <button id="btnCloudBackup" imageMso="FileSaveAs"/>
     <menu id="mnuMasters" size="large" imageMso="DatabaseSqlServer">
       <button id="btnAccounts" imageMso="AccountingFormat"/>
       <button id="btnLoanProducts" imageMso="ListView"/>
@@ -73,5 +72,11 @@
       <separator/>
       <button id="btnPeriods" imageMso="Lock"/>
     </menu>
+  </group>
+  <!-- v2.2.0 (kit 1.7): Google Drive backup and Licence sit in the shared System menu (after its own
+       tasks); the Licence group keeps only the user guide and is called Help (rb.grpLicense). -->
+  <group id="grpSystem">
+    <button id="btnCloudBackup" imageMso="FileSaveAs"/>
+    <button id="btnLicense" size="large" imageMso="Lock"/>
   </group>
 </ribbon>

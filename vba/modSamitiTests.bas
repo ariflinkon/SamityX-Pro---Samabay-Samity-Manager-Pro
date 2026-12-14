@@ -22,6 +22,7 @@ Public Sub App_RunTests()
         Test_Easy
         Test_CashTransfer                          ' v2.1.0
         Test_FieldApproval                         ' v2.1.0
+        Test_HomeV22                               ' v2.2.0
         Test_Step "labels"
         Test_LabelsFor "tblReceiptLines", "LineType", "rcpt.lt."
         Test_LabelsFor "tblSavingsTxn", "TxnType", "rpt.tt."
@@ -931,3 +932,92 @@ Private Sub Test_FieldApproval()
     Post_TrialBalance Date, tdr, tcr
     Test_Check "field approval: trial balance", tdr = tcr, True
 End Sub
+
+' v2.2.0: System menu (Drive backup + licence), header refresh and bell, collected-today list.
+Private Sub Test_HomeV22()
+    Dim a As String, lid As String, rid As String, lnNo As String, s As Worksheet, r As Long, notes As Collection
+    Dim it As Variant, okLines As Boolean, found As Boolean, i As Long, g As Variant, hadLogo As Boolean
+    Set s = WS("shHome")
+    Test_Step "v2.2 menus"
+    For Each g In Split(Menu_Spec(), ";")
+        If Left$(g, 10) = "grpSystem:" Then
+            Test_Check "system menu has drive backup", InStr(g, "btnCloudBackup") > 0, True
+            Test_Check "system menu has licence", InStr(g, "btnLicense") > 0, True
+        End If
+        If Left$(g, 11) = "grpSociety:" Then Test_Check "society menu without drive backup", InStr(g, "btnCloudBackup"), 0
+        If Left$(g, 11) = "grpLicense:" Then Test_Check "help menu = guide only", Mid$(g, 12), "btnGuide"
+    Next g
+    Test_Check "licence button once", UBound(Split(Menu_Spec(), "btnLicense")), 1
+    Test_Check "help group not called licence", T("rb.grpLicense") = T("rb.btnLicense"), False
+
+    Test_Step "v2.2 collected today"
+    Setting_Set "OneOpenLoanOnly", "0": Setting_Set "MinMembershipMonths", "0": Setting_Set "SavingsLoanRatioPct", "0"
+    a = NewMember("Collected Today", "01711000088")
+    lid = TestLoan(a, 5000, 5, 0, Date - 40, Date - 10)
+    rid = PayLoan(a, lid, 700, Date)
+    lnNo = NzStr(Data_GetRecord("tblLoans", lid)("LoanNo"))
+    Dash_Refresh
+    Test_Check "collected today counted", Val(s.Range("AG12").Value2) >= 1, True
+    r = CLng(Val(s.Range("AG5").Value2))
+    For i = 1 To 20
+        If CStr(s.Cells(r + i, 3).Value2) = lnNo Then found = True: Exit For
+    Next i
+    Test_Check "collected list shows the loan", found, True
+    If found Then Test_Check "collected list amount", Round(Val(s.Cells(r + i, 7).Value2), 2), 700
+    Test_Check "collected list newest first", CStr(s.Cells(r + 1, 3).Value2), lnNo
+    Test_Check "collected band under the due table", s.Shapes("dash_col_hdr").Top >= _
+        s.Rows(CLng(Val(s.Range("AG1").Value2)) + CLng(Val(s.Range("AG2").Value2)) + 1).Top - 1, True
+    Test_Check "collected table under its band", s.Rows(r).Top >= s.Shapes("dash_col_hdr").Top + s.Shapes("dash_col_hdr").Height - 1, True
+    Test_Check "footer under the lists", s.Shapes("foot_band").Top > s.Rows(r + CLng(Val(s.Range("AG4").Value2))).Top, True
+    Test_Check "more button only above 10", s.Shapes("dash_col_more").Visible = msoTrue, (Val(s.Range("AG12").Value2) > 10)
+    Dash_ColMoreClick
+    Test_Check "more: 20 rows", Val(s.Range("AG3").Value2), 20
+    Dash_ColMoreClick
+    Test_Check "fewer: 10 rows", Val(s.Range("AG3").Value2), 10
+    Test_Check "no cloud line on the page", HasShapeOnHome("dash_cloud"), False
+
+    Test_Step "v2.2 bell"
+    Test_Check "bell button", HasShapeOnHome("hdr_bell"), True
+    Test_Check "refresh button", HasShapeOnHome("hdr_refresh"), True
+    Set notes = Home_Notes()
+    okLines = True
+    For Each it In notes
+        If UBound(it) <> 4 Then okLines = False
+        If InStr(",err,warn,ok,info,", "," & it(0) & ",") = 0 Then okLines = False
+        If LenB(it(2)) = 0 Then okLines = False
+    Next it
+    Test_Check "notifications well formed", okLines, True
+    Test_Check "product notifications well formed", Smoke_NoteLinesOK(App_Notifications("")), True
+    Setting_Set "GDriveBackupEnabled", "1"
+    Test_Check "drive backup in the bell", InStr(App_Notifications(""), vbTab & "btnCloudBackup") > 0, True
+    Setting_Set "GDriveBackupEnabled", "0"
+    Home_NotesRefresh
+    Test_Check "bell count text", Smoke_BadText(s.Shapes("hdr_bellcnt").TextFrame2.TextRange.Text), False
+    Test_Check "header buttons in the band", s.Shapes("hdr_bell").Top + s.Shapes("hdr_bell").Height <= s.Shapes("hdr_band").Height, True
+    Test_Check "bell left of the date", s.Shapes("hdr_bell").Left + s.Shapes("hdr_bell").Width <= s.Shapes("hdr_date").Left, True
+    Test_Check "refresh left of the bell", s.Shapes("hdr_refresh").Left + s.Shapes("hdr_refresh").Width <= s.Shapes("hdr_bell").Left, True
+    Test_Check "title clear of the buttons", s.Shapes("hdr_title").Left + s.Shapes("hdr_title").Width <= s.Shapes("hdr_refresh").Left, True
+
+    Test_Step "v2.2 refresh"
+    gUIErrors = ""
+    hadLogo = HasShapeOnHome("brand_logo_img")
+    Home_Repair
+    Test_Check "refresh: no errors", gUIErrors, ""
+    Test_Check "refresh: six charts", s.ChartObjects.Count, 6
+    Test_Check "refresh: bell again", HasShapeOnHome("hdr_bell"), True
+    Test_Check "refresh: collected list again", Val(s.Range("AG12").Value2) >= 1, True
+    Test_Check "refresh: logo picture kept", HasShapeOnHome("brand_logo_img"), hadLogo
+End Sub
+
+' Every line of an App_Notifications text: level, icon, title, text, action (tab separated).
+Private Function Smoke_NoteLinesOK(ByVal txt As String) As Boolean
+    Dim ln As Variant, p() As String
+    Smoke_NoteLinesOK = True
+    For Each ln In Split(txt, vbLf)
+        If LenB(ln) > 0 Then
+            p = Split(ln, vbTab)
+            If UBound(p) <> 4 Then Smoke_NoteLinesOK = False: Exit Function
+            If InStr(",err,warn,ok,info,", "," & p(0) & ",") = 0 Then Smoke_NoteLinesOK = False: Exit Function
+        End If
+    Next ln
+End Function
