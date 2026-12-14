@@ -267,7 +267,8 @@ Private Sub Smoke_FormFlows()
         Smoke_Err "flow field submit"
         Set f = VBA.UserForms.Add("frmApprovals")
         For i = 0 To f.Controls("lstItems").ListCount - 1
-            If f.Controls("lstItems").List(i, 0) = "COLL" Then f.Controls("lstItems").ListIndex = i: Exit For
+            ' a click moves the focus row and ticks it; in a multi-select list only the tick raises Change
+            If f.Controls("lstItems").List(i, 0) = "COLL" Then f.Controls("lstItems").ListIndex = i: f.Controls("lstItems").Selected(i) = True: Exit For
         Next i
         Test_Check "flow field lines shown", f.Controls("lstLines").ListCount > 0, True
         FlowClick f, "btnApproveAll", "field approve all"
