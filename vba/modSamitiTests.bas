@@ -987,10 +987,11 @@ Private Sub Test_HomeV22()
         If LenB(it(2)) = 0 Then okLines = False
     Next it
     Test_Check "notifications well formed", okLines, True
-    Test_Check "product notifications well formed", Smoke_NoteLinesOK(App_Notifications("")), True
+    Test_Check "product notifications well formed", Smoke_NoteLinesOK(App_NoteLines()), True
     Setting_Set "GDriveBackupEnabled", "1"
-    Test_Check "drive backup in the bell", InStr(App_Notifications(""), vbTab & "btnCloudBackup") > 0, True
+    Test_Check "drive backup in the bell", InStr(App_NoteLines(), vbTab & "btnCloudBackup") > 0, True
     Setting_Set "GDriveBackupEnabled", "0"
+    Test_Check "bell empty when signed out", App_Notifications(""), ""
     Home_NotesRefresh
     Test_Check "bell count text", Smoke_BadText(s.Shapes("hdr_bellcnt").TextFrame2.TextRange.Text), False
     Test_Check "header buttons in the band", s.Shapes("hdr_bell").Top + s.Shapes("hdr_bell").Height <= s.Shapes("hdr_band").Height, True

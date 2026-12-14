@@ -2247,6 +2247,7 @@ note.recon.sub,নগদ ও ব্যাংকের জমা হিসাব�
 note.cloud.ok,গুগল ড্রাইভ ব্যাকআপ: আজকের ব্যাকআপ হয়েছে,Google Drive backup: today's backup is done
 note.cloud.wait,গুগল ড্রাইভ ব্যাকআপ: আজকেরটা এখনো হয়নি,Google Drive backup: not done yet today
 note.cloud.err,গুগল ড্রাইভ ব্যাকআপ হয়নি,Google Drive backup failed
+note.cloud.connsub,"প্রতিদিনের ব্যাকআপ চালু আছে, কিন্তু সমিতির জিমেইল যুক্ত নেই। যুক্ত করতে এখানে চাপ দিন।",The daily backup is on but the society's Gmail is not linked. Click here to link it.
 note.cloud.off,গুগল ড্রাইভ ব্যাকআপ বন্ধ আছে,Google Drive backup is off
 note.cloud.offsub,চালু করলে প্রতিদিন সমিতির জিমেইলের গুগল ড্রাইভে নিজে থেকে ব্যাকআপ হবে।,Turn it on and a backup goes to the society's Google Drive every day by itself.
 note.due.title,আজ {0} জনের কিস্তি আদায় বাকি: ৳ {1},Due today from {0} members: Tk {1}

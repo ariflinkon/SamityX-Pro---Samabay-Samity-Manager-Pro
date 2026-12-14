@@ -194,9 +194,13 @@ End Sub
 ' Google Drive backup (status and last backup; moved here from the dashboard) and today's dues. The
 ' ledger figures come from the last Dash_Refresh (hidden cells AG9:AG11 of Home), so this stays quick.
 Public Function App_Notifications(ByVal arg As String) As String
+    If Sec_IsLoggedIn() Then App_Notifications = App_NoteLines()
+End Function
+
+' The lines themselves (also without a signed-in user, for the dev tests).
+Public Function App_NoteLines() As String
     Dim out As String, s As Worksheet, n As Long, nAll As Long, st As String
     On Error Resume Next
-    If Not Sec_IsLoggedIn() Then Exit Function
     Set s = WS("shHome")
     n = Fa_PendingCount()
     If n > 0 Then
@@ -216,7 +220,7 @@ Public Function App_Notifications(ByVal arg As String) As String
     If Cloud_IsEnabled() Then
         st = Setting_Get("GDriveLastStatus")
         If Not Cloud_IsConnected() Then
-            out = out & vbLf & Note_Line("warn", "2601", T("cloud.notconnected"), Cloud_StatusLine(), "btnCloudBackup")
+            out = out & vbLf & Note_Line("warn", "2601", T("cloud.notconnected"), T("note.cloud.connsub"), "btnCloudBackup")
         ElseIf Cloud_DoneToday() Then
             out = out & vbLf & Note_Line("ok", "2601", T("note.cloud.ok"), Cloud_StatusLine(), "btnCloudBackup")
         ElseIf st <> "OK" And LenB(st) > 0 Then
@@ -232,7 +236,7 @@ Public Function App_Notifications(ByVal arg As String) As String
         If n > 0 Then out = out & vbLf & Note_Line("info", "1F4C5", TF("note.due.title", FmtNum(n), _
                                          FmtMoney(Val(s.Range("AG11").Value2), False, 0)), T("note.due.sub"), "btnCollect")
     End If
-    App_Notifications = out
+    App_NoteLines = out
 End Function
 
 Public Sub App_OnLogin()
