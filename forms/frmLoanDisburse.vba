@@ -24,7 +24,7 @@ Private Sub UserForm_Initialize()
     txtApDate.Text = FmtDate(Date): txtDbDate.Text = FmtDate(Date)
     txtFirstDue.Text = FmtDate(DateAdd("m", 1, Date)): txtNewFirst.Text = FmtDate(DateAdd("m", 1, Date))
     lstLoans.ColumnCount = 6
-    lstLoans.ColumnWidths = "0 pt;80 pt;70 pt;250 pt;110 pt;120 pt"
+    lstLoans.ColumnWidths = "0 pt;90 pt;80 pt;290 pt;120 pt;120 pt"
     cboShow.ListIndex = 0
     ' v1.12.0: decision number only when the committee is used (Settings > Rules); picked from a list
     lblRes.Visible = Committee_On(): txtRes.Visible = Committee_On()
@@ -70,6 +70,7 @@ Private Sub lstLoans_Click()
         lblInfo.Caption = lblInfo.Caption & vbLf & TF("loan.feeinfo", FmtMoney(Loan_FeeTotal(mLoan)), FmtMoney(NzNum(l("FeePaid"))), _
             NzNum(Loan_Product(NzStr(l("ProductID")))("InsuranceFeePct")), ListLabel("RateBasis", Loan_RateBasis(l)))
     End If
+    UI_FitWrapLabel lblInfo, UI_FontSize()                  ' three lines: smaller font instead of a cut line
 End Sub
 
 Private Sub txtDbDate_AfterUpdate()

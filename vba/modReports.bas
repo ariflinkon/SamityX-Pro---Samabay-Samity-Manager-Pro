@@ -5,6 +5,8 @@ Attribute VB_Name = "modReports"
 '===============================================================================
 Option Explicit
 
+Private mLastReceipt As String                 ' receipt on rptReceipt (App_ShareInfo)
+
 '=== Helpers ======================================================================
 ' Account movements between two dates (inclusive): code -> Array(debit, credit)
 ' Year-end closing vouchers are left out: they move income/expense to 3901 and would show a closed
@@ -830,6 +832,7 @@ Public Sub R_Receipt(ByVal receiptID As String)
     Dim h As Object, a As Variant, i As Long, s As Worksheet, r As Long, narrow As Boolean, m As Object
     Set h = Data_GetRecord("tblReceipts", receiptID)
     If h Is Nothing Then Exit Sub
+    mLastReceipt = receiptID
     narrow = (Setting_Get("ReceiptFormat", "A5") = "80MM")
     Set s = WS("rptReceipt")
     Application.ScreenUpdating = False
@@ -938,3 +941,33 @@ Done:
     If Err.Number <> 0 Then Err.Raise Err.Number, "R_AGMPack", Err.Description
 End Function
 
+' Kit hook (frmPrintAsk after a receipt): "member mobile|chat text|line on top of the popup".
+Public Function App_ShareInfo(ByVal sheetCode As String) As String
+    Dim h As Object, m As Object, mob As String, nm As String, org As String, a As Variant, i As Long
+    Dim l As Object, closed As String
+    On Error GoTo Done
+    If sheetCode <> "rptReceipt" Or LenB(mLastReceipt) = 0 Then Exit Function
+    Set h = Data_GetRecord("tblReceipts", mLastReceipt)
+    If h Is Nothing Then Exit Function
+    nm = NzStr(h("PayerName"))
+    If LenB(NzStr(h("MemberID"))) > 0 Then
+        Set m = Mem_Get(NzStr(h("MemberID")))
+        mob = NzStr(m("Mobile")): nm = NzStr(m("NameBn"))
+    End If
+    org = Setting_Get("OrgName_" & Lang_Current(), Setting_Get("OrgName_bn"))
+    a = Data_Select("tblReceiptLines", "ReceiptID", mLastReceipt, True)   ' a loan this receipt paid off
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            If NzStr(a(i, Data_Col("tblReceiptLines", "LineType"))) = "Loan" Then
+                Set l = Data_GetRecord("tblLoans", NzStr(a(i, Data_Col("tblReceiptLines", "RefID"))))
+                If Not l Is Nothing Then
+                    If NzStr(l("Status")) = "Closed" Then closed = closed & " " & TF("loan.closednow", NzStr(l("LoanNo")))
+                End If
+            End If
+        Next i
+    End If
+    App_ShareInfo = Replace(mob, "|", " ") & "|" & _
+        Replace(TF("pa.msg", org, NzStr(h("ReceiptNo")), FmtDate(h("ReceiptDate")), FmtMoney(NzNum(h("TotalAmount"))), nm), "|", " ") & "|" & _
+        Replace(TF("pa.rcptinfo", NzStr(h("ReceiptNo")), nm, FmtMoney(NzNum(h("TotalAmount")))) & closed, "|", " ")
+Done:
+End Function

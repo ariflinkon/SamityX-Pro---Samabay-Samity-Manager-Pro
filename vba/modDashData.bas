@@ -316,6 +316,69 @@ Public Function Dash_LineMix(ByVal d1 As Date, ByVal d2 As Date) As Object
 End Function
 
 ' Receipts total per day (collection) between two dates: Dictionary CLng(date) -> amount.
+' v2.0.0 growth charts: for the 12 month-ends up to asOf (the current month ends on asOf), the savings
+' balance (all products), loans outstanding (principal accounts) and members on the books.
+' sav / loans / mem are filled 1 To 12.
+Public Sub Dash_Growth(ByVal asOf As Date, ByRef sav() As Double, ByRef loans() As Double, ByRef mem() As Double)
+    Dim ends(1 To 12) As Double, i As Long, j As Long, a As Variant, d As Double, amt As Double, roles As Object
+    Dim code As String, op As Variant, st As String, sd As Double, ad As Double, m As Date
+    ReDim sav(1 To 12): ReDim loans(1 To 12): ReDim mem(1 To 12)
+    For i = 1 To 12
+        m = DateSerial(Year(asOf), Month(asOf) - 12 + i, 1)
+        ends(i) = CDbl(DateSerial(Year(m), Month(m) + 1, 0))
+        If ends(i) > CDbl(asOf) Then ends(i) = CDbl(asOf)
+    Next i
+    a = Data_GetAll("tblSavingsTxn")
+    If Not IsEmpty(a) Then
+        For j = 1 To UBound(a, 1)
+            If NzNum(a(j, Data_Col("tblSavingsTxn", "IsVoid"))) = 0 Then
+                d = NzNum(a(j, Data_Col("tblSavingsTxn", "TxnDate")))
+                amt = Sav_TxnSign(NzStr(a(j, Data_Col("tblSavingsTxn", "TxnType")))) * NzNum(a(j, Data_Col("tblSavingsTxn", "Amount")))
+                For i = 1 To 12
+                    If d <= ends(i) Then sav(i) = sav(i) + amt
+                Next i
+            End If
+        Next j
+    End If
+    Set roles = RoleMap()
+    op = Acc_List("")
+    If Not IsEmpty(op) Then
+        For j = 0 To UBound(op, 1)
+            If RoleOf(CStr(op(j, 0)), roles) = "LOAN_PRINCIPAL" Then
+                For i = 1 To 12
+                    loans(i) = loans(i) + Acc_Opening(CStr(op(j, 0)))
+                Next i
+            End If
+        Next j
+    End If
+    a = Data_GetAll("tblVoucherLines")
+    If Not IsEmpty(a) Then
+        For j = 1 To UBound(a, 1)
+            code = NzStr(a(j, Data_Col("tblVoucherLines", "AccountCode")))
+            If RoleOf(code, roles) = "LOAN_PRINCIPAL" Then
+                d = NzNum(a(j, Data_Col("tblVoucherLines", "VoucherDate")))
+                amt = NzNum(a(j, Data_Col("tblVoucherLines", "Debit"))) - NzNum(a(j, Data_Col("tblVoucherLines", "Credit")))
+                For i = 1 To 12
+                    If d <= ends(i) Then loans(i) = loans(i) + amt
+                Next i
+            End If
+        Next j
+    End If
+    a = Data_GetAll("tblMembers")
+    If Not IsEmpty(a) Then
+        For j = 1 To UBound(a, 1)
+            st = NzStr(a(j, Data_Col("tblMembers", "Status")))
+            ad = NzNum(a(j, Data_Col("tblMembers", "AdmissionDate")))
+            sd = NzNum(a(j, Data_Col("tblMembers", "StatusDate")))
+            If st <> "Pending" And ad > 0 Then
+                For i = 1 To 12
+                    If ad <= ends(i) And (st = "Active" Or sd = 0 Or sd > ends(i)) Then mem(i) = mem(i) + 1
+                Next i
+            End If
+        Next j
+    End If
+End Sub
+
 Public Function Dash_DailyCollection(ByVal d1 As Date, ByVal d2 As Date) As Object
     Dim res As Object, a As Variant, i As Long, d As Double
     Set res = NewDict()

@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SamityX Pro ব্যবহার নির্দেশিকা</title>
+<meta name="description" content="SamityX Pro 2.0 — সমবায় সমিতির সদস্য, সঞ্চয়, ঋণ, আদায় ও হিসাবের সফটওয়্যারের ছবিসহ সম্পূর্ণ ব্যবহার নির্দেশিকা।">
+<style>
+@font-face { font-family: "SolaimanLipi"; src: url("fonts/SolaimanLipi.ttf") format("truetype"); font-display: swap; }
+:root {
+  --navy: #0B2A5B; --navy2: #1550A8; --blue: #1565C0; --green: #16A34A; --green2: #22C55E;
+  --orange: #EA580C; --red: #DC2626; --purple: #7C3AED;
+  --bg: #EEF3FA; --surface: #FFFFFF; --soft: #E6ECF5; --line: #DCE3EE; --border: #B9C6D8;
+  --text: #0F172A; --muted: #5B6B82; --code: #F1F5FB;
+  --shadow: 0 1px 2px rgba(11,42,91,.06), 0 4px 16px rgba(11,42,91,.07);
+  --radius: 14px; --side: 290px;
+  --font: "SolaimanLipi", "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1220; --surface: #121B2E; --soft: #1A2540; --line: #24314F; --border: #33456B;
+    --text: #E6ECF7; --muted: #9AA9C4; --code: #18233B; --navy: #08142B; --blue: #5AA2F0; --green: #34D399;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220; --surface: #121B2E; --soft: #1A2540; --line: #24314F; --border: #33456B;
+  --text: #E6ECF7; --muted: #9AA9C4; --code: #18233B; --navy: #08142B; --blue: #5AA2F0; --green: #34D399;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.75; color: var(--text); background: var(--bg); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+
+/* ---------- sidebar ---------- */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--navy); color: #DCE6F7; display: flex; flex-direction: column; z-index: 30; transition: transform .25s; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #22C55E, #1565C0); display: grid; place-items: center; font: 700 20px/1 "Segoe UI", sans-serif; color: #fff; flex: none; }
+.brand b { display: block; color: #fff; font-size: 18px; line-height: 1.2; }
+.brand small { color: #9FB3D6; font-size: 13px; }
+.search { margin: 12px 14px 6px; position: relative; }
+.search input { width: 100%; padding: 9px 12px 9px 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 15px; outline: none; }
+.search input::placeholder { color: #9FB3D6; }
+.search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: .7; }
+.toc { overflow-y: auto; padding: 6px 10px 20px; flex: 1; }
+.toc .grp { margin: 14px 10px 4px; font-size: 12.5px; letter-spacing: .04em; color: #8EA3C8; }
+.toc a { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 9px; color: #DCE6F7; font-size: 15.5px; line-height: 1.45; }
+.toc a .n { color: #8EA3C8; min-width: 1.4em; font-size: 14px; }
+.toc a:hover { background: rgba(255,255,255,.07); text-decoration: none; }
+.toc a.active { background: var(--blue); color: #fff; }
+.toc a.active .n { color: #CFE3FF; }
+.toc a.sub { padding-left: 38px; font-size: 14.5px; color: #B8C7E2; }
+.toc a.hide { display: none; }
+.side-foot { padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #9FB3D6; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.side-foot button { background: rgba(255,255,255,.08); border: 0; color: #DCE6F7; border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+
+/* ---------- top bar (phones) ---------- */
+.topbar { display: none; position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; padding: 10px 16px; align-items: center; gap: 12px; }
+.topbar button { background: rgba(255,255,255,.1); border: 0; color: #fff; border-radius: 9px; width: 40px; height: 40px; font-size: 20px; cursor: pointer; }
+.scrim { display: none; }
+
+/* ---------- main ---------- */
+main { margin-left: var(--side); padding: 0 40px 80px; }
+.wrap { max-width: 980px; margin: 0 auto; }
+.hero { margin: 0 -40px 32px; padding: 56px 40px 44px; background: radial-gradient(1200px 400px at 80% -10%, rgba(34,197,94,.28), transparent 60%), linear-gradient(135deg, #0B2A5B, #1550A8); color: #fff; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }
+.hero h1 { font-size: 44px; line-height: 1.2; margin: 6px 0 12px; }
+.hero p { color: #D7E4FA; margin: 0 0 18px; font-size: 19px; }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.14); font-size: 14px; margin: 0 6px 6px 0; }
+.pill.g { background: #22C55E; color: #05351A; font-weight: 700; }
+.hero .shot { border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); background: #fff; }
+.cta { display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 11px; background: #22C55E; color: #05351A; font-weight: 700; }
+.cta:hover { text-decoration: none; filter: brightness(1.05); }
+
+section { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px 38px; margin: 0 0 26px; }
+section > h2 { display: flex; align-items: center; gap: 14px; font-size: 29px; line-height: 1.3; margin: 0 0 14px; color: var(--text); }
+section > h2 .num { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: var(--blue); font-size: 22px; }
+h3 { font-size: 22px; margin: 30px 0 8px; color: var(--text); }
+h3::before { content: ""; display: inline-block; width: 6px; height: 20px; background: var(--green2); border-radius: 3px; margin-right: 10px; vertical-align: -2px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 19.5px; color: var(--muted); }
+
+/* new in 2.0 */
+.new { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 4px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; background: var(--surface); }
+.card b { display: block; font-size: 17.5px; margin-bottom: 4px; }
+.card span { color: var(--muted); font-size: 15.5px; line-height: 1.6; display: block; }
+.card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; margin-bottom: 8px; }
+.c1 .ic { background: #E3F0FF; } .c2 .ic { background: #E2F7EA; } .c3 .ic { background: #FFF0E5; } .c4 .ic { background: #F0E9FF; }
+:root[data-theme="dark"] .card .ic { background: var(--soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .ic { background: var(--soft); } }
+
+/* steps */
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 10px 0 18px; }
+ol.steps > li { counter-increment: s; position: relative; padding: 2px 0 12px 52px; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 700; font-family: "Segoe UI", sans-serif; font-size: 16px; }
+ol.steps > li::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 2px; width: 2px; background: var(--line); }
+ol.steps > li:last-child::after { display: none; }
+ul { padding-left: 22px; margin: 6px 0 16px; }
+li { margin: 4px 0; }
+.btn { display: inline-block; padding: 0 9px; border-radius: 7px; font-size: .9em; line-height: 1.7; white-space: nowrap; border: 1px solid var(--border); background: var(--soft); color: var(--text); }
+.btn.ok { background: #16A34A; color: #fff; border-color: #16A34A; }
+.btn.main { background: #1565C0; color: #fff; border-color: #1565C0; }
+.btn.danger { background: #FDE8E8; color: #B91C1C; border-color: #F5B5B5; }
+.menu { font-weight: 700; color: var(--blue); }
+
+/* callouts */
+.note { border-radius: 12px; padding: 14px 18px 12px 54px; margin: 14px 0 18px; position: relative; background: #EAF3FF; border: 1px solid #C8DDF7; }
+.note::before { position: absolute; left: 16px; top: 13px; font-size: 22px; line-height: 1; }
+.note.tip { background: #E8F8EE; border-color: #BDE8CC; } .note.tip::before { content: "💡"; }
+.note.info::before { content: "ℹ️"; }
+.note.warn { background: #FFF4E8; border-color: #F6D3B0; } .note.warn::before { content: "⚠️"; }
+.note b:first-child { display: block; margin-bottom: 2px; }
+:root[data-theme="dark"] .note { background: var(--soft); border-color: var(--border); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .note { background: var(--soft); border-color: var(--border); } }
+
+/* figures */
+figure { margin: 18px 0 24px; }
+figure img { display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: zoom-in; background: #fff; margin: 0 auto; }
+figcaption { color: var(--muted); font-size: 15.5px; text-align: center; margin-top: 8px; }
+figcaption b { color: var(--text); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* tables */
+.tbl { overflow-x: auto; margin: 10px 0 20px; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 16.5px; line-height: 1.6; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+
+/* flow */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.lane { border-radius: 14px; padding: 16px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--soft), var(--surface)); }
+.lane h4 { margin: 0 0 8px; font-size: 18px; display: flex; gap: 8px; align-items: center; }
+.lane ol { margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6; }
+.lane .who { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.lane.s h4 { color: var(--green); } .lane.l h4 { color: var(--blue); } .lane.c h4 { color: var(--orange); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 18px; font-size: 15.5px; }
+.chain span { background: var(--soft); border: 1px solid var(--line); border-radius: 9px; padding: 3px 10px; }
+.chain i { font-style: normal; color: var(--muted); }
+
+details { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin: 10px 0; background: var(--surface); }
+details summary { cursor: pointer; padding: 12px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details summary::after { content: "+"; color: var(--blue); font: 700 22px/1 "Segoe UI", sans-serif; }
+details[open] summary::after { content: "–"; }
+details[open] { padding-bottom: 10px; }
+.checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.checklist .card ol { padding-left: 20px; margin: 4px 0 0; font-size: 16px; }
+.foot { text-align: center; color: var(--muted); font-size: 15px; padding: 20px 0 0; }
+
+.totop { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font-size: 22px; box-shadow: var(--shadow); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 25; }
+.totop.show { opacity: 1; pointer-events: auto; }
+.lightbox { position: fixed; inset: 0; background: rgba(5,12,26,.88); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; cursor: zoom-out; }
+.lightbox.show { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+
+@media (max-width: 1100px) { .hero .wrap { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .side { transform: translateX(-100%); }
+  body.nav-open .side { transform: none; }
+  body.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 29; }
+  .topbar { display: flex; }
+  main { margin-left: 0; padding: 0 16px 60px; }
+  .hero { margin: 0 -16px 22px; padding: 32px 16px 28px; }
+  .hero h1 { font-size: 32px; }
+  section { padding: 22px 18px; }
+  section > h2 { font-size: 24px; }
+  .two { grid-template-columns: 1fr; }
+  body { font-size: 17px; }
+}
+@media print {
+  .side, .topbar, .totop, .search { display: none !important; }
+  main { margin: 0; padding: 0; }
+  section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid-page; }
+  .hero { color: #000; background: none; }
+  .hero p { color: #333; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button type="button" id="openNav" aria-label="সূচি খুলুন">☰</button>
+  <b>SamityX Pro · ব্যবহার নির্দেশিকা</b>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<nav class="side" id="side" aria-label="সূচি">
+  <div class="brand">
+    <div class="logo">SX</div>
+    <div><b>SamityX Pro</b><small>ব্যবহার নির্দেশিকা · ভার্সন ২.০</small></div>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="খুঁজুন: ঋণ, মুনাফা, রসিদ…" autocomplete="off">
+  </div>
+  <div class="toc" id="toc">
+    <div class="grp">শুরু</div>
+    <a href="#new"><span class="n">★</span>২.০-তে নতুন কী</a>
+    <a href="#intro"><span class="n">১</span>পরিচিতি</a>
+    <a href="#flow"><span class="n">২</span>এক নজরে কাজের ধারা</a>
+    <a href="#start"><span class="n">৩</span>প্রথমবার চালু করা</a>
+    <a href="#screen"><span class="n">৪</span>স্ক্রিন চেনা</a>
+    <a href="#setup"><span class="n">৫</span>সেটআপ ও ব্যবহারকারী</a>
+    <div class="grp">প্রতিদিনের কাজ</div>
+    <a href="#member"><span class="n">৬</span>সদস্য ভর্তি ও খোঁজা</a>
+    <a href="#collect"><span class="n">৭</span>কিস্তি আদায় ও রসিদ</a>
+    <a href="#receipt" class="sub">রসিদ: প্রিন্ট, PDF, WhatsApp, imo</a>
+    <a href="#savings"><span class="n">৮</span>সঞ্চয়</a>
+    <a href="#profit" class="sub">সঞ্চয়ের মুনাফা কীভাবে পাবেন</a>
+    <a href="#loan"><span class="n">৯</span>ঋণ</a>
+    <a href="#loan-apply" class="sub">ধাপ ১: ঋণ আবেদন</a>
+    <a href="#loan-approve" class="sub">ধাপ ২: অনুমোদন ও বিতরণ</a>
+    <a href="#loan-collect" class="sub">ধাপ ৩: কিস্তি আদায়</a>
+    <a href="#loan-close" class="sub">ধাপ ৪: ঋণ শোধ করে বন্ধ</a>
+    <a href="#share"><span class="n">১০</span>শেয়ার</a>
+    <a href="#voucher"><span class="n">১১</span>ভাউচার ও হিসাব</a>
+    <div class="grp">রিপোর্ট ও বিশেষ কাজ</div>
+    <a href="#reports"><span class="n">১২</span>রিপোর্ট ও ড্যাশবোর্ড</a>
+    <a href="#types"><span class="n">১৩</span>সমিতির ধরন অনুযায়ী কাজ</a>
+    <a href="#society"><span class="n">১৪</span>কর্মচারী, কমিটি ও অনুমোদন</a>
+    <a href="#yearend"><span class="n">১৫</span>বছর শেষ ও লভ্যাংশ</a>
+    <a href="#backup"><span class="n">১৬</span>ব্যাকআপ ও নিরাপত্তা</a>
+    <a href="#license"><span class="n">১৭</span>লাইসেন্স</a>
+    <div class="grp">সহায়তা</div>
+    <a href="#routine"><span class="n">১৮</span>দৈনিক, মাসিক ও বার্ষিক কাজ</a>
+    <a href="#faq"><span class="n">১৯</span>সাধারণ প্রশ্ন ও সমাধান</a>
+    <a href="#words"><span class="n">২০</span>শব্দের অর্থ</a>
+    <a href="#support"><span class="n">২১</span>সাপোর্ট</a>
+  </div>
+  <div class="side-foot"><span>GeckoX Technology</span><button type="button" id="theme" title="রং বদলান">🌓 রং</button></div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill g">ভার্সন ২.০</span><span class="pill">বাংলা ও English</span><span class="pill">Microsoft Excel (Windows)</span>
+      <h1>SamityX Pro<br>ব্যবহার নির্দেশিকা</h1>
+      <p>সমবায় সমিতির সদস্য, সঞ্চয়, ঋণ, কিস্তি আদায়, শেয়ার ও হিসাবের সম্পূর্ণ সফটওয়্যার। প্রতিটি কাজ ছবি দেখে ধাপে ধাপে শিখুন: কোথায় চাপবেন, কী লিখবেন, শেষে কী পাবেন।</p>
+      <a class="cta" href="#flow">শুরু করুন →</a>
+    </div>
+    <img class="shot" src="img/02_home.png" alt="SamityX Pro হোম পেজ" onerror="this.style.display='none'">
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="new">
+  <h2><span class="num" style="background:var(--green)">★</span>২.০-তে নতুন কী</h2>
+  <p class="lead">পুরো সফটওয়্যার নতুন করে সাজানো হয়েছে, যাতে পড়াশোনা কম জানা মানুষও স্ক্রিন দেখেই বুঝতে পারেন কী করতে হবে। কাজগুলো আগের মতোই আছে।</p>
+  <div class="new">
+    <div class="card c1"><div class="ic">🧭</div><b>বাম পাশে মেনু</b><span>নীল মেনু থেকে বিভাগ বাছলে প্রতিটি কাজ একটি কার্ডে আসে, ধাপ নম্বরসহ।</span></div>
+    <div class="card c2"><div class="ic">🪟</div><b>বড় ও পরিষ্কার পপআপ</b><span>সব পপআপ প্রায় পুরো স্ক্রিনের মাপে; ১, ২, ৩ নম্বর দেওয়া ধাপ; সবুজ বোতাম = সংরক্ষণ।</span></div>
+    <div class="card c3"><div class="ic">📈</div><b>৬টি চার্ট</b><span>সঞ্চয় ও ঋণের বৃদ্ধি, সদস্য বৃদ্ধি, আদায়-খরচ, ঋণ বকেয়ার বয়স, গত ৭ দিন, আদায়ের ধরন।</span></div>
+    <div class="card c4"><div class="ic">💰</div><b>সঞ্চয়ের মুনাফা পরিষ্কার</b><span>সাধারণ ও বাধ্যতামূলক সঞ্চয়ে প্রতি মাসে মুনাফা নিজে থেকে যোগ হয়। দেখুন <a href="#profit">মুনাফা</a>।</span></div>
+    <div class="card c1"><div class="ic">✅</div><b>ঋণ শোধ করে বন্ধ</b><span>নতুন কার্ড: বাকি সব টাকা এক লাইনে, সংরক্ষণ করলেই ঋণ বন্ধ। দেখুন <a href="#loan-close">ধাপ ৪</a>।</span></div>
+    <div class="card c2"><div class="ic">📲</div><b>রসিদ WhatsApp / imo-তে</b><span>রসিদের পপআপ থেকেই প্রিন্ট, PDF, WhatsApp বা imo। দেখুন <a href="#receipt">রসিদ</a>।</span></div>
+    <div class="card c3"><div class="ic">🏷️</div><b>ঋণী না সঞ্চয়ী, এক নজরে</b><span>সদস্য খুঁজলেই নামের নিচে লেখা আসে কয়টি ঋণ চলছে, কয়টি সঞ্চয় হিসাব ও মোট কত।</span></div>
+    <div class="card c4"><div class="ic">🔤</div><b>পরিষ্কার বাংলা ফন্ট</b><span>বাংলায় SolaimanLipi, ইংরেজিতে Segoe UI। ফন্ট না থাকলে প্রথমবার নিজে থেকে ইনস্টল হয়।</span></div>
+  </div>
+</section>
+
+<section id="intro">
+  <h2><span class="num">১</span>পরিচিতি</h2>
+  <p>SamityX Pro একটি Excel-ভিত্তিক সফটওয়্যার। একটি সমবায় সমিতির সব কাজ এক জায়গায় হয়: সদস্য ভর্তি, সঞ্চয় জমা ও উত্তোলন, ঋণ দেওয়া ও কিস্তি আদায়, শেয়ার, খরচ, হিসাবের খাতা, রিপোর্ট আর বছর শেষের লভ্যাংশ।</p>
+  <p>হিসাববিজ্ঞান জানার দরকার নেই। প্রতিটি কাজ একটি সহজ পপআপে লিখলেই সফটওয়্যার নিজে থেকে রসিদ, ভাউচার, ক্যাশ বই ও রেওয়ামিল তৈরি করে।</p>
+  <div class="tbl"><table>
+    <tr><th>কারা ব্যবহার করবেন</th><td>সমিতির সম্পাদক, হিসাবরক্ষক, ম্যানেজার ও মাঠকর্মী</td></tr>
+    <tr><th>ভাষা</th><td>বাংলা ও ইংরেজি; উপরের ব্যবহারকারীর নামে চাপ দিয়ে এক ক্লিকে বদলানো যায়</td></tr>
+    <tr><th>সমিতির ধরন</th><td>আবাসিক / কলোনি সমিতি, ক্ষুদ্র ব্যবসায়ী সমিতি, ক্ষুদ্রঋণ / অংশীদারি সমিতি</td></tr>
+    <tr><th>নিরাপদ হিসাব</th><td>কোনো লেনদেন মুছে ফেলা যায় না; ভুল হলে বাতিল করলে উল্টো এন্ট্রি নিজে থেকে হয়</td></tr>
+  </table></div>
+  <h3>কী কী লাগবে</h3>
+  <ul>
+    <li>Windows কম্পিউটার এবং Microsoft Excel 2016 বা পরের ভার্সন / Microsoft 365 (ডেস্কটপ Excel; মোবাইল বা ব্রাউজারের Excel-এ চলবে না)।</li>
+    <li>স্ক্রিন কমপক্ষে 1366 × 768।</li>
+    <li>লাইসেন্স সক্রিয় করতে এবং মাঝে মাঝে যাচাই করতে ইন্টারনেট।</li>
+    <li>GeckoX Technology থেকে পাওয়া লাইসেন্স কী (GXT-SMT-…)।</li>
+  </ul>
+</section>
+
+<section id="flow">
+  <h2><span class="num">২</span>এক নজরে কাজের ধারা</h2>
+  <p>সব কাজের শুরু <b>সদস্য ভর্তি</b> দিয়ে। তারপর তিনটি পথ: সঞ্চয়, ঋণ আর আদায়। সমিতিতে যত টাকা আসে সব <span class="menu">কিস্তি আদায় ও রসিদ</span> দিয়ে, আর যত টাকা যায় সব ভাউচারে; হিসাবের খাতা নিজে থেকে তৈরি হয়।</p>
+  <div class="chain"><span>ফাইল খুলুন</span><i>→</i><span>পিন দিয়ে ঢুকুন</span><i>→</i><span>সেটিংস (একবার)</span><i>→</i><span>নতুন সদস্য</span><i>→</i><span>সঞ্চয় / ঋণ</span><i>→</i><span>কিস্তি আদায় ও রসিদ</span><i>→</i><span>রিপোর্ট</span><i>→</i><span>বছর শেষ</span></div>
+  <div class="flow">
+    <div class="lane s"><h4>💰 সঞ্চয়</h4><ol><li>সঞ্চয় হিসাব খুলুন (সাধারণ, বাধ্যতামূলক, DPS, FDR)</li><li>কিস্তি নিন: কিস্তি আদায় ও রসিদ</li><li>মুনাফা: প্রতি মাসে / FDR-এ নগদে / DPS-এ মেয়াদ শেষে</li><li>উত্তোলন বা ভাঙানো</li></ol><div class="who">সদস্য পান: জমা + মুনাফা</div></div>
+    <div class="lane l"><h4>🏦 ঋণ</h4><ol><li>ঋণ আবেদন + জামিনদার, যোগ্যতা যাচাই</li><li>অনুমোদন ও বিতরণ (কমিটি বন্ধ থাকলে আবেদনেই)</li><li>কিস্তি আদায়: আসল + সুদ</li><li>ঋণ শোধ করে বন্ধ</li></ol><div class="who">সমিতি পায়: আসল + সুদ</div></div>
+    <div class="lane c"><h4>🧾 আদায় ও হিসাব</h4><ol><li>একজন সদস্যের সব জমা একটি রসিদে</li><li>রসিদ প্রিন্ট / PDF / WhatsApp / imo</li><li>খরচ ও অন্যান্য টাকা: ভাউচার</li><li>ক্যাশ বই, রেওয়ামিল, ৪০টির বেশি রিপোর্ট</li></ol><div class="who">হিসাব নিজে থেকে মেলে</div></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2><span class="num">৩</span>প্রথমবার চালু করা</h2>
+  <ol class="steps">
+    <li><b>ফাইলটি একটি স্থায়ী ফোল্ডারে রাখুন</b>, যেমন <code>Documents\Samity</code>। ফাইলের পাশে <code>fonts</code> ও <code>Manual</code> ফোল্ডার থাকলে সেগুলোও একসাথে রাখুন। ব্যাকআপ এই ফাইলের পাশেই Backups ফোল্ডারে জমা হয়।</li>
+    <li><b>ম্যাক্রো চালু করুন।</b> ফাইল খুললে উপরে হলুদ বারে <span class="btn">Enable Content</span> চাপুন। প্রতিবার যেন চাপতে না হয়: File → Options → Trust Center → Trust Center Settings → Trusted Locations → Add new location, তারপর ফোল্ডারটি দিন।</li>
+    <li><b>বাংলা ফন্ট নিজে থেকে আসে।</b> প্রথমবার খুললে SolaimanLipi ফন্ট এই কম্পিউটারে ইনস্টল হয় (অ্যাডমিন অনুমতি লাগে না)। কোনো কারণে না হলে Windows-এর Nirmala UI দিয়ে বাংলা দেখায়।</li>
+    <li><b>লাইসেন্স সক্রিয় করুন।</b> বাম মেনুর <span class="menu">লাইসেন্স</span> থেকে লাইসেন্স কী লিখে <span class="btn main">সক্রিয় করুন</span> (ইন্টারনেট লাগবে)। দেখুন <a href="#license">লাইসেন্স</a>।</li>
+    <li><b>নিজের ৪ অঙ্কের পিন বানান।</b> নতুন ফাইলে কোনো ডিফল্ট পিন নেই। প্রথমবার নাম দিয়ে নিজের পিন দিন; যিনি প্রথম অ্যাকাউন্ট খোলেন তিনিই ফাইলের মালিক (অ্যাডমিন)। দেখানো রিকভারি কোড প্রিন্ট করে নিরাপদে রাখুন; পিন ভুলে গেলে শুধু এটি দিয়েই নতুন পিন দেওয়া যায়।</li>
+    <li><b>সমিতির তথ্য দিন।</b> <span class="menu">সেটিংস</span> থেকে সমিতির নাম, নিবন্ধন নম্বর, ঠিকানা ও সমিতির ধরন দিন। দেখুন <a href="#setup">সেটআপ</a>।</li>
+  </ol>
+  <figure><img src="img/01_pin.png" alt="পিন দিয়ে ঢোকা" style="max-width:520px"><figcaption><b>ছবি ৩.১</b> — প্রতিদিন নিজের নাম বেছে ৪ অঙ্কের পিন দিয়ে ঢুকুন</figcaption></figure>
+  <div class="note info"><b>লগইন মনে থাকে</b>একবার ঢুকলে এই কম্পিউটারে নির্দিষ্ট সময় (সাধারণত ২৪ ঘণ্টা) লগইন থাকে। অন্য কেউ কম্পিউটার ব্যবহার করলে উপরে নিজের নামে চাপ দিয়ে <b>লগআউট</b> করুন। কয়েকবার ভুল পিন দিলে অ্যাকাউন্ট কিছু সময়ের জন্য আটকে যায়।</div>
+</section>
+
+<section id="screen">
+  <h2><span class="num">৪</span>স্ক্রিন চেনা</h2>
+  <h3>হোম পেজ</h3>
+  <p>ফাইল খুললেই হোম পেজ আসে। বাম পাশে নীল <b>মেনু</b>, উপরে তারিখ, ব্যবহারকারী ও ভার্সন। তার নিচে <b>দ্রুত লিংক</b> (রোজকার কাজ), ১২টি <b>হিসাবের কার্ড</b>, ৬টি <b>চার্ট</b> আর আজকের <b>বকেয়া কিস্তির তালিকা</b>।</p>
+  <figure><img src="img/02_home.png" alt="হোম পেজ"><figcaption><b>ছবি ৪.১</b> — হোম পেজ: বাম পাশে মেনু, উপরে দ্রুত লিংক, নিচে হিসাবের কার্ড ও চার্ট</figcaption></figure>
+  <figure><img src="img/02b_home_full.png" alt="পুরো ড্যাশবোর্ড" onerror="this.parentNode.style.display='none'"><figcaption><b>ছবি ৪.২</b> — পুরো ড্যাশবোর্ড নিচ পর্যন্ত: ৬টি চার্ট ও আজকের বকেয়া কিস্তি</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>কার্ড</th><th>কী বোঝায়</th></tr>
+    <tr><td>সক্রিয় সদস্য</td><td>এখন কতজন সদস্য আছেন</td></tr>
+    <tr><td>শেয়ার মূলধন</td><td>সদস্যদের কেনা সব শেয়ারের মোট টাকা (অংশীদারি সমিতিতে: অংশীদারদের মূলধন)</td></tr>
+    <tr><td>মোট সঞ্চয়, ডিপিএস, এফডিআর</td><td>সদস্যদের জমা টাকা (হিসাবের সংখ্যা | টাকা)</td></tr>
+    <tr><td>ঋণ বকেয়া</td><td>সদস্যদের কাছে সমিতির এখন যত আসল পাওনা</td></tr>
+    <tr><td>ঝুঁকিপূর্ণ ঋণ ৩০+ দিন, খেলাপি ঋণ</td><td>যে ঋণের কিস্তি অনেক দিন বাকি</td></tr>
+    <tr><td>এ মাসে বিতরণ, মোট বিতরণ</td><td>কত টাকা ঋণ দেওয়া হয়েছে</td></tr>
+    <tr><td>এ মাসের আদায়, নিট মুনাফা</td><td>এ মাসে কত টাকা এসেছে, আয় থেকে খরচ বাদে কত লাভ</td></tr>
+    <tr><td>হাতে নগদ, ব্যাংক ও মোবাইল</td><td>ক্যাশ বাক্স আর ব্যাংক / বিকাশে এখন কত টাকা</td></tr>
+    <tr><td>অনুমোদনের অপেক্ষায়</td><td>কতগুলো কাজ অনুমোদনের জন্য অপেক্ষা করছে</td></tr>
+  </table></div>
+  <p>যেকোনো কার্ডে চাপলে সেই কাজের পপআপ বা রিপোর্ট খোলে। নগদ ও ব্যাংকের হিসাব না মিললে হোম পেজে লাল সতর্কবার্তা আসে।</p>
+  <h3>৬টি চার্ট</h3>
+  <div class="tbl"><table>
+    <tr><th>চার্ট</th><th>কী দেখায়</th></tr>
+    <tr><td>আদায় ও খরচ (১২ মাস)</td><td>প্রতি মাসে কত টাকা এলো আর কত খরচ হলো</td></tr>
+    <tr><td>ঋণ বকেয়ার বয়স</td><td>বকেয়া কত দিনের পুরোনো: সবুজ (চলতি) থেকে লাল (১৮০ দিনের বেশি)</td></tr>
+    <tr><td>সঞ্চয় ও ঋণের বৃদ্ধি (১২ মাস)</td><td>প্রতি মাসের শেষে মোট সঞ্চয় আর মোট ঋণ বকেয়া: ব্যবসা বাড়ছে কিনা</td></tr>
+    <tr><td>সদস্য বৃদ্ধি (১২ মাস)</td><td>প্রতি মাসের শেষে সক্রিয় সদস্য সংখ্যা</td></tr>
+    <tr><td>গত ৭ দিন: আদায় বনাম বিতরণ</td><td>প্রতিদিন কত আদায় হলো আর কত ঋণ দেওয়া হলো</td></tr>
+    <tr><td>এ মাসের আদায়ের ধরন</td><td>কিস্তির আসল, সুদ, সঞ্চয়, শেয়ার, ফি, বিল আলাদা ভাগে</td></tr>
+  </table></div>
+  <h3>বাম পাশের মেনু ও কাজের কার্ড</h3>
+  <p>মেনুর কোনো বিভাগে চাপলে পাশে একটি পপআপে সেই বিভাগের সব কাজ <b>কার্ড</b> আকারে আসে। প্রতিটি কার্ডে কাজের নাম ও এক লাইনে কী হয় লেখা; যেখানে কাজের ধাপ আছে সেখানে <b>ধাপ ১, ২, ৩</b> লেখা থাকে। আপনার ভূমিকায় যে কাজের অনুমতি নেই তা দেখায় না।</p>
+  <div class="two">
+    <figure><img src="img/03_menu_members.png" alt="সদস্য মেনু"><figcaption><b>ছবি ৪.৩</b> — সদস্য বিভাগের কার্ড</figcaption></figure>
+    <figure><img src="img/04_menu_savings.png" alt="সঞ্চয় মেনু"><figcaption><b>ছবি ৪.৪</b> — সঞ্চয় বিভাগের কার্ড</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure><img src="img/05_menu_loans.png" alt="ঋণ মেনু"><figcaption><b>ছবি ৪.৫</b> — ঋণ: ধাপ ১ থেকে ধাপ ৪</figcaption></figure>
+    <figure><img src="img/06_menu_collect.png" alt="আদায় মেনু"><figcaption><b>ছবি ৪.৬</b> — আদায় বিভাগের কার্ড</figcaption></figure>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>মেনু</th><th>ভেতরে যা আছে</th></tr>
+    <tr><td>হোম</td><td>হোম পেজ, দ্রুত লিংক</td></tr>
+    <tr><td>সদস্য</td><td>নতুন সদস্য, সদস্য খুঁজুন, নমিনি, পাসবই রেজিস্টার</td></tr>
+    <tr><td>সঞ্চয়</td><td>সঞ্চয় হিসাব ও জমা, শেয়ার হিসাব</td></tr>
+    <tr><td>ঋণ</td><td>ধাপ ১ ঋণ আবেদন, ধাপ ২ অনুমোদন ও বিতরণ, ধাপ ৪ ঋণ শোধ করে বন্ধ, ঋণ তালিকা, বীমা তহবিল সমন্বয় (সমিতি ঋণ না দিলে এই বিভাগ লুকানো থাকে)</td></tr>
+    <tr><td>আদায়</td><td>ধাপ ৩ কিস্তি আদায় ও রসিদ, রসিদ আবার প্রিন্ট, বকেয়া তালিকা, অনুমোদন, পূর্ণ ড্যাশবোর্ড</td></tr>
+    <tr><td>মাঠকর্ম</td><td>আদায় শিট, একসাথে আদায় এন্ট্রি, বকেয়া ফলো-আপ, পরিদর্শন, লক্ষ্যমাত্রা, মাঠকর্মী বদল</td></tr>
+    <tr><td>কলোনি / ব্যবসায়ী / অংশীদার</td><td>সমিতির ধরন অনুযায়ী একটি আসে (দেখুন <a href="#types">অংশ ১৩</a>)</td></tr>
+    <tr><td>হিসাব</td><td>ভাউচার, ক্যাশ বই, রেওয়ামিল</td></tr>
+    <tr><td>সমিতি</td><td>কর্মচারী তালিকা, বেতন, অগ্রিম, কমিটি, সভা ও সিদ্ধান্ত, বছর শেষ, মাস্টার তথ্য</td></tr>
+    <tr><td>রিপোর্ট, সেটিংস, লাইসেন্স</td><td>সকল রিপোর্ট; সেটিংস, ব্যবহারকারী, ব্যাকআপ, রিস্টোর; লাইসেন্স ও ব্যবহার নির্দেশিকা</td></tr>
+  </table></div>
+  <h3>পপআপ পড়ার নিয়ম</h3>
+  <p>প্রতিটি পপআপ একই নিয়মে সাজানো, তাই একটি শিখলেই সবগুলো বোঝা যায়:</p>
+  <ul>
+    <li>উপরের <b>নীল ব্যানারে</b> কাজের নাম আর এক লাইনে কী করতে হবে।</li>
+    <li>ভেতরে <b>সাদা কার্ড</b>, প্রতিটির মাথায় নম্বর: <b>১ সদস্য খুঁজুন</b>, <b>২ …</b>, <b>৩ …</b>। নম্বরের ক্রমে কাজ করুন।</li>
+    <li>বোতামের রং: <span class="btn ok">সবুজ</span> = সংরক্ষণ / শেষ করা, <span class="btn main">নীল</span> = খুঁজুন / পরের ধাপ, <span class="btn danger">হালকা লাল</span> = বাতিল / বন্ধ / অবলোপন।</li>
+    <li>নিচের হালকা পট্টিতে বড় বোতাম আর বার্তা: সবুজ লেখা = কাজ হয়েছে, লাল লেখা = কী ঠিক করতে হবে।</li>
+  </ul>
+</section>
+
+<section id="setup">
+  <h2><span class="num">৫</span>সমিতির সেটআপ ও ব্যবহারকারী</h2>
+  <p>বাম মেনুর <span class="menu">সেটিংস</span> খুলুন। তিনটি ট্যাব: <b>সমিতির তথ্য</b>, <b>নিয়মাবলি</b> ও <b>সিস্টেম</b>। বেশিরভাগ সেটিংস শুধু অ্যাডমিন বদলাতে পারেন।</p>
+  <figure><img src="img/18_settings.png" alt="সেটিংস"><figcaption><b>ছবি ৫.১</b> — সেটিংস → নিয়মাবলি: শেয়ারের দাম, ভর্তি ফি, ঋণের নিয়ম, কমিটি</figcaption></figure>
+  <h3>গুরুত্বপূর্ণ নিয়ম</h3>
+  <div class="tbl"><table>
+    <tr><th>সেটিং</th><th>মানে</th><th>সাধারণ মান</th></tr>
+    <tr><td>অর্থবছর শুরুর মাস</td><td>হিসাবের বছর কোন মাসে শুরু</td><td>জুলাই</td></tr>
+    <tr><td>প্রতি শেয়ারের মূল্য / ভর্তি ফি</td><td>একটি শেয়ারের দাম, নতুন সদস্যের ফি</td><td>১০০ টাকা</td></tr>
+    <tr><td>ন্যূনতম মাসিক সঞ্চয়</td><td>বাধ্যতামূলক সঞ্চয়ের মাসিক কিস্তি</td><td>২০০ টাকা</td></tr>
+    <tr><td>সাপ্তাহিক ছুটি</td><td>এই দিনে কিস্তির তারিখ পড়ে না</td><td>শুক্রবার</td></tr>
+    <tr><td>সমিতি সদস্যদের ঋণ দেয়</td><td>বন্ধ করলে ঋণের মেনু লুকিয়ে যায়</td><td>চালু</td></tr>
+    <tr><td>ঋণের জন্য ন্যূনতম সদস্যপদ / সঞ্চয়</td><td>কত মাস সদস্য থাকলে ও ঋণের কত % সঞ্চয় থাকলে ঋণ</td><td>৬ মাস, ২৫%</td></tr>
+    <tr><td><b>কমিটি, সভা ও সিদ্ধান্ত নং ব্যবহার করুন</b></td><td>চালু থাকলে ঋণ অনুমোদনে কমিটির সিদ্ধান্ত নং লাগে এবং ঋণ আবেদন আগে "অপেক্ষমাণ" থাকে। বন্ধ থাকলে কমিটির কিছু চাওয়া হয় না, আর ঋণ আবেদনে "এখনই অনুমোদন ও বিতরণ করুন" নিজে থেকে টিক থাকে।</td><td>বন্ধ</td></tr>
+    <tr><td>অনুমোদন ধাপ চালু</td><td>চালু থাকলে নতুন সদস্য, সঞ্চয় হিসাব ও উত্তোলন আগে অনুমোদন নিতে হয়</td><td>বন্ধ</td></tr>
+  </table></div>
+  <div class="note tip"><b>নিয়মে কাজ আটকালে</b>বার্তায় লেখা থাকে কোন নিয়মের কারণে। প্রয়োজনে অ্যাডমিন সেটিংস → নিয়মাবলি থেকে নিয়মটি বদলাতে বা ০ করতে পারেন।</div>
+  <h3>ব্যবহারকারী ও ভূমিকা</h3>
+  <p><span class="menu">সেটিংস</span> বিভাগের <b>ব্যবহারকারী</b> থেকে মাঠকর্মী, হিসাবরক্ষক বা অন্যদের জন্য আলাদা পিন তৈরি করুন। প্রত্যেকে নিজের নামে ঢুকলে কে কোন কাজ করেছেন তা অডিট লগে থাকে।</p>
+  <div class="tbl"><table>
+    <tr><th>ভূমিকা</th><th>যা করতে পারেন</th></tr>
+    <tr><td>অ্যাডমিন</td><td>সব কাজ, সেটিংস ও ব্যবহারকারী ব্যবস্থাপনাসহ</td></tr>
+    <tr><td>হিসাবরক্ষক (ম্যানেজার)</td><td>অ্যাডমিনের সংরক্ষিত কাজ ছাড়া সব, অনুমোদনসহ</td></tr>
+    <tr><td>আদায়কারী (মাঠকর্মী)</td><td>কিস্তি আদায় ও রসিদ, নিজের রিপোর্ট, বকেয়া ফলো-আপ</td></tr>
+    <tr><td>দর্শক</td><td>শুধু রিপোর্ট দেখা</td></tr>
+  </table></div>
+</section>
+
+<section id="member">
+  <h2><span class="num">৬</span>সদস্য ভর্তি ও খোঁজা</h2>
+  <div class="note info"><b>"নতুন সদস্য" মানে গ্রাহক</b>এখানে শুধু যাঁরা ঋণ নেবেন বা সঞ্চয় করবেন তাঁরা যোগ হন। অংশীদার/মালিক, কর্মচারী আর ব্যবস্থাপনা কমিটি (সভাপতি, সহসভাপতি, সম্পাদক, কোষাধ্যক্ষ) আলাদা জায়গায় রাখা হয়; গ্রাহক কমিটির পদে থাকেন না।</div>
+  <div class="chain"><span>নতুন সদস্য</span><i>→</i><span>তথ্য পূরণ</span><i>→</i><span>আজকের জমা (ভর্তি ফি, শেয়ার, সঞ্চয়)</span><i>→</i><span>সংরক্ষণ</span><i>→</i><span>মানি রসিদ</span></div>
+  <ol class="steps">
+    <li>হোম পেজের দ্রুত লিংক বা <span class="menu">সদস্য</span> মেনু থেকে <b>নতুন সদস্য</b> চাপুন।</li>
+    <li>প্রথম ট্যাবে তারকা (*) চিহ্নিত ঘর অবশ্যই পূরণ করুন: নাম, পিতা / স্বামীর নাম, মোবাইল (01 দিয়ে শুরু), ভর্তির তারিখ ও নমিনির নাম। সদস্য নম্বর নিজে থেকে বসে।</li>
+    <li>ঠিকানা, পেশা ও মাঠকর্মী দিন। মাঠকর্মী বা ফ্ল্যাট / দোকানের নাম তালিকায় না থাকলে সরাসরি টাইপ করুন; সংরক্ষণের সময় তালিকায় যোগ হয়ে যাবে। চাইলে <span class="btn">ছবি</span> দিয়ে সদস্যের ছবি যোগ করুন।</li>
+    <li>নিচের <b>আজ যা জমা নিলেন</b> অংশে ভর্তি ফি, শেয়ারের সংখ্যা আর প্রথম সঞ্চয় লিখুন। কিছু না নিলে খালি রাখুন।</li>
+    <li>ডানের <span class="btn ok">সংরক্ষণ</span> চাপুন। আজকের জমা থাকলে রসিদ তৈরি হয় এবং <a href="#receipt">রসিদের পপআপ</a> আসে।</li>
+  </ol>
+  <figure><img src="img/07_member.png" alt="নতুন সদস্য"><figcaption><b>ছবি ৬.১</b> — নতুন সদস্য: জরুরি সব তথ্য প্রথম ট্যাবে, ডানে বড় বোতাম</figcaption></figure>
+  <h3>ডানের বোতামগুলো</h3>
+  <div class="tbl"><table>
+    <tr><th>বোতাম</th><th>কাজ</th></tr>
+    <tr><td><span class="btn">নতুন</span></td><td>খালি ফর্মে আরেকজন সদস্য</td></tr>
+    <tr><td><span class="btn ok">সংরক্ষণ</span></td><td>তথ্য সংরক্ষণ (ও আজকের জমার রসিদ)</td></tr>
+    <tr><td><span class="btn">কিস্তি আদায় ও রসিদ</span></td><td>এই সদস্যের আদায়ের পপআপ সরাসরি খোলে</td></tr>
+    <tr><td><span class="btn">সদস্যের হিসাব বিবরণী</span></td><td>সদস্যের সব লেনদেন এক রিপোর্টে</td></tr>
+    <tr><td><span class="btn danger">সদস্যপদ বাতিল ও নিষ্পত্তি</span></td><td>পদত্যাগ, বহিষ্কার বা মৃত্যুতে শেয়ার, সঞ্চয় ও লভ্যাংশ ফেরত থেকে ঋণ ও বিল বাদ দিয়ে চূড়ান্ত নিষ্পত্তি; মৃত সদস্যের টাকা নমিনি পান</td></tr>
+  </table></div>
+  <h3>সদস্য খোঁজা: ঋণী না সঞ্চয়ী, এক নজরে</h3>
+  <p>সব পপআপে সদস্য খুঁজতে নম্বর, নাম বা মোবাইল লিখে <span class="btn main">খুঁজুন</span> চাপুন। নামে কয়েকজন মিলে গেলে একটি তালিকা আসে, প্রত্যেকের পাশে চিহ্ন থাকে: <b>[ঋণ]</b> মানে চলমান ঋণ আছে, <b>[সঞ্চয়]</b> মানে সঞ্চয় হিসাব আছে। তালিকা থেকে সদস্য নম্বরটি লিখে আবার খুঁজুন।</p>
+  <figure><img src="img/23_member_search.png" alt="সদস্য খোঁজার তালিকা" style="max-width:560px" onerror="this.parentNode.style.display='none'"><figcaption><b>ছবি ৬.২</b> — একই নামের কয়েকজন: পাশে [ঋণ] / [সঞ্চয়] চিহ্ন</figcaption></figure>
+</section>
+
+<section id="collect">
+  <h2><span class="num">৭</span>কিস্তি আদায় ও রসিদ</h2>
+  <p>সমিতিতে যত টাকা আসে, সব এই একটি পপআপে নেওয়া হয়: ঋণের কিস্তি, সঞ্চয় জমা, শেয়ার কেনা, ভর্তি ফি, বিল ও অন্যান্য আয়। একজন সদস্যের সব জমা একটি রসিদে।</p>
+  <ol class="steps">
+    <li><b>১ সদস্য খুঁজুন:</b> নম্বর, নাম বা মোবাইল লিখে <span class="btn main">খুঁজুন</span>। নামের নিচে নীল লেখায় দেখায় সদস্য কী কী নিয়েছেন, যেমন "ঋণ চলছে: ১টি (আসল বাকি ৳৮,০০০) | সঞ্চয়: ২টি হিসাব (মোট জমা ৳১২,৫০০)"। তাই বোঝা যায় টাকাটা ঋণের কিস্তি না সঞ্চয়ের।</li>
+    <li><b>২ কী কী নেবেন:</b> সদস্যের আজকের পাওনা নিজে থেকে তালিকায় আসে: ঋণের কিস্তি, সঞ্চয়ের কিস্তি, বিল। প্রতিটি লাইনে লেখা থাকে কোন হিসাব বা কোন ঋণ।</li>
+    <li>কোনো লাইনের টাকা বদলাতে লাইনে চাপুন, নিচে টাকা বদলে <span class="btn main">পরিবর্তন</span> চাপুন। বাদ দিতে বেছে <span class="btn danger">সরান</span>।</li>
+    <li>নতুন কিছু যোগ করতে <b>জমার ধরন</b> (ঋণ, সঞ্চয়, শেয়ার, ফি, বিল, অন্যান্য) বেছে <b>হিসাব / ঋণ / বিল</b> বাছুন; পাওনা টাকা নিজে বসে, দরকারে বদলে <span class="btn main">যোগ করুন</span>।</li>
+    <li><b>৩ টাকা নেওয়ার তথ্য:</b> তারিখ, পরিশোধের মাধ্যম (নগদ, ব্যাংক, বিকাশ, নগদ, রকেট) ও নগদ / ব্যাংক হিসাব। মোবাইল ব্যাংকিং হলে ট্রানজেকশন আইডি লিখুন।</li>
+    <li>নিচে মোট টাকা ও কথায় টাকার পরিমাণ দেখে <span class="btn ok">জমা নিন ও রসিদ দিন</span> চাপুন। রসিদ তৈরি হয় এবং রসিদের পপআপ আসে।</li>
+  </ol>
+  <figure><img src="img/13_collect.png" alt="কিস্তি আদায় ও রসিদ"><figcaption><b>ছবি ৭.১</b> — কিস্তি আদায়: নামের নিচে ঋণ ও সঞ্চয়ের অবস্থা, মাঝে আজকের পাওনার তালিকা</figcaption></figure>
+  <div class="note tip"><b>ঐচ্ছিক সঞ্চয় না থাকলে</b>জমার ধরন "সঞ্চয়" বাছলে তালিকায় "নতুন ঐচ্ছিক সঞ্চয়" আসে। সেটি বেছে টাকা দিলে রসিদের সাথেই নতুন সাধারণ সঞ্চয় হিসাব খুলে যায়।</div>
+  <div class="note warn"><b>ভুল রসিদ</b>রসিদ মুছে ফেলা যায় না। ভুল হলে রসিদটি বাতিল (Void) করুন; সফটওয়্যার উল্টো এন্ট্রি দিয়ে হিসাব ও কিস্তির অবস্থা আগের মতো করে দেয়।</div>
+
+  <h3 id="receipt">রসিদের পপআপ: প্রিন্ট, PDF, WhatsApp, imo</h3>
+  <p>রসিদ তৈরি হলে পেছনে রসিদটি দেখা যায় আর সামনে একটি পপআপ আসে। পেজে আলাদা কোনো মেনু নেই; সব কাজ এই পপআপ থেকেই:</p>
+  <figure><img src="img/15_receipt_popup.png" alt="রসিদের পপআপ"><figcaption><b>ছবি ৭.২</b> — রসিদ তৈরি হয়েছে: প্রিন্ট, PDF, WhatsApp, imo, পেছনে ও হোম</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>বোতাম</th><th>কী হয়</th></tr>
+    <tr><td><span class="btn main">প্রিন্ট করুন</span></td><td>প্রিন্টার বাছাইয়ের জানালা আসে, কপি সংখ্যা দিয়ে প্রিন্ট</td></tr>
+    <tr><td><span class="btn main">PDF সেভ করুন</span></td><td>রসিদ PDF হয়ে ফাইলের পাশের <code>PDF</code> ফোল্ডারে জমা হয়, ফোল্ডারটি খুলে দেখায়</td></tr>
+    <tr><td><span class="btn ok">WhatsApp-এ পাঠান</span></td><td>সদস্যের মোবাইল নম্বরে WhatsApp খোলে, সাথে রসিদের লেখা। রসিদের PDF কপি করা থাকে: চ্যাটে <b>Ctrl+V</b> চাপুন, তারপর Send</td></tr>
+    <tr><td><span class="btn main">imo-তে পাঠান</span></td><td>imo খোলে, রসিদের PDF কপি করা থাকে: সদস্যের চ্যাট খুলে <b>Ctrl+V</b>, তারপর Send</td></tr>
+    <tr><td><span class="btn">পেছনে</span> / <span class="btn">হোম</span></td><td>আগের পেজে বা হোম পেজে ফেরা</td></tr>
+  </table></div>
+  <div class="note info"><b>মোবাইল নম্বর</b>পপআপে সদস্যের মোবাইল নম্বর আগে থেকে বসানো থাকে; দরকারে বদলান। কম্পিউটারে WhatsApp অ্যাপ না থাকলে ব্রাউজারে WhatsApp Web খোলে। imo না থাকলে PDF-এর ফোল্ডার খুলে দেওয়া হয়। পুরোনো রসিদ আবার দিতে <span class="menu">আদায় → রসিদ আবার প্রিন্ট</span>।</div>
+
+  <h3>মাঠ থেকে একসাথে আদায়</h3>
+  <div class="chain"><span>আদায় শিট (প্রিন্ট)</span><i>→</i><span>মাঠে টাকা তোলা</span><i>→</i><span>একসাথে আদায় এন্ট্রি</span><i>→</i><span>হলুদ ঘরে টাকা</span><i>→</i><span>আদায় পোস্ট করুন</span><i>→</i><span>প্রত্যেকের রসিদ</span></div>
+  <ul>
+    <li><span class="menu">মাঠকর্ম → আদায় শিট</span>: মাঠকর্মী বা এলাকা বেছে প্রিন্ট করুন; প্রত্যেক সদস্যের পাওনা কিস্তি ও সঞ্চয় লেখা থাকে।</li>
+    <li>ফিরে <b>একসাথে আদায় এন্ট্রি</b> খুলে তারিখ, মাঠকর্মী ও এলাকা বেছে দেখান। হলুদ ঘরে প্রত্যেকে কত দিয়েছেন লিখুন।</li>
+    <li>সবুজ <span class="btn ok">আদায় পোস্ট করুন</span> চাপলে প্রত্যেক সদস্যের আলাদা রসিদ তৈরি হয়।</li>
+  </ul>
+</section>
+
+<section id="savings">
+  <h2><span class="num" style="background:var(--green)">৮</span>সঞ্চয়</h2>
+  <p>সদস্য নিয়মিত টাকা জমান এবং জমা টাকার উপর <b>মুনাফা</b> পান। চার ধরনের সঞ্চয় আছে:</p>
+  <div class="tbl"><table>
+    <tr><th>সঞ্চয়ের ধরন</th><th>কীভাবে চলে</th><th>তোলা যায় কি</th></tr>
+    <tr><td>বাধ্যতামূলক সঞ্চয়</td><td>প্রত্যেক সদস্যের একটি; প্রতি মাসে ন্যূনতম কিস্তি</td><td>সদস্য থাকা অবস্থায় না; সদস্যপদ ছাড়লে নিষ্পত্তিতে ফেরত</td></tr>
+    <tr><td>সাধারণ (ঐচ্ছিক) সঞ্চয়</td><td>ইচ্ছামতো জমা</td><td>হ্যাঁ, যেকোনো সময়</td></tr>
+    <tr><td>ডিপিএস</td><td>প্রতি মাসে নির্দিষ্ট কিস্তি, নির্দিষ্ট মেয়াদ (যেমন ১২ মাস)</td><td>মেয়াদ শেষে মুনাফাসহ; আগে ভাঙালে নিয়ম অনুযায়ী</td></tr>
+    <tr><td>এফডিআর</td><td>একবারে মোটা টাকা, মেয়াদ ৩ মাস থেকে ১০ বছর</td><td>মুনাফা মাসে / ৩ মাসে / মেয়াদ শেষে; আসল মেয়াদ শেষে</td></tr>
+  </table></div>
+  <h3>সঞ্চয়ের পপআপ</h3>
+  <figure><img src="img/08_savings.png" alt="সঞ্চয়ের পপআপ"><figcaption><b>ছবি ৮.১</b> — বাম পাশে সদস্যের সব হিসাব ও মোট সঞ্চয়, নিচে বাছা হিসাবের মুনাফার তথ্য; ডানে নতুন হিসাব ও উত্তোলন</figcaption></figure>
+  <ul>
+    <li><b>১ সদস্য খুঁজে হিসাব বাছুন:</b> তালিকায় সদস্যের সব সঞ্চয় হিসাব: নম্বর, ধরন, কিস্তি, জমা আছে ও অবস্থা; তালিকার নিচে সব হিসাবের মোট।</li>
+    <li>তালিকার নিচে সবুজ লেখায় <b>এই সদস্যের মোট সঞ্চয়</b>: সবগুলো হিসাবের যোগফল, প্রিন্ট না করেই।</li>
+    <li>কোনো হিসাব বাছলে নিচের বড় বাক্সে সেই হিসাবের তথ্য আর <b>মুনাফা কীভাবে পাবেন</b> লেখা আসে।</li>
+  </ul>
+  <h3>নতুন সঞ্চয় হিসাব খোলা</h3>
+  <ol class="steps">
+    <li>সদস্য খুঁজুন। ডানের <b>২ নতুন সঞ্চয় হিসাব খুলুন</b> অংশে সঞ্চয়ের ধরন বাছুন।</li>
+    <li>মাসিক কিস্তি লিখুন (এফডিআর হলে এই ঘরের নাম হয় "আসল টাকা")।</li>
+    <li>ডিপিএস / এফডিআর হলে মেয়াদ বাছুন আর মুনাফার হার দিন; এফডিআর-এ মুনাফা কবে দেবেন (মাসিক, ত্রৈমাসিক বা মেয়াদ শেষে) বাছুন। লিখতে লিখতেই বাম পাশের বাক্সে হিসাব দেখায়: কত মুনাফা আসবে, মেয়াদ শেষে মোট কত পাবেন।</li>
+    <li>"এখনই প্রথম জমা নিন (রসিদসহ)" টিক থাকলে হিসাব খোলার সাথে প্রথম কিস্তির রসিদ হয়।</li>
+    <li><span class="btn ok">হিসাব খুলুন</span> চাপুন।</li>
+  </ol>
+  <figure><img src="img/09_savings_open.png" alt="নতুন এফডিআর"><figcaption><b>ছবি ৮.২</b> — নতুন এফডিআর: মুনাফার হিসাব সাথে সাথে দেখায়</figcaption></figure>
+  <div class="note info"><b>"কিস্তি" আর "জমা আছে" আলাদা</b>কিস্তি হলো প্রতিবার কত টাকা জমা দেওয়ার কথা; জমা আছে (স্থিতি) হলো এ পর্যন্ত আসলে কত জমা হয়েছে। প্রথম জমা না নিলে নতুন হিসাবের স্থিতি ০ থাকে।</div>
+
+  <h3 id="profit">সঞ্চয়ের মুনাফা কীভাবে পাবেন</h3>
+  <div class="tbl"><table>
+    <tr><th>সঞ্চয়</th><th>মুনাফা কখন ও কীভাবে</th><th>সদস্য কীভাবে নেবেন</th></tr>
+    <tr><td><b>সাধারণ ও বাধ্যতামূলক সঞ্চয়</b></td><td>প্রতি মাসের শেষে হিসাবের হার অনুযায়ী মুনাফা <b>নিজে থেকে ব্যালেন্সে যোগ হয়</b>। নতুন মাসে প্রথমবার ফাইল খুললে আগের মাসেরটা যোগ হয়; চাইলে <span class="btn">এ মাসের মুনাফা যোগ করুন</span> বোতাম দিয়েও। প্রতি মাসে একবারই যোগ হয়।</td><td>অন্য টাকার মতোই <span class="btn ok">উত্তোলন করুন</span> (বাধ্যতামূলক সঞ্চয় নিষ্পত্তির সময়)</td></tr>
+    <tr><td><b>এফডিআর</b></td><td>বাছা সময় অনুযায়ী (মাসিক / ত্রৈমাসিক / মেয়াদ শেষে) মুনাফা জমা হয়</td><td>হিসাব বেছে <span class="btn ok">মুনাফা উত্তোলন (নগদ)</span>; মেয়াদ শেষে আসল <span class="btn danger">ভাঙানো / মেয়াদপূর্তি</span></td></tr>
+    <tr><td><b>ডিপিএস</b></td><td>মেয়াদ শেষে একসাথে (মাসিক মুনাফা বাছলে প্রতি মাসে)</td><td>মেয়াদ শেষে <span class="btn danger">ভাঙানো / মেয়াদপূর্তি</span>: জমা + মুনাফা</td></tr>
+  </table></div>
+  <div class="note tip"><b>সদস্যকে বলার সহজ কথা</b>"আপনার সাধারণ সঞ্চয়ে প্রতি মাসে মুনাফা নিজে থেকে জমা হয়, যখন খুশি তুলতে পারবেন। এফডিআর-এর মুনাফা নগদে নেবেন, ডিপিএস-এর মুনাফা মেয়াদ শেষে।" হিসাব বাছলে পপআপেই এ পর্যন্ত কত মুনাফা যোগ হয়েছে লেখা থাকে।</div>
+  <h3>উত্তোলন, হিসাব বন্ধ ও ভাঙানো</h3>
+  <ul>
+    <li><b>উত্তোলন:</b> হিসাব বাছুন → টাকা, নগদ / ব্যাংক হিসাব ও তারিখ → <span class="btn ok">উত্তোলন করুন</span>। ঋণের জামানত হিসেবে আটকে থাকা টাকা তোলা যায় না।</li>
+    <li><b>ভাঙানো / মেয়াদপূর্তি:</b> ডিপিএস বা এফডিআর বাছুন; স্থিতি + মুনাফা − ফি = কত পাবেন দেখিয়ে নিশ্চিত হতে বলে।</li>
+    <li><b>হিসাব বন্ধ:</b> স্থিতি শূন্য হলে <span class="btn danger">হিসাব বন্ধ</span>।</li>
+  </ul>
+</section>
+
+<section id="loan">
+  <h2><span class="num">৯</span>ঋণ</h2>
+  <p>সমিতি সদস্যকে টাকা ধার দেয়, সদস্য কিস্তিতে <b>আসল + সুদ</b> শোধ করেন। পুরো কাজ চারটি ধাপে, মেনুর ঋণ বিভাগে কার্ডগুলো এই ক্রমেই সাজানো।</p>
+  <div class="chain"><span>ধাপ ১ ঋণ আবেদন</span><i>→</i><span>ধাপ ২ অনুমোদন ও বিতরণ</span><i>→</i><span>ধাপ ৩ কিস্তি আদায়</span><i>→</i><span>ধাপ ৪ ঋণ শোধ করে বন্ধ</span></div>
+
+  <h3 id="loan-apply">ধাপ ১: ঋণ আবেদন</h3>
+  <ol class="steps">
+    <li><span class="menu">ঋণ → ঋণ আবেদন</span> খুলে <b>১ সদস্য খুঁজুন</b>।</li>
+    <li><b>২ ঋণের তথ্য:</b> ঋণের ধরন, টাকা, কিস্তি সংখ্যা, আবেদনের তারিখ ও উদ্দেশ্য। দরকারে কিস্তির ধরন (দৈনিক / সাপ্তাহিক / মাসিক), হারের ভিত্তি, প্রতি কিস্তির সঞ্চয় ও আদায়ের দিন।</li>
+    <li>ডান পাশে <b>জামিনদার ১</b> ট্যাবে জামিনদারের তথ্য: সমিতির সদস্য হলে সদস্য নং, না হলে নাম, মোবাইল ও ঠিকানা। দরকারে জামিনদার ২ ও রেফারেন্স।</li>
+    <li><span class="btn main">যোগ্যতা যাচাই</span> চাপুন। একটি বার্তায় পুরো হিসাব আসে: সদস্য যোগ্য কিনা, প্রতি কিস্তিতে আসল + সুদ, মোট সুদ, মোট ফেরত ও কতজন জামিনদার লাগবে। নিচের লাইনে ছোট করে প্রতি কিস্তি ও মোট ফেরত লেখা থাকে।</li>
+    <li><span class="btn ok">আবেদন সংরক্ষণ</span> চাপুন। ঋণ নম্বর (যেমন LN-00006) তৈরি হয়।</li>
+  </ol>
+  <div class="two">
+    <figure><img src="img/10_loan_apply.png" alt="ঋণ আবেদন"><figcaption><b>ছবি ৯.১</b> — ঋণ আবেদন: বামে ঋণের তথ্য, ডানে জামিনদার, নিচে "এখনই অনুমোদন ও বিতরণ"</figcaption></figure>
+    <figure><img src="img/11_loan_check.png" alt="যোগ্যতা যাচাই"><figcaption><b>ছবি ৯.২</b> — যোগ্যতা যাচাই ও কিস্তির হিসাব পুরোটা একটি বার্তায়</figcaption></figure>
+  </div>
+  <div class="note info"><b>"এখনই অনুমোদন ও বিতরণ করুন" কখন টিক থাকে</b>সেটিংসে <b>কমিটি বন্ধ</b> থাকলে এটি নিজে থেকে টিক থাকে: আবেদন সংরক্ষণ করলেই ঋণ অনুমোদন হয়ে নগদে বিতরণ হয়, কোনো কিছু অপেক্ষায় থাকে না। <b>কমিটি চালু</b> থাকলে টিক খালি থাকে: আবেদন অপেক্ষায় থাকে, কমিটির সিদ্ধান্তের পর ধাপ ২ থেকে অনুমোদন। কমিটি চালু অবস্থায় এখনই দিতে চাইলে টিক দিয়ে সিদ্ধান্ত নং লিখুন।</div>
+
+  <h3 id="loan-approve">ধাপ ২: অনুমোদন ও বিতরণ</h3>
+  <ol class="steps">
+    <li><span class="menu">ঋণ → ঋণ অনুমোদন ও বিতরণ</span> খুলুন। <b>১ তালিকা থেকে ঋণ বাছুন</b>; উপরের ফিল্টারে "আবেদিত" ঋণগুলো আসে। বাছলে নিচে হার, কিস্তি, জামিনদার ও প্রসেসিং ফি দেখায়।</li>
+    <li><b>২ অনুমোদন দিন:</b> অনুমোদিত টাকা ও তারিখ (কমিটি চালু থাকলে সিদ্ধান্ত নং) দিয়ে <span class="btn ok">অনুমোদন</span>। না দিলে <span class="btn danger">নামঞ্জুর</span>।</li>
+    <li><b>৩ টাকা বিতরণ করুন:</b> বিতরণের তারিখ, প্রথম কিস্তির তারিখ ও নগদ / ব্যাংক হিসাব দিয়ে <span class="btn ok">বিতরণ করুন</span>। ভাউচার ও কিস্তির তালিকা নিজে থেকে হয় এবং ঋণ কার্ড খোলে।</li>
+  </ol>
+  <figure><img src="img/12_loan_disburse.png" alt="অনুমোদন ও বিতরণ"><figcaption><b>ছবি ৯.৩</b> — অনুমোদন ও বিতরণ: তিনটি কার্ডে অনুমোদন, বিতরণ আর দরকার হলে পুনঃতফসিল / অবলোপন</figcaption></figure>
+  <div class="note tip"><b>প্রসেসিং ফি</b>ঋণের ধরনে প্রসেসিং ফি থাকলে এবং আগে আদায় না করা থাকলে বিতরণের সময় ঋণের টাকা থেকে কেটে রাখা হয়।</div>
+
+  <h3 id="loan-collect">ধাপ ৩: কিস্তি আদায়</h3>
+  <p>প্রতিটি কিস্তি নেওয়া হয় <a href="#collect">কিস্তি আদায় ও রসিদ</a> থেকে। সদস্য খুঁজলে পাওনা কিস্তির লাইন ("ঋণের কিস্তি LN-…") নিজে থেকে আসে। সদস্য কম বা বেশি দিলে টাকা বদলান। জমা টাকা নিজে থেকে ভাগ হয়: আগে জরিমানা (থাকলে), তারপর সুদ ও আসল, পুরোনো কিস্তি আগে; বাড়তি থাকলে পরের কিস্তির অগ্রিম।</p>
+
+  <h3 id="loan-close">ধাপ ৪: ঋণ শোধ করে বন্ধ</h3>
+  <p>সব কিস্তি শোধ হলে ঋণ <b>নিজে থেকেই বন্ধ</b> (পরিশোধিত) হয়। সদস্য বাকি সব টাকা একবারে দিয়ে আগেই ঋণ শেষ করতে চাইলে:</p>
+  <ol class="steps">
+    <li><span class="menu">ঋণ → ঋণ শোধ করে বন্ধ</span> খুলুন (অথবা কিস্তি আদায়ের পপআপে <span class="btn main">পুরো ঋণ শোধ</span> বোতাম)।</li>
+    <li>সদস্য খুঁজুন। ঋণের <b>বাকি সব টাকা</b> (বাকি আসল + সুদ + জরিমানা, থাকলে) এক লাইনে আসে, আর নিচে লেখা থাকে "ঋণ LN-… পুরো শোধ করতে আজ লাগবে ৳…"।</li>
+    <li>সদস্যের একাধিক ঋণ থাকলে "হিসাব / ঋণ / বিল" থেকে ঋণটি বেছে আবার <span class="btn main">পুরো ঋণ শোধ</span> চাপুন।</li>
+    <li><span class="btn ok">জমা নিন ও রসিদ দিন</span> চাপুন। ঋণটি বন্ধ হয়ে যায়, জামানতে আটকে থাকা সঞ্চয় ছাড়া পায়, আর রসিদের পপআপে লেখা থাকে "ঋণ LN-… পুরো শোধ হয়ে বন্ধ হয়েছে"।</li>
+  </ol>
+  <figure><img src="img/14_loan_close.png" alt="ঋণ শোধ করে বন্ধ"><figcaption><b>ছবি ৯.৪</b> — ঋণ শোধ করে বন্ধ: বাকি সব টাকা এক লাইনে</figcaption></figure>
+  <div class="note warn"><b>ভুল করে বন্ধ হলে</b>রসিদটি বাতিল (Void) করুন; ঋণ আবার চলমান হয়ে যায় এবং কিস্তির হিসাব আগের মতো ফেরে।</div>
+  <h3>অন্যান্য ঋণের কাজ</h3>
+  <ul>
+    <li><b>পুনঃতফসিল:</b> অনুমোদন ও বিতরণ পপআপে চলমান ঋণ বেছে নতুন কিস্তি সংখ্যা, হার ও প্রথম কিস্তির তারিখ দিয়ে।</li>
+    <li><b>অবলোপন:</b> আদায় অযোগ্য ঋণ সাধারণ সভা / কমিটির সিদ্ধান্তে।</li>
+    <li><b>রিপোর্ট:</b> ঋণ রেজিস্টার, ঋণ কার্ড, ঋণ চুক্তিপত্র, জামিনদার রেজিস্টার, কিস্তি বকেয়া তালিকা, বকেয়ার বয়সভিত্তিক বিশ্লেষণ।</li>
+  </ul>
+</section>
+
+<section id="share">
+  <h2><span class="num">১০</span>শেয়ার</h2>
+  <ul>
+    <li><b>শেয়ার কেনা:</b> টাকা নিন <a href="#collect">কিস্তি আদায় ও রসিদ</a> থেকে, জমার ধরন "শেয়ার" ও সংখ্যা দিয়ে। দাম সেটিংসের "প্রতি শেয়ারের মূল্য" অনুযায়ী বসে।</li>
+    <li><b>হস্তান্তর:</b> <span class="menu">সঞ্চয় → শেয়ার হিসাব</span>-এ এক সদস্যের শেয়ার অন্য সক্রিয় সদস্যের নামে।</li>
+    <li><b>ফেরত:</b> একই পপআপে ফেরত দিন। সদস্য বিদায়ের সময় নিষ্পত্তি নিজেই শেয়ার ফেরত হিসাব করে।</li>
+    <li><b>লভ্যাংশ:</b> বছর শেষে শেয়ার অনুযায়ী (দেখুন <a href="#yearend">বছর শেষ</a>)।</li>
+  </ul>
+  <figure><img src="img/20_share.png" alt="শেয়ার"><figcaption><b>ছবি ১০.১</b> — শেয়ার হিসাব: হস্তান্তর ও ফেরত</figcaption></figure>
+</section>
+
+<section id="voucher">
+  <h2><span class="num">১১</span>ভাউচার ও হিসাব</h2>
+  <p>সমিতির প্রতিটি টাকার আসা-যাওয়া একটি ভাউচার, যেখানে ডেবিট ও ক্রেডিট সমান থাকে। রসিদ, ঋণ বিতরণ, সঞ্চয় উত্তোলন, বিল, বেতন ও বছর শেষের ভাউচার নিজে থেকে হয়। হাতে ভাউচার লাগে শুধু অফিস খরচ, ব্যাংকে জমা ইত্যাদির জন্য।</p>
+  <div class="tbl"><table>
+    <tr><th>ধরন</th><th>কখন</th><th>উদাহরণ</th></tr>
+    <tr><td>প্রদান</td><td>টাকা বাইরে গেলে</td><td>বিদ্যুৎ বিল, ভাড়া, অফিস খরচ</td></tr>
+    <tr><td>প্রাপ্তি</td><td>সদস্যের বাইরে থেকে টাকা এলে</td><td>ব্যাংকের মুনাফা, অন্যান্য আয়</td></tr>
+    <tr><td>জার্নাল</td><td>টাকা হাতবদল ছাড়া সমন্বয়</td><td>বছর শেষের সমন্বয়</td></tr>
+    <tr><td>কন্ট্রা</td><td>নিজেদের নগদ ও ব্যাংকের মধ্যে</td><td>ক্যাশ থেকে ব্যাংকে জমা</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li><span class="menu">হিসাব → ভাউচার</span>। ধরন "প্রদান", বিবরণে যেমন "অফিসের বিদ্যুৎ বিল"।</li>
+    <li>খরচের খাত (যেমন 5102 ইউটিলিটি) ডেবিট ১৫০০ → <span class="btn main">যোগ করুন</span>।</li>
+    <li>নগদ তহবিল (1101) ক্রেডিট ১৫০০ → <span class="btn main">যোগ করুন</span>। ডেবিট = ক্রেডিট হলে নিচের লেখা সবুজ হয়।</li>
+    <li><span class="btn ok">সংরক্ষণ</span>।</li>
+  </ol>
+  <div class="note tip"><b>সহজ নিয়ম</b>খরচ হলে খরচের খাত ডেবিট, যেখান থেকে টাকা গেল (নগদ / ব্যাংক) ক্রেডিট। টাকা এলে উল্টো। ভুল ভাউচার নিচের "রিভার্স" অংশে ভাউচার নং ও কারণ দিয়ে উল্টে দিন।</div>
+  <p><b>ক্যাশ বই</b>-এ দিনের শুরুর নগদ, আয়, ব্যয় ও শেষের নগদ; <b>রেওয়ামিল</b>-এ সব খাতের স্থিতি, মোট ডেবিট = মোট ক্রেডিট। কোনো মাসের হিসাব চূড়ান্ত হলে <span class="menu">সমিতি → মাস লক</span> থেকে মাসটি লক করুন।</p>
+</section>
+
+<section id="reports">
+  <h2><span class="num">১২</span>রিপোর্ট ও ড্যাশবোর্ড</h2>
+  <ol class="steps">
+    <li><span class="menu">রিপোর্ট → সকল রিপোর্ট</span> খুলুন।</li>
+    <li>বাম তালিকা থেকে রিপোর্ট বাছুন; ডানে যা লাগে তা আসে (তারিখ, সদস্য নং, মাঠকর্মী, এলাকা)।</li>
+    <li><span class="btn main">দেখান</span>, <span class="btn">প্রিন্ট</span>, <span class="btn">PDF</span> বা <span class="btn">Excel-এ সংরক্ষণ</span>।</li>
+  </ol>
+  <div class="two">
+    <figure><img src="img/16_reports.png" alt="রিপোর্ট"><figcaption><b>ছবি ১২.১</b> — রিপোর্ট বাছাই</figcaption></figure>
+    <figure><img src="img/17_statement.png" alt="সদস্যের হিসাব বিবরণী"><figcaption><b>ছবি ১২.২</b> — সদস্যের হিসাব বিবরণী</figcaption></figure>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>গ্রুপ</th><th>রিপোর্ট</th></tr>
+    <tr><td>আদায়</td><td>দৈনিক আদায় তালিকা, আদায়কারী ভিত্তিক আদায়, তারিখভিত্তিক আদায়, মানি রসিদ, মাঠ আদায় শিট</td></tr>
+    <tr><td>বকেয়া</td><td>কিস্তি বকেয়া তালিকা, বকেয়া ফলো-আপ / খেলাপি তালিকা, বকেয়ার বয়সভিত্তিক বিশ্লেষণ, এসএমএস তালিকা</td></tr>
+    <tr><td>সদস্য</td><td>সদস্য তালিকা, সদস্যের হিসাব বিবরণী, এক পাতার বিবরণী, পরিচয়পত্র, ভর্তি ফরম</td></tr>
+    <tr><td>শেয়ার ও সঞ্চয়</td><td>শেয়ার রেজিস্টার ও সার্টিফিকেট, সঞ্চয় রেজিস্টার, সঞ্চয় বকেয়া, মেয়াদপূর্তি তালিকা, এফডিআর মুনাফা</td></tr>
+    <tr><td>ঋণ</td><td>ঋণ রেজিস্টার, ঋণ কার্ড, ঋণ চুক্তিপত্র, জামিনদার ও রেফারেন্স রেজিস্টার</td></tr>
+    <tr><td>হিসাব</td><td>ক্যাশ বই, ব্যাংক বই, খতিয়ান, রেওয়ামিল, আয়-ব্যয়, লাভ-ক্ষতি, স্থিতিপত্র, প্রাপ্তি ও প্রদান</td></tr>
+    <tr><td>ব্যবস্থাপনা</td><td>পূর্ণ ড্যাশবোর্ড, দৈনিক টপ শিট, মাসিক বিবরণী, ঋণ মনিটরিং, মাঠকর্মী রিপোর্ট</td></tr>
+    <tr><td>বছর শেষ ও সভা</td><td>লাভ বণ্টন বিবরণী (ধারা ৩৪), সদস্যভিত্তিক লভ্যাংশ, বার্ষিক সাধারণ সভার প্যাকেট (PDF), কমিটির তালিকা</td></tr>
+    <tr><td>কলোনি</td><td>মাসিক বিল (পাতায় ২টি / ৪টি), বিল বকেয়া তালিকা, বকেয়া নোটিশ, ইউনিট লেজার</td></tr>
+  </table></div>
+  <div class="note info"><b>আদায়কারীর রিপোর্ট</b>আদায়কারী ভূমিকার ব্যবহারকারী শুধু নিজের সদস্য ও নিজের আদায় দেখতে পান।</div>
+</section>
+
+<section id="types">
+  <h2><span class="num">১৩</span>সমিতির ধরন অনুযায়ী কাজ</h2>
+  <p>সদস্য, সঞ্চয়, ঋণ, শেয়ার, হিসাব ও রিপোর্টের কাজ সব ধরনে একই। <span class="menu">সেটিংস → সমিতির তথ্য → সমিতির ধরন</span> বদলালে শুধু একটি বিশেষ মেনু ও কয়েকটি ঘর বদলায়; কোনো তথ্য মুছে যায় না।</p>
+  <div class="tbl"><table>
+    <tr><th>বিষয়</th><th>আবাসিক / কলোনি</th><th>ক্ষুদ্র ব্যবসায়ী</th><th>ক্ষুদ্রঋণ / অংশীদারি</th></tr>
+    <tr><td>বিশেষ মেনু</td><td>কলোনি: মাসিক বিল তৈরি, ইউনিট / ফ্ল্যাট</td><td>ব্যবসায়ী: আদায় শিট, এলাকা ও আদায়কারী</td><td>অংশীদার: অংশীদারের লেনদেন, অংশীদার তালিকা</td></tr>
+    <tr><td>দ্রুত লিংক</td><td>মাসিক বিল তৈরি</td><td>আদায় শিট</td><td>একসাথে আদায় এন্ট্রি</td></tr>
+    <tr><td>সদস্যের ঠিকানার ঘর</td><td>ফ্ল্যাট / প্লট / দোকান</td><td>এলাকা / মার্কেট / রুট</td><td>এলাকা / মার্কেট / রুট</td></tr>
+  </table></div>
+  <details><summary>ক. আবাসিক / কলোনি সমিতি</summary>
+    <div class="chain"><span>ইউনিট / ফ্ল্যাট</span><i>→</i><span>বিলের খাত</span><i>→</i><span>মাসিক বিল তৈরি</span><i>→</i><span>বিল প্রিন্ট</span><i>→</i><span>কিস্তি আদায় ও রসিদ</span><i>→</i><span>বকেয়া নোটিশ</span></div>
+    <ul><li><b>ইউনিট / ফ্ল্যাট:</b> প্রতিটি ফ্ল্যাট, প্লট বা দোকান (নম্বর, ব্লক / রোড, মাসিক চার্জ)।</li><li><b>বিলের খাত:</b> সার্ভিস চার্জ, পানি, পাহারাদার, লেভি ইত্যাদি।</li><li><b>মাসিক বিল তৈরি:</b> মাস বাছুন; একই মাসে একই বিল দুবার হয় না।</li><li><b>বিল আদায়:</b> সদস্য খুঁজলে বকেয়া বিল নিজে থেকে আসে; দেরিতে দিলে বিলম্ব ফি যোগ হয়।</li></ul>
+  </details>
+  <details><summary>খ. ক্ষুদ্র ব্যবসায়ী সমিতি</summary>
+    <ul><li><b>এলাকা ও আদায়কারী:</b> এলাকা / মার্কেটের নাম, আদায়কারী, আদায়ের দিন।</li><li>ঋণ সাধারণত দৈনিক বা সাপ্তাহিক কিস্তির; ঋণ আবেদনে আদায়ের দিন টিক দিন।</li><li><b>আদায় শিট:</b> তারিখ, মাঠকর্মী ও এলাকা বেছে শিট; হলুদ ঘরে টাকা লিখে <span class="btn ok">আদায় পোস্ট করুন</span>।</li></ul>
+  </details>
+  <details><summary>গ. ক্ষুদ্রঋণ / অংশীদারি সমিতি</summary>
+    <ul><li><b>অংশীদার তালিকা:</b> নাম, মোবাইল ও মুনাফার অংশ (%)। অংশীদার সদস্য নন, আলাদা তালিকায় থাকেন।</li><li><b>অংশীদারের লেনদেন:</b> মূলধন বিনিয়োগ, মুনাফা উত্তোলন, মূলধন উত্তোলন; ভাউচার নিজে থেকে হয়।</li><li>মাঠের আদায় <b>একসাথে আদায় এন্ট্রি</b> দিয়ে।</li></ul>
+  </details>
+</section>
+
+<section id="society">
+  <h2><span class="num">১৪</span>কর্মচারী, কমিটি ও অনুমোদন</h2>
+  <ul>
+    <li><b>কর্মচারী তালিকা ও বেতন:</b> কর্মচারী যোগ করুন (মূল বেতন, ভাতা, আদায়কারী কিনা)। প্রতি মাসে বেতন → বেতন শিট তৈরি → কর্তন / অগ্রিম → পরিশোধ। কর্মচারীরা সদস্য তালিকায় থাকেন না।</li>
+    <li><b>কমিটি, সভা ও সিদ্ধান্ত:</b> ব্যবস্থাপনা কমিটি (সভাপতি, সহসভাপতি, সম্পাদক, কোষাধ্যক্ষ…) তার নিজের তালিকায়, সভার তারিখ ও সিদ্ধান্তগুলো লিখে রাখুন। সেটিংসে কমিটি বন্ধ থাকলে এই মেনু দেখায় না এবং কোথাও সিদ্ধান্ত নং চাওয়া হয় না।</li>
+    <li><b>অনুমোদন:</b> সেটিংসে "অনুমোদন ধাপ" চালু থাকলে নতুন সদস্য, সঞ্চয় হিসাব ও উত্তোলন আগে অনুমোদনের পপআপে যায়; হিসাবরক্ষক বা অ্যাডমিন অনুমোদন দেন।</li>
+    <li><b>মাস্টার তথ্য:</b> হিসাবের খাত, ঋণের ধরন (সুদের হার, প্রসেসিং ফি, বীমা), বিলের খাত, তহবিল, ছুটির দিন ও মাস লক।</li>
+  </ul>
+  <figure><img src="img/21_approvals.png" alt="অনুমোদন"><figcaption><b>ছবি ১৪.১</b> — অনুমোদনের অপেক্ষায় থাকা কাজ</figcaption></figure>
+</section>
+
+<section id="yearend">
+  <h2><span class="num">১৫</span>বছর শেষ ও লভ্যাংশ</h2>
+  <p>অর্থবছর শেষে (সাধারণত ৩০ জুন) লাভ আইন অনুযায়ী তহবিলে ভাগ করে বাকিটা সদস্যদের শেয়ার অনুযায়ী লভ্যাংশ দেওয়া হয় (সমবায় সমিতি আইন, ধারা ৩৪)।</p>
+  <ol class="steps">
+    <li><b>হিসাব দেখুন:</b> অর্থবছর দিয়ে মোট আয়, ব্যয়, নিট লাভ ও প্রতিটি তহবিল।</li>
+    <li><b>বার্ষিক সাধারণ সভা:</b> সভায় হিসাব ও লভ্যাংশ অনুমোদন।</li>
+    <li><b>বছর বন্ধ ও বণ্টন পোস্ট</b>; ওই বছরের সব মাস লক হয়।</li>
+    <li><b>লভ্যাংশ দিন:</b> নগদে বা সঞ্চয় হিসাবে জমা।</li>
+  </ol>
+  <figure><img src="img/22_yearend.png" alt="বছর শেষ"><figcaption><b>ছবি ১৫.১</b> — বছর শেষ ও লভ্যাংশ</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>বণ্টন (ধারা ৩৪)</th><th>হার</th></tr>
+    <tr><td>সংরক্ষিত তহবিল</td><td>কমপক্ষে ১৫%</td></tr>
+    <tr><td>অনাদায়ী ঋণ তহবিল</td><td>১০% (সমিতি ঋণ দিলে)</td></tr>
+    <tr><td>সমবায় উন্নয়ন তহবিল</td><td>৩%</td></tr>
+    <tr><td>অন্যান্য তহবিল</td><td>সর্বোচ্চ ১০%</td></tr>
+    <tr><td>সদস্যদের লভ্যাংশ</td><td>বাকি সব, শেয়ার অনুযায়ী (চাইলে মাসভিত্তিক গড় শেয়ারে)</td></tr>
+  </table></div>
+</section>
+
+<section id="backup">
+  <h2><span class="num">১৬</span>ব্যাকআপ ও নিরাপত্তা</h2>
+  <ul>
+    <li><b>স্বয়ংক্রিয় ব্যাকআপ:</b> প্রতিদিন ফাইল বন্ধ করার সময় একটি কপি ফাইলের পাশে Backups ফোল্ডারে জমা হয়; শেষ ৩০টি রাখা থাকে।</li>
+    <li><b>নিজে ব্যাকআপ:</b> <span class="menu">সেটিংস → ব্যাকআপ</span>। সপ্তাহে অন্তত একবার পেনড্রাইভ, গুগল ড্রাইভ বা অন্য কম্পিউটারে কপি রাখুন।</li>
+    <li><b>রিস্টোর / আপগ্রেড:</b> নতুন ভার্সনের ফাইল খুলে পুরোনো ফাইল বা ব্যাকআপ বাছুন; সব তথ্য নতুন ফাইলে চলে আসে।</li>
+    <li><b>ডায়াগনস্টিক:</b> হিসাব মিলছে কিনা, ভুল বা ডুপ্লিকেট তথ্য আছে কিনা পরীক্ষা।</li>
+    <li><b>অডিট লগ:</b> কে কখন কী করেছেন সব লেখা থাকে, বদলানো যায় না।</li>
+    <li><b>কিছুই মুছে যায় না:</b> আর্থিক লেনদেন শুধু বাতিল করা যায়, তাতে উল্টো এন্ট্রি হয়।</li>
+  </ul>
+</section>
+
+<section id="license">
+  <h2><span class="num">১৭</span>লাইসেন্স</h2>
+  <ol class="steps">
+    <li><span class="menu">লাইসেন্স</span> খুলুন।</li>
+    <li>GeckoX থেকে পাওয়া লাইসেন্স কী (GXT-SMT-…) লিখুন বা পেস্ট করুন।</li>
+    <li><span class="btn ok">সক্রিয় করুন</span> (ইন্টারনেট লাগবে)। অবস্থা "সক্রিয়" হবে।</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>বোতাম</th><th>কাজ</th></tr>
+    <tr><td>এখনই যাচাই</td><td>সার্ভারের সাথে লাইসেন্স এখনই যাচাই</td></tr>
+    <tr><td>নিষ্ক্রিয় করুন</td><td>এই কম্পিউটার থেকে লাইসেন্স সরানো (অন্য কম্পিউটারে নেওয়ার আগে)</td></tr>
+    <tr><td>ডিভাইস রিসেট অনুরোধ</td><td>পুরোনো কম্পিউটার নষ্ট হলে নতুন কম্পিউটারের জন্য</td></tr>
+  </table></div>
+  <div class="note info"><b>মেয়াদ শেষ হলেও তথ্য নিরাপদ</b>লাইসেন্সের মেয়াদ শেষ হলে ফাইল শুধু-পড়া হয়; তখনও সব তথ্য দেখা, প্রিন্ট, PDF, এক্সপোর্ট ও ব্যাকআপ করা যায়।</div>
+</section>
+
+<section id="routine">
+  <h2><span class="num">১৮</span>দৈনিক, মাসিক ও বার্ষিক কাজের তালিকা</h2>
+  <div class="checklist">
+    <div class="card"><b>প্রতিদিন</b><ol><li>ফাইল খুলে পিন দিয়ে ঢুকুন</li><li>কিস্তি আদায় ও রসিদ / একসাথে আদায় এন্ট্রি</li><li>দরকারে ঋণ বিতরণ, সঞ্চয় উত্তোলন, খরচের ভাউচার</li><li>দিনশেষে দৈনিক আদায় ও ক্যাশ বই মিলিয়ে দেখুন</li><li>ফাইল বন্ধ (স্বয়ংক্রিয় ব্যাকআপ)</li></ol></div>
+    <div class="card"><b>প্রতি সপ্তাহে</b><ol><li>কিস্তি বকেয়া তালিকা ও ফলো-আপ</li><li>ব্যাকআপ পেনড্রাইভ / অনলাইনে কপি</li><li>ডায়াগনস্টিক চালানো</li></ol></div>
+    <div class="card"><b>প্রতি মাসে</b><ol><li>(কলোনি) মাসিক বিল তৈরি ও প্রিন্ট</li><li>বেতন শিট ও পরিশোধ</li><li>সঞ্চয়ের মুনাফা যোগ হয়েছে কিনা দেখা (নিজে থেকে হয়)</li><li>এফডিআর মুনাফা</li><li>মাসিক বিবরণী, তারপর মাস লক</li></ol></div>
+    <div class="card"><b>প্রতি বছর</b><ol><li>বছর শেষের হিসাব</li><li>বার্ষিক সাধারণ সভার প্যাকেট (PDF)</li><li>বছর বন্ধ ও বণ্টন পোস্ট</li><li>লভ্যাংশ দেওয়া</li></ol></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2><span class="num">১৯</span>সাধারণ প্রশ্ন ও সমস্যার সমাধান</h2>
+  <details><summary>সদস্য কীভাবে সঞ্চয়ের মুনাফা পাবেন?</summary><p>সাধারণ ও বাধ্যতামূলক সঞ্চয়ে প্রতি মাসে মুনাফা নিজে থেকে ব্যালেন্সে যোগ হয়; সদস্য উত্তোলন করে নিতে পারেন। এফডিআর-এর মুনাফা "মুনাফা উত্তোলন (নগদ)" দিয়ে, ডিপিএস-এর মুনাফা মেয়াদ শেষে। বিস্তারিত: <a href="#profit">মুনাফা</a>।</p></details>
+  <details><summary>সদস্য পুরো ঋণ একবারে শোধ করতে চান, কী করব?</summary><p><span class="menu">ঋণ → ঋণ শোধ করে বন্ধ</span> খুলে সদস্য খুঁজুন; বাকি সব টাকা এক লাইনে আসবে। রসিদ দিলেই ঋণ বন্ধ। দেখুন <a href="#loan-close">ধাপ ৪</a>।</p></details>
+  <details><summary>কমিটি বন্ধ, তবু ঋণ আবেদন "অপেক্ষায়" চলে যাচ্ছে কেন?</summary><p>কমিটি বন্ধ থাকলে ঋণ আবেদনে "এখনই অনুমোদন ও বিতরণ করুন" নিজে থেকে টিক থাকে; টিক তুলে দিলে আবেদনটি অপেক্ষায় থাকে এবং পরে "ঋণ অনুমোদন ও বিতরণ" থেকে দিতে হয়। টিক রেখে সংরক্ষণ করুন।</p></details>
+  <details><summary>রসিদ WhatsApp-এ গেল না।</summary><p>WhatsApp খোলার পর চ্যাটে <b>Ctrl+V</b> চাপুন, তারপর Send; PDF ফাইলটি কপি করা থাকে। কম্পিউটারে WhatsApp না থাকলে ব্রাউজারে WhatsApp Web খোলে; সেখানে আগে ফোন দিয়ে লগইন করতে হয়। মোবাইল নম্বর 01 দিয়ে শুরু ১১ অঙ্কের হতে হবে।</p></details>
+  <details><summary>বাংলা লেখা ভাঙা বা চারকোনা বাক্স দেখাচ্ছে।</summary><p>ফাইলের পাশে <code>fonts</code> ফোল্ডারটি আছে কিনা দেখুন, তারপর Excel বন্ধ করে আবার খুলুন; SolaimanLipi নিজে থেকে ইনস্টল হবে। না হলে fonts ফোল্ডারের SolaimanLipi.ttf-এ ডান-ক্লিক করে Install চাপুন।</p></details>
+  <details><summary>ম্যাক্রো চালু হচ্ছে না / বোতাম কাজ করছে না।</summary><p>উপরের হলুদ বারে Enable Content চাপুন, অথবা ফোল্ডারটি Trusted Location করুন (অংশ ৩)। ইন্টারনেট থেকে নামানো ফাইলে ডান-ক্লিক → Properties → Unblock টিক দিন।</p></details>
+  <details><summary>পিন ভুলে গেছি।</summary><p>পিনের পর্দায় "পিন ভুলে গেছেন?" চেপে রিকভারি কোড দিন। অন্য ব্যবহারকারীর পিন অ্যাডমিন রিসেট করতে পারেন।</p></details>
+  <details><summary>ভুল রসিদ বা ভুল ভাউচার দিয়েছি।</summary><p>মুছে ফেলা যায় না; বাতিল (Void) বা রিভার্স করুন। উল্টো এন্ট্রিতে হিসাব ঠিক হয়ে যায়, তারপর সঠিকটি আবার দিন।</p></details>
+  <details><summary>পপআপে কোনো লেখা কাটা দেখা যাচ্ছে।</summary><p>স্ক্রিন রেজোলিউশন কমপক্ষে 1366 × 768 এবং Windows-এর Display Scale 100% বা 125% রাখুন। তারপরও সমস্যা হলে পপআপের ছবি তুলে সাপোর্টে পাঠান।</p></details>
+</section>
+
+<section id="words">
+  <h2><span class="num">২০</span>শব্দের অর্থ</h2>
+  <div class="tbl"><table>
+    <tr><th>শব্দ</th><th>অর্থ</th></tr>
+    <tr><td>আসল</td><td>ঋণের মূল টাকা</td></tr>
+    <tr><td>সুদ</td><td>ঋণের উপর সমিতির পাওনা (প্রতি কিস্তিতে আসলের সাথে)</td></tr>
+    <tr><td>মুনাফা</td><td>সঞ্চয়ের উপর সদস্যের পাওনা</td></tr>
+    <tr><td>স্থিতি</td><td>এখন হিসাবে কত টাকা আছে</td></tr>
+    <tr><td>বকেয়া</td><td>যে কিস্তি বা বিল সময়মতো দেওয়া হয়নি</td></tr>
+    <tr><td>বিতরণ</td><td>অনুমোদিত ঋণের টাকা সদস্যকে দেওয়া</td></tr>
+    <tr><td>পুনঃতফসিল</td><td>ঋণের কিস্তি নতুন করে সাজানো</td></tr>
+    <tr><td>অবলোপন</td><td>আদায় অযোগ্য ঋণ খাতা থেকে বাদ দেওয়া (সিদ্ধান্তে)</td></tr>
+    <tr><td>ভাউচার</td><td>টাকা আসা-যাওয়ার এন্ট্রি, ডেবিট = ক্রেডিট</td></tr>
+    <tr><td>রেওয়ামিল</td><td>সব খাতের স্থিতির তালিকা (ট্রায়াল ব্যালান্স)</td></tr>
+    <tr><td>লভ্যাংশ</td><td>বছর শেষে লাভ থেকে শেয়ার অনুযায়ী সদস্যের অংশ</td></tr>
+    <tr><td>নমিনি</td><td>সদস্যের মৃত্যুতে যিনি টাকা পাবেন</td></tr>
+  </table></div>
+</section>
+
+<section id="support">
+  <h2><span class="num">২১</span>সাপোর্ট</h2>
+  <p>সফটওয়্যারের ভেতরে <span class="menu">লাইসেন্স → ব্যবহার নির্দেশিকা</span> পেজে সাপোর্টের ফোন ও ই-মেইল আছে; সেখান থেকেই এই নির্দেশিকা খোলা যায় (ইন্টারনেট না থাকলে "কম্পিউটারের কপি খুলুন")।</p>
+  <figure><img src="img/19_guide.png" alt="ব্যবহার নির্দেশিকা পেজ"><figcaption><b>ছবি ২১.১</b> — অ্যাপের ব্যবহার নির্দেশিকা পেজ: এখান থেকে এই ম্যানুয়াল খোলে</figcaption></figure>
+  <p><b>GeckoX Technology</b> · ই-মেইল: <a href="mailto:support@geckox.net">support@geckox.net</a></p>
+  <p class="foot">© GeckoX Technology · SamityX Pro ২.০ · হালনাগাদ: নভেম্বর ২০২৬</p>
+</section>
+
+</div>
+</main>
+
+<button class="totop" id="totop" type="button" aria-label="উপরে যান">↑</button>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 120, cur = 0;
+    for (var i = 0; i < targets.length; i++) { if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) cur = i; }
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    document.getElementById('totop').classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+  document.getElementById('totop').onclick = function () { window.scrollTo({ top: 0 }); };
+
+  // search: filter the contents by section text
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var t = q.value.trim();
+    links.forEach(function (a, i) {
+      var sec = targets[i]; var txt = (a.textContent + ' ' + (sec ? sec.textContent : ''));
+      a.classList.toggle('hide', t.length > 0 && txt.indexOf(t) < 0);
+    });
+  });
+
+  // phones: open / close the contents
+  var body = document.body;
+  document.getElementById('openNav').onclick = function () { body.classList.add('nav-open'); };
+  document.getElementById('scrim').onclick = function () { body.classList.remove('nav-open'); };
+  links.forEach(function (a) { a.addEventListener('click', function () { body.classList.remove('nav-open'); }); });
+
+  // light / dark
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('sx-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme').onclick = function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('sx-theme', next); } catch (e) {}
+  };
+
+  // pictures: click to enlarge; a missing picture hides its figure
+  var lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('show'); });
+    img.addEventListener('error', function () { if (img.closest('figure')) img.closest('figure').style.display = 'none'; });
+  });
+  lb.onclick = function () { lb.classList.remove('show'); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.classList.remove('show'); body.classList.remove('nav-open'); } });
+})();
+</script>
+</body>
+</html>

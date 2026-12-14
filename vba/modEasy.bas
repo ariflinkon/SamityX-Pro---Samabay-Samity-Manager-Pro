@@ -92,32 +92,61 @@ Public Function Staff_Ensure(ByVal nameText As String, ByVal asCollector As Bool
 End Function
 
 ' Unit (flat / plot / shop) by typed "number [block / road / market]": an active unit with that
-' number (and block if given), otherwise a new unit of the first unit type.
+' Unit (flat / plot / shop) by typed "[Flat/Plot/Shop] number [block / road / market]": an active
+' unit with that number (and block if given), otherwise a new unit. Strips leading type keyword
+' when followed by a unit number while keeping "T-901 Test Block" split intact.
 Public Function Unit_Ensure(ByVal unitText As String) As String
-    Dim a As Variant, i As Long, nm As String, no As String, blk As String, p As Long, rec As Object, lbl As String
+    Dim a As Variant, i As Long, nm As String, typ As String, rest As String
+    Dim no As String, blk As String, p As Long, rec As Object, lbl As String, lw As String
     nm = Easy_Clean(unitText)
     If LenB(nm) = 0 Then Exit Function
+    typ = "Flat": rest = nm
+    p = InStr(nm, " ")
+    If p > 0 Then
+        lw = LCase$(Left$(nm, p - 1))
+        If lw = "flat" Or lw = ChrW$(&H9AB) & ChrW$(&H9CD) & ChrW$(&H9B2) & ChrW$(&H9CD) & ChrW$(&H9AF) & ChrW$(&H9BE) & ChrW$(&H99F) Or lw = "apartment" Then
+            typ = "Flat": rest = Trim$(Mid$(nm, p + 1))
+        ElseIf lw = "plot" Or lw = ChrW$(&H9AA) & ChrW$(&H9CD) & ChrW$(&H9B2) & ChrW$(&H99F) Then
+            typ = "Plot": rest = Trim$(Mid$(nm, p + 1))
+        ElseIf lw = "shop" Or lw = ChrW$(&H9A6) & ChrW$(&H9CB) & ChrW$(&H995) & ChrW$(&H9BE) & ChrW$(&H9A8) Then
+            typ = "Shop": rest = Trim$(Mid$(nm, p + 1))
+        End If
+        If LenB(rest) = 0 Then rest = nm
+    End If
     a = Data_GetAll("tblUnits")
     If Not IsEmpty(a) Then
         For i = 1 To UBound(a, 1)
             If NzNum(a(i, Data_Col("tblUnits", "IsVoid"))) = 0 Then
                 lbl = LCase$(Easy_Clean(NzStr(a(i, Data_Col("tblUnits", "UnitNo"))) & " " & NzStr(a(i, Data_Col("tblUnits", "BlockRoadMarket")))))
-                If lbl = LCase$(nm) Or LCase$(Easy_Clean(NzStr(a(i, Data_Col("tblUnits", "UnitNo"))))) = LCase$(nm) Then
+                If lbl = LCase$(nm) Or lbl = LCase$(rest) Or _
+                   LCase$(Easy_Clean(NzStr(a(i, Data_Col("tblUnits", "UnitNo"))))) = LCase$(nm) Or _
+                   LCase$(Easy_Clean(NzStr(a(i, Data_Col("tblUnits", "UnitNo"))))) = LCase$(rest) Then
                     Unit_Ensure = NzStr(a(i, 1)): Exit Function
                 End If
             End If
         Next i
     End If
-    p = InStr(nm, " ")
+    p = InStr(rest, " ")
     If p > 0 Then
-        no = Left$(nm, p - 1): blk = Trim$(Mid$(nm, p + 1))
+        no = Left$(rest, p - 1): blk = Trim$(Mid$(rest, p + 1))
     Else
-        no = nm
+        no = rest
     End If
     Set rec = NewDict()
-    rec("UnitType") = "Flat": rec("UnitNo") = no: rec("BlockRoadMarket") = blk: rec("IsActive") = 1
+    rec("UnitType") = typ: rec("UnitNo") = no: rec("BlockRoadMarket") = blk: rec("IsActive") = 1
     Unit_Ensure = Unit_Save(rec)
 End Function
+
+Public Sub Unit_AssignOwnerIfEmpty(ByVal unitID As String, ByVal memberID As String)
+    Dim u As Object, d As Object
+    If LenB(unitID) = 0 Or LenB(memberID) = 0 Then Exit Sub
+    Set u = Data_GetRecord("tblUnits", unitID)
+    If u Is Nothing Then Exit Sub
+    If LenB(Trim$(NzStr(u("OwnerMemberID")))) > 0 Then Exit Sub
+    Set d = NewDict(): d("OwnerMemberID") = memberID
+    Data_Update "tblUnits", unitID, d
+    Audit_Log "EDIT", "Unit", unitID, "owner " & memberID
+End Sub
 
 ' Last profit rate used for a savings product (0 when none yet): the opening screen offers it.
 Public Function Easy_LastRate(ByVal product As String) As Double

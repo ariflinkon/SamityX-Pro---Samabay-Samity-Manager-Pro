@@ -12,7 +12,7 @@ Private Sub UserForm_Initialize()
     txtMonth.Text = MonthKey(Date): txtPayDate.Text = FmtDate(Date): txtDeduction.Text = "0": txtAdvance.Text = "0"
     txtMonth.Font.Name = "Segoe UI"
     UI_FillRef cboCashAcc, "cashacc", Acc_For("CASH")
-    lstPay.ColumnCount = 6: lstPay.ColumnWidths = "0 pt;220 pt;100 pt;100 pt;100 pt;80 pt"
+    lstPay.ColumnCount = 6: lstPay.ColumnWidths = "0 pt;360 pt;150 pt;150 pt;150 pt;120 pt"
     LoadMonth
 End Sub
 

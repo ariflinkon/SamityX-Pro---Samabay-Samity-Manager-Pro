@@ -44,10 +44,21 @@ Private Sub Test_Dashboard()
     Set co = WS("shHome").ChartObjects("chtAgeing")
     Test_Check "ageing chart plots hidden data", co.Chart.PlotVisibleOnly, False
     Test_Check "ageing chart buckets", UBound(co.Chart.SeriesCollection(1).XValues), 5
-    Test_Check "chart title follows language", co.Chart.ChartTitle.Text, T("dash.chart2")
+    Test_Check "chart title follows language", InStr(1, WS("shHome").Shapes("dash_ch2_hdr").TextFrame2.TextRange.Text, T("dash.chart2")) > 0, True
+    Test_Check "six charts", WS("shHome").ChartObjects.Count, 6
+    Test_Check "growth chart months", UBound(WS("shHome").ChartObjects("chtGrowth").Chart.SeriesCollection(1).XValues), 12
+    Test_Check "no big action buttons", HasShapeOnHome("act_btnCollect"), False
+    Test_Check "due table title", WS("shHome").Shapes("dash_due_hdr").Visible, msoTrue
     Test_Check "month label is text", VarType(WS("shHome").Range("AA2").Value2), vbString
     Test_Check "kpi cards", WS("shHome").Shapes("kpi_members").Width > 100, True
 End Sub
+
+Private Function HasShapeOnHome(ByVal nm As String) As Boolean
+    Dim shp As Shape
+    On Error Resume Next
+    Set shp = WS("shHome").Shapes(nm)
+    HasShapeOnHome = Not shp Is Nothing
+End Function
 
 ' Every value the postings wrote into a coded column has a language string (no "[key]" on prints).
 Private Sub Test_LabelsFor(ByVal tbl As String, ByVal col As String, ByVal prefix As String)
@@ -186,12 +197,13 @@ Private Sub Test_Postings()
     sid = Sav_FindAccount(a, "Compulsory")
     Test_Check "compulsory account opened", LenB(sid) > 0, True
     Test_Step "duplicate NID"
-    Dim dupe As Object
+    Dim dupe As Object, testNid As String
+    testNid = "1990" & Format$(100000000 + Val(Mid$(a, 2)), "000000000")
     Set dupe = Data_GetRecord("tblMembers", a)
-    dupe("NID") = "1990123456789": Mem_Save dupe, a
+    dupe("NID") = testNid: Mem_Save dupe, a
     Set dupe = NewDict()
     dupe("NameBn") = "Member C": dupe("FatherOrHusband") = "F": dupe("Mobile") = "01711000009"
-    dupe("AdmissionDate") = Date: dupe("NomineeName") = "N": dupe("NomineeSharePct") = 100: dupe("NID") = "1990123456789"
+    dupe("AdmissionDate") = Date: dupe("NomineeName") = "N": dupe("NomineeSharePct") = 100: dupe("NID") = testNid
     Test_Check "duplicate NID refused", LenB(Mem_Validate(dupe, "")) > 0, True
     ' receipt: admission fee + 5 shares + savings
     Test_Step "receipt"
@@ -234,6 +246,15 @@ Private Sub Test_Postings()
     Rcpt_Void rid2, "test void"
     Test_Check "void restores loan", Loan_OutstandingPrincipal(lid), 12000
     Test_Check "void marks receipt", NzNum(Data_GetRecord("tblReceipts", rid2)("IsVoid")), 1
+    ' v2.0.0: a search marks the borrower; paying the whole amount still owed closes the loan
+    Test_Check "search tag shows the loan", InStr(Mem_KindTag(a), T("mem.tag.loan")) > 0, True
+    Set lines = New Collection
+    lines.Add Rcpt_NewLine("Loan", Loan_PayoffAmount(lid, Date), lid)
+    Set hdr = NewDict()
+    hdr("ReceiptDate") = Date: hdr("MemberID") = a: hdr("PayMode") = "Cash"
+    Rcpt_Post hdr, lines
+    Test_Check "pay-off closes the loan", NzStr(Data_GetRecord("tblLoans", lid)("Status")), "Closed"
+    Test_Check "pay-off: nothing owed", Loan_OutstandingPrincipal(lid) + Loan_OutstandingSC(lid), 0
     Post_TrialBalance Date, tdr, tcr
     Test_Check "trial balance after void", tdr = tcr, True
     ' colony billing: never twice
@@ -679,6 +700,22 @@ Private Sub Test_Fdr()
     Test_Check "encashed: cash -1,03,000", cash0 - Acc_Balance(Acc_For("CASH"), Date), 103000
     Test_Check "encashed: no unpaid profit left", Sav_ProfitUnpaid(f3), 0
     Test_Check "fdr trial balance", Dash_ReconOK(Dash_Agg(Date)), True
+    Test_SavingsProfit a, openD
+End Sub
+
+' v2.0.0: voluntary savings with a rate earn profit every month into the account, once per month,
+' even when the payout setting says "at maturity"; it is withdrawn like any other balance.
+Private Sub Test_SavingsProfit(ByVal a As String, ByVal openD As Date)
+    Dim v As String, me1 As Date, n As Long
+    v = Sav_Open(a, "Voluntary", 0, 0, 12, openD, "Monthly", "Maturity")
+    FdrDeposit a, v, 10000, openD
+    me1 = DateSerial(Year(openD), Month(openD) + 2, 0)        ' end of the first full month after opening
+    n = Sav_RunMonthlyProfit(me1)
+    Test_Check "voluntary savings: profit credited", Sav_ProfitPosted(v), 100
+    Test_Check "voluntary savings: balance + profit", Sav_Balance(v), 10100
+    Sav_RunMonthlyProfit me1
+    Test_Check "voluntary savings: once a month", Sav_ProfitPosted(v), 100
+    Test_Check "savings profit trial balance", Dash_ReconOK(Dash_Agg(Date)), True
 End Sub
 
 '--- v1.11.0 easy entry: type-or-pick masters ---------------------------------------------------
@@ -697,6 +734,11 @@ Private Sub Test_Easy()
     u2 = Unit_Ensure("t-901   test block")
     Test_Check "typed unit added once", u1, u2
     Test_Check "unit number / block split", NzStr(Data_GetRecord("tblUnits", u1)("UnitNo")) & "|" & NzStr(Data_GetRecord("tblUnits", u1)("BlockRoadMarket")), "T-901|Test Block"
+    Dim u3 As String, u4 As String
+    u3 = Unit_Ensure("Flat Z-902")
+    u4 = Unit_Ensure("Z-902")
+    Test_Check "flat prefix normalized and deduped", u3, u4
+    Test_Check "flat prefix splits cleanly", NzStr(Data_GetRecord("tblUnits", u3)("UnitType")) & "|" & NzStr(Data_GetRecord("tblUnits", u3)("UnitNo")), "Flat|Z-902"
     a1 = Mem_AreaEnsure("Test New Market")
     a2 = Mem_AreaEnsure("test new  market")
     Test_Check "typed area added once", a1, a2

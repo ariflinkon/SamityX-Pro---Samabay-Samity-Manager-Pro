@@ -37,6 +37,8 @@ Private Sub UserForm_Initialize()
     txtDate.Text = FmtDate(Date)
     txtMember.Font.Name = "Segoe UI"
     chkDepositNow.Caption = T("easy.depositnow"): chkDepositNow.Value = True
+    lblMatInfo.WordWrap = True: lblMatInfo.ForeColor = CLR_NAVY
+    lblSavTotal.Caption = "": lblSavTotal.Font.Bold = True: lblSavTotal.ForeColor = CLR_OK
     mLoading = False
     Fdr_AutoRun                                         ' FDR cycles that ended are credited once a day
     ProductChanged
@@ -101,6 +103,13 @@ Private Sub ProductChanged()
         Case Else                                       ' compulsory / voluntary savings have no term
             cboTenure.ListIndex = -1: cboTenure.Text = "": cboTenure.Enabled = False
     End Select
+    ' v2.0.0: compulsory / voluntary savings always get their profit every month (no maturity)
+    Select Case UI_ComboCode(cboProduct)
+        Case "Compulsory", "Voluntary"
+            UI_SetComboCode cboProfitMode, "Monthly": cboProfitMode.Enabled = False
+        Case Else
+            cboProfitMode.Enabled = True
+    End Select
     If fdrOn Then
         If UI_ComboCode(cboProfitMode) = "Maturity" Or LenB(UI_ComboCode(cboProfitMode)) = 0 Then UI_SetComboCode cboProfitMode, "Monthly"
     ElseIf UI_ComboCode(cboProfitMode) = "Quarterly" Then
@@ -127,7 +136,7 @@ Private Sub UpdatePreview()
         Case Else                                           ' general / compulsory savings: profit per year
             If r > 0 Then lblMatInfo.Caption = TF("sav.calc.gen", r, FmtMoney(IIf(m > 0, m, 10000), False, 0), _
                 FmtMoney(IIf(m > 0, m, 10000) * r / 100#))
-            UI_FitWrapLabel lblMatInfo
+            ShowInfo lblMatInfo.Caption
             Exit Sub
     End Select
     If UI_ComboCode(cboProduct) = "FDR" Then
@@ -148,7 +157,15 @@ Private Sub UpdatePreview()
     Else
         lblMatInfo.Caption = TF("fdr.preview0", FmtDate(DateAdd("m", tn, CDate(d))))
     End If
-    UI_FitWrapLabel lblMatInfo
+    ShowInfo lblMatInfo.Caption
+End Sub
+
+' v2.0.0: one large box under the account list for the preview of a new account, or the picked
+' account's details and how its profit comes; the normal font size first, smaller only if needed.
+Private Sub ShowInfo(ByVal text As String)
+    If LenB(text) = 0 Then text = T("sav.profit.none")
+    lblMatInfo.Caption = text
+    UI_FitWrapLabel lblMatInfo, UI_FontSize()
 End Sub
 
 Private Sub cboProduct_Change()
@@ -199,8 +216,9 @@ End Sub
 ' Account list: no, type, instalment (amount / frequency), balance, status. The balance is what has
 ' been deposited - a new account shows 0 until its first deposit, so the instalment has its own column.
 Private Sub LoadAccounts(Optional ByVal selectID As String = "")
-    Dim a As Variant, r() As Variant, i As Long, acc As Object
+    Dim a As Variant, r() As Variant, i As Long, acc As Object, tot As Double, n As Long
     lstAccounts.Clear
+    lblSavTotal.Caption = ""
     If LenB(mMember) = 0 Then Exit Sub
     a = Sav_Accounts(mMember)
     If Not IsEmpty(a) Then
@@ -209,6 +227,9 @@ Private Sub LoadAccounts(Optional ByVal selectID As String = "")
             r(i, 0) = a(i, 0): r(i, 1) = a(i, 1): r(i, 2) = a(i, 2): r(i, 4) = a(i, 3): r(i, 5) = a(i, 4)
             Set acc = Data_GetRecord("tblSavingsAcc", CStr(a(i, 0)))
             If Not acc Is Nothing Then
+                Select Case NzStr(acc("Status"))                   ' v2.0.0: total of all the member's accounts
+                    Case "Active", "Matured": tot = tot + Sav_Balance(CStr(a(i, 0))): n = n + 1
+                End Select
                 If NzStr(acc("Product")) = "FDR" Then
                     r(i, 3) = FmtMoney(NzNum(acc("MonthlyAmount")), False) & " (" & T("sav.oncedeposit") & ")"
                 ElseIf Sav_InstAmount(acc) > 0 Then
@@ -218,7 +239,8 @@ Private Sub LoadAccounts(Optional ByVal selectID As String = "")
                 End If
             End If
         Next i
-        UI_FillList lstAccounts, r, "0 pt;95 pt;150 pt;130 pt;100 pt;95 pt"
+        UI_FillList lstAccounts, r, "0 pt;80 pt;110 pt;110 pt;80 pt;56 pt"
+        lblSavTotal.Caption = TF("sav.total", FmtNum(n), FmtMoney(tot))
         If LenB(selectID) > 0 Then
             For i = 0 To lstAccounts.ListCount - 1
                 If CStr(lstAccounts.List(i, 0)) = selectID Then lstAccounts.ListIndex = i: Exit For
@@ -228,6 +250,26 @@ Private Sub LoadAccounts(Optional ByVal selectID As String = "")
     btnWithdraw.Caption = T("sav.withdraw")
     UpdatePreview
 End Sub
+
+' v2.0.0: how the member gets the profit of the picked account, in one plain sentence.
+Private Function ProfitHelp(ByVal sid As String, ByVal acc As Object) As String
+    Select Case NzStr(acc("Product"))
+        Case "FDR"
+            ProfitHelp = TF("sav.profit.fdr", FmtMoney(Sav_ProfitUnpaid(sid)))
+        Case "DPS"
+            If NzStr(acc("ProfitMode")) = "Monthly" Then
+                ProfitHelp = TF("sav.profit.dpsm", FmtMoney(Sav_ProfitPosted(sid)))
+            Else
+                ProfitHelp = TF("sav.profit.dps", FmtDate(acc("MaturityDate")))
+            End If
+        Case Else
+            If NzNum(acc("ProfitRatePct")) > 0 Then
+                ProfitHelp = TF("sav.profit.gen", FmtMoney(Sav_ProfitPosted(sid)))
+            Else
+                ProfitHelp = T("sav.profit.norate")
+            End If
+    End Select
+End Function
 
 Private Function SelectedAccount() As String
     If lstAccounts.ListIndex < 0 Then UI_SetError Me, T("sav.err.select"): Exit Function
@@ -360,6 +402,12 @@ Private Sub lstAccounts_Click()
                     FmtMoney(un), IIf(IsEmpty(nx), "-", FmtDate(nx)))
             End If
     End Select
+    ' v2.0.0: how this member gets the profit, under the account's details
+    If LenB(lblMatInfo.Caption) > 0 Then
+        ShowInfo lblMatInfo.Caption & vbLf & ProfitHelp(sid, acc)
+    Else
+        ShowInfo ProfitHelp(sid, acc)
+    End If
 End Sub
 
 Private Sub btnBreak_Click()

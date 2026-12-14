@@ -41,6 +41,7 @@ Public Function App_ActionSpec(ByVal id As String, ByRef perm As String, ByRef i
         Case "btnCashBook", "btnTrialBal", "btnLoanList": perm = "REPORTS"
         Case "btnLoanApply":    perm = "LOAN_APPLY": isWrite = True
         Case "btnLoanDisburse": perm = "LOAN_APPROVE": isWrite = True
+        Case "btnLoanClose":    perm = "COLLECT": isWrite = True         ' v2.0.0: pay the whole loan, it closes
         Case "btnTraderSheet":  perm = "COLLECT": isWrite = True: scope = "TRADER"
         Case "btnAreas":        perm = "MASTERS": isWrite = True: scope = "TRADER"
         Case "btnUnits":        perm = "MASTERS": isWrite = True: scope = "COLONY"
@@ -91,17 +92,21 @@ Public Function App_TileVisible(ByVal id As String) As Boolean
     If App_ActionSpec(id, perm, isWrite, scope, phase) Then App_TileVisible = App_ScopeOK(scope)
     ' the bulk-entry tile shares the colony / trader slot: shown for the micro-credit type
     If id = "btnBulkEntry" Then App_TileVisible = (SocietyType() = "MFI")
+    ' v2.0.0 fix: loan tiles / buttons are hidden when the society does not lend (they showed anyway)
+    Select Case id
+        Case "btnLoanApply", "btnLoanDisburse", "btnLoanClose", "btnLoanList", "btnFundAdjust"
+            If Not App_GroupVisible("grpLoans") Then App_TileVisible = False
+    End Select
 End Function
 
 ' "id" or "id|same" (= shares the previous tile's slot; only one of them is visible)
 Public Function App_HomeTiles() As Variant
-    ' v1.12.0: the daily work in the order it happens: member (new / find) -> savings deposit -> loan
-    ' application -> approval -> instalment collection -> receipt -> overdue list -> bills / trader
-    ' sheet -> voucher -> meetings -> reports -> backup -> settings. Every other task is in the top bar.
+    ' v2.0.0: quick links in one row, in the order the daily work happens: new member -> find member ->
+    ' savings deposit -> loan application -> approval -> instalment collection -> bills / trader sheet /
+    ' bulk entry (by society type) -> overdue list. Every other task is in the left menu; reports, backup
+    ' and settings are big buttons at the bottom of Home.
     App_HomeTiles = Array("btnMemberNew", "btnMemberFind", "btnSavings", "btnLoanApply", "btnApprovals", _
-                          "btnCollect", "btnReceiptPrint", "btnOverdue", _
-                          "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnVoucher", _
-                          "btnMeetings", "btnReports", "btnBackup", "btnSettings")
+                          "btnCollect", "btnBillGenerate", "btnTraderSheet|same", "btnBulkEntry|same", "btnOverdue")
 End Function
 
 ' Colour of each kind of work (Home tiles, form headers): savings green, loans blue, instalments
@@ -109,7 +114,7 @@ End Function
 Public Function App_TileColor(ByVal id As String) As String
     Select Case id
         Case "btnSavings", "btnShare": App_TileColor = "16A34A"
-        Case "btnLoanApply", "btnLoanDisburse", "btnLoanList", "btnFundAdjust": App_TileColor = "2563EB"
+        Case "btnLoanApply", "btnLoanDisburse", "btnLoanClose", "btnLoanList", "btnFundAdjust": App_TileColor = "2563EB"
         Case "btnCollect", "btnTraderSheet", "btnBulkEntry", "btnCollSheet", "btnBillGenerate": App_TileColor = "EA580C"
         Case "btnOverdue": App_TileColor = "DC2626"
         Case "btnMemberFind", "btnMemberNew", "btnNominees", "btnPassbooks", "btnTransfer": App_TileColor = "0D9488"
@@ -117,26 +122,48 @@ Public Function App_TileColor(ByVal id As String) As String
         Case "btnReceiptPrint": App_TileColor = "0F766E"
         Case "btnVoucher", "btnCashBook", "btnTrialBal", "btnReports", "btnYearEnd": App_TileColor = "475569"
         Case "btnAllTasks": App_TileColor = "B7860B"
+        ' v2.0.0: icon badges of the menu cards
+        Case "btnDashboard", "btnCollSheet", "btnTargets": App_TileColor = "0284C7"
+        Case "btnFollowUp", "btnSurvey": App_TileColor = "DB2777"
+        Case "btnPartnerTxn", "btnPartners": App_TileColor = "7C3AED"
+        Case "btnUnits", "btnAreas": App_TileColor = "0D9488"
+        Case "btnStaff", "btnSalary", "btnAdvance": App_TileColor = "CA8A04"
+        Case "btnAccounts", "btnLoanProducts", "btnBillHeads", "btnFunds", "btnHolidays", "btnAccountMap", _
+             "btnRecPeriods", "btnPeriods": App_TileColor = "64748B"
+        Case "btnSettings", "btnUsers", "btnBackup", "btnExport", "btnRestore", "btnDiagnostics": App_TileColor = "475569"
+        Case "btnLicense", "btnGuide": App_TileColor = "B45309"
+        Case "btnLang", "btnChangePwd", "btnLogout": App_TileColor = "1565C0"
         Case Else: App_TileColor = "6B7280"
     End Select
 End Function
 
-' Header colour and icon of each product form: "RRGGBB|icon hex" (UI_StyleForm, UI_RICH).
+' Icon badge colour and icon of each product form: "RRGGBB|icon hex" (UI_StyleForm, UI_RICH). v2.0.0:
+' the banner itself is dark blue for every popup; the badge keeps the colour of the work (savings green,
+' loans blue, collection orange, members teal, approvals purple, accounts slate) and its icon.
 Public Function App_FormStyle(ByVal formName As String) As String
     Select Case formName
-        Case "frmSavings": App_FormStyle = "16A34A|09F3"              ' taka sign
-        Case "frmShare": App_FormStyle = "16A34A|2605"
-        Case "frmCollect", "frmBillGenerate": App_FormStyle = "EA580C|2714"
-        Case "frmLoanApply", "frmLoanDisburse", "frmSettle": App_FormStyle = "2563EB|270E"
-        Case "frmMember", "frmTransfer": App_FormStyle = "0D9488|263A"
-        Case "frmApprovals": App_FormStyle = "7C3AED|2611"
-        Case "frmVoucher", "frmYearEnd", "frmSalary": App_FormStyle = "475569|2211"
+        Case "frmSavings": App_FormStyle = "16A34A|1F4B0"             ' money bag
+        Case "frmPrintAsk": App_FormStyle = "16A34A|1F9FE"            ' receipt
+        Case "frmShare": App_FormStyle = "16A34A|1F4C8"
+        Case "frmCollect": App_FormStyle = "EA580C|1F4B5"
+        Case "frmBillGenerate": App_FormStyle = "EA580C|1F4C4"
+        Case "frmLoanApply": App_FormStyle = "2563EB|1F4DD"
+        Case "frmLoanDisburse": App_FormStyle = "2563EB|1F3E6"
+        Case "frmSettle": App_FormStyle = "2563EB|1F6AA"
+        Case "frmMember": App_FormStyle = "0D9488|1F464"
+        Case "frmTransfer": App_FormStyle = "0D9488|1F504"
+        Case "frmApprovals": App_FormStyle = "7C3AED|2705"
+        Case "frmVoucher": App_FormStyle = "475569|270E"
+        Case "frmYearEnd": App_FormStyle = "475569|1F4C5"
+        Case "frmSalary": App_FormStyle = "CA8A04|1F4B5"
         ' record editors (frmRecord passes the table name)
-        Case "tblMeetings", "tblCommittee", "tblResolutions": App_FormStyle = "7C3AED|231A"
-        Case "tblNominees", "tblPassbooks", "tblFollowUp", "tblSurveyLog": App_FormStyle = "0D9488|263A"
-        Case "tblLoanProducts", "tblFunds", "tblFundAdjust": App_FormStyle = "2563EB|270E"
-        Case "tblPartners", "tblPartnerTxn": App_FormStyle = "16A34A|09F3"
-        Case Else: App_FormStyle = "0F766E|25C6"
+        Case "tblMeetings", "tblCommittee", "tblResolutions": App_FormStyle = "7C3AED|1F4C5"
+        Case "tblNominees", "tblPassbooks", "tblFollowUp", "tblSurveyLog": App_FormStyle = "0D9488|1F465"
+        Case "tblLoanProducts", "tblFunds", "tblFundAdjust": App_FormStyle = "2563EB|1F3E6"
+        Case "tblPartners", "tblPartnerTxn": App_FormStyle = "7C3AED|1F4BC"
+        Case "tblStaff", "tblStaffAdvance": App_FormStyle = "CA8A04|1F465"
+        Case "tblUnits", "tblAreas": App_FormStyle = "0D9488|1F3E2"
+        Case Else: App_FormStyle = "64748B|1F4CB"
     End Select
 End Function
 
@@ -176,6 +203,7 @@ Public Sub App_RunAction(ByVal id As String)
         Case "btnVoucher": UI_ShowForm "frmVoucher"
         Case "btnLoanApply": UI_ShowForm "frmLoanApply"
         Case "btnLoanDisburse": UI_ShowForm "frmLoanDisburse"
+        Case "btnLoanClose": UI_ShowLoanClose
         Case "btnBillGenerate": UI_ShowForm "frmBillGenerate"
         Case "btnSalary": UI_ShowForm "frmSalary"
         Case "btnYearEnd": UI_ShowForm "frmYearEnd"
@@ -802,7 +830,7 @@ End Sub
 '--- form helpers ------------------------------------------------------------------------
 ' Resolves txtMember (number / mobile) on a form, shows the member in lblMember.
 Public Function Frm_FindMember(ByVal frm As Object) As String
-    Dim id As String, m As Object, hits As Variant, i As Long, lst As String
+    Dim id As String, m As Object, hits As Variant, i As Long, lst As String, k As Object
     id = Mem_Resolve(frm.Controls("txtMember").Text)
     If LenB(id) = 0 And LenB(Trim$(frm.Controls("txtMember").Text)) > 0 Then
         ' not a number / ID / mobile: search names; one hit is taken, several are listed
@@ -813,7 +841,7 @@ Public Function Frm_FindMember(ByVal frm As Object) As String
             Else
                 For i = 0 To UBound(hits, 1)
                     If i > 14 Then lst = lst & "...": Exit For
-                    lst = lst & hits(i, 1) & "   " & hits(i, 2) & "   " & hits(i, 3) & vbLf
+                    lst = lst & hits(i, 1) & "   " & hits(i, 2) & "   " & hits(i, 3) & "   " & Mem_KindTag(NzStr(hits(i, 0))) & vbLf
                 Next i
                 UI_Info TF("mem.many", FmtNum(UBound(hits, 1) + 1)) & vbLf & vbLf & lst
                 UI_SetError frm, T("mem.err.pickno")
@@ -830,9 +858,68 @@ Public Function Frm_FindMember(ByVal frm As Object) As String
     Set m = Mem_Get(id)
     frm.Controls("lblMember").Caption = NzStr(m("MemberNo")) & " - " & NzStr(m("NameBn")) & "  (" & _
         ListLabel("MemberStatus", NzStr(m("Status"))) & ")" & vbLf & T("mem.Mobile") & ": " & NzStr(m("Mobile"))
+    On Error Resume Next                               ' v2.0.0: forms with lblKind show loan / savings at once
+    Set k = frm.Controls("lblKind")
+    On Error GoTo 0
+    If Not k Is Nothing Then k.Caption = Mem_KindText(id)
     UI_SetError frm, ""
     Frm_FindMember = id
 End Function
+
+' v2.0.0: what the member has with the society, so a borrower and a saver are told apart at a glance:
+' running loans (principal still owed) and savings accounts (their total).
+Public Function Mem_KindText(ByVal memberID As String) As String
+    Dim nL As Long, nS As Long, outL As Double, sav As Double, tx As String
+    MemHoldings memberID, nL, outL, nS, sav
+    If nL > 0 Then tx = TF("mem.kind.loan", FmtNum(nL), FmtMoney(outL))
+    If nS > 0 Then
+        If LenB(tx) > 0 Then tx = tx & "   |   "
+        tx = tx & TF("mem.kind.sav", FmtNum(nS), FmtMoney(sav))
+    End If
+    If LenB(tx) = 0 Then tx = T("mem.kind.none")
+    Mem_KindText = tx
+End Function
+
+' Short marks for a search list: [Loan] [Savings].
+Public Function Mem_KindTag(ByVal memberID As String) As String
+    Dim nL As Long, nS As Long, outL As Double, sav As Double
+    MemHoldings memberID, nL, outL, nS, sav
+    If nL > 0 Then Mem_KindTag = T("mem.tag.loan")
+    If nS > 0 Then Mem_KindTag = Trim$(Mem_KindTag & " " & T("mem.tag.sav"))
+End Function
+
+Private Sub MemHoldings(ByVal memberID As String, ByRef nL As Long, ByRef outL As Double, ByRef nS As Long, ByRef sav As Double)
+    Dim a As Variant, i As Long
+    a = Data_Select("tblLoans", "MemberID", memberID)
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            If NzStr(a(i, Data_Col("tblLoans", "Status"))) = "Active" Then
+                nL = nL + 1: outL = outL + Loan_OutstandingPrincipal(NzStr(a(i, 1)))
+            End If
+        Next i
+    End If
+    a = Data_Select("tblSavingsAcc", "MemberID", memberID)
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            Select Case NzStr(a(i, Data_Col("tblSavingsAcc", "Status")))
+                Case "Active", "Matured"
+                    nS = nS + 1: sav = sav + Sav_Balance(NzStr(a(i, 1)))
+            End Select
+        Next i
+    End If
+End Sub
+
+' v2.0.0: Loans > "Pay off and close a loan": the collection screen in pay-off mode (the whole amount
+' still owed on the picked loan; the loan closes by itself when the receipt is saved).
+Public Sub UI_ShowLoanClose()
+    Dim f As frmCollect
+    Set f = New frmCollect
+    f.PayoffMode
+    f.Show vbModal
+    Unload f
+    App_DashboardRefresh
+    UI_RunDeferred
+End Sub
 
 Public Sub UI_ShowCollect(ByVal memberID As String)
     Dim f As frmCollect

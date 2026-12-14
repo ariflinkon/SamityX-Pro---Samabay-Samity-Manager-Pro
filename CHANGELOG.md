@@ -1,5 +1,72 @@
 # Changelog — SamityX Pro
 
+## 2.0.0 (2026-11-28) — new look: sidebar menu, simple step-by-step popups
+সংক্ষেপে: বাম পাশে আইকনসহ মেনু, নতুন ড্যাশবোর্ড, আর প্রতিটি কাজের পপআপে উপরে ধাপগুলো লেখা থাকে; সবুজ বোতাম = সংরক্ষণ।
+schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.
+Needs GeckoX Excel Kit 1.5.0.
+- **Blue-green theme** (product.json `theme`, `"homeStyle": "sidebar"`): navy #0B2A5B, blue #1565C0,
+  green #22C55E, page #EEF3FA.
+- **Fonts** (product.json `bnFont` / `enFont`): Bangla uses **SolaimanLipi** (shipped in
+  `assets\fonts`, put next to the workbook as `fonts\` by the build and installed for the current
+  user on first start, no admin rights needed; if it cannot be installed: Nirmala UI, then Nikosh);
+  English uses **Segoe UI**.
+- **Home**: dark-blue sidebar with icons (Home, Members, Savings, Loans, Collection, Field work,
+  Partners / Colony / Traders when used, Accounts, Society, Reports, Settings, Licence). A click shows
+  that section's tasks as cards with an icon and one plain sentence each, in the order the work is done
+  (loan: step 1 application, step 2 approve and pay out, step 3 collect). Header with the date, the
+  signed-in user (language, change PIN, sign out) and the version.
+- **Dashboard**: Quick links; 12 figure cards in rows of 4 (a click opens that work); six charts:
+  collection and expense (12 months), loan ageing, **savings and loan growth** (balance at each of the
+  last 12 month-ends), **member growth** (active members at each month-end), last 7 days collection vs
+  disbursement, and this month's collection mix; today's due instalments with a total. The cash/bank
+  warning shows only when the books do not balance. The old row of big buttons (Add member, New
+  collection, New loan, Reports, Backup, Settings) is gone: the same tasks are in the sidebar and Quick
+  links.
+- **Menu order**: new **Savings** section (savings account, share account) split from Members; Loans
+  follow the work (application, approve and disburse, loan list, insurance fund); "Staff" is now
+  "Staff list" (salary has its own card).
+- **Popups**: every form has a banner with its icon, name and a one-line guide of the steps (e.g. loan
+  application: 1 find the member, 2 loan details, 3 guarantors, 4 press the green button); the main
+  button is green, reject / close account / write-off / reverse are light red, the close button sits on
+  a light footer band. Loan application: Check, Save and Close moved to the footer next to "Approve
+  and disburse now"; the guarantor tabs show the open tab in dark blue.
+- **Big, even popups**: every work popup (member, savings, share, collection, loan application, loan
+  disbursement, approvals, salary, settlement, transfer, voucher, year end, bill generate) is now
+  980 x 534 pt, which fits a 1366 x 768 screen, with numbered white cards (1, 2, 3 for the order of the
+  work), the same row spacing everywhere and the buttons on the footer band. Lists got wider columns.
+- **Savings profit (মুনাফা) made clear**: general (voluntary) and compulsory savings now earn profit
+  every month at the account's rate, added to the balance (one voucher per month; the month that just
+  ended is posted on the first start of a new month, or with the button "এ মাসের মুনাফা যোগ করুন"); the
+  member withdraws it like any savings. Before, these accounts got no profit unless "Monthly" was
+  chosen by hand. FDR profit is paid in cash with "মুনাফা উত্তোলন (নগদ)"; DPS profit comes at maturity
+  (or monthly when chosen). Picking an account shows a box that says how and when that member gets
+  profit and how much has been added so far.
+- **Closing a loan made clear**: new card Loans > "Pay off and close a loan" (step 4). It opens the
+  collection popup for pay-off: find the member, the button "পুরো ঋণ শোধ" adds one line with the full
+  pay-off amount (principal left + interest due), save, and the loan is closed. The same button is in the
+  normal collection popup. The receipt popup says "ঋণ … পুরো শোধ হয়ে বন্ধ হয়েছে" for a loan the payment closed.
+- **Approve now follows the committee setting**: when the committee is off in Settings, "এখনই অনুমোদন ও
+  বিতরণ করুন" in the loan application is ticked from the start, so nothing waits for committee approval;
+  when the committee is on it starts unticked.
+- **Receipt popup**: after a receipt, one popup with Print, Save PDF, WhatsApp and imo, Back and Home
+  (no more yes/no question and no buttons drawn on the receipt page). WhatsApp opens the chat with the
+  member's mobile (from the member record, can be changed) and a short message; the PDF is saved in
+  `PDF\` next to the workbook and copied, so it is attached with Ctrl+V. imo has no link to a number:
+  the app opens and the PDF is copied for pasting.
+- **Member marks**: the collection popup shows under the member's name whether they have a loan (how
+  many, principal owed) and/or savings (how many accounts, total); the list shown when a search finds
+  several members marks each one [ঋণ] / [সঞ্চয়].
+- **Savings total**: the savings popup shows the total balance of all the member's open accounts under
+  the list.
+- **Text that was cut**: long button captions wrap or get a slightly smaller font instead of being cut
+  (e.g. "সদস্যপদ বাতিল ও নিষ্পত্তি"); member popup buttons are taller; the loan eligibility result opens
+  in its own message window; the savings profit box is larger and resets its font for each account.
+- **Guide page and user manual**: the Guide page lists the 2.0 steps and has two buttons: the online
+  user manual (`manualUrl`) and the copy that ships next to the workbook (`Manual\index.html`, from
+  `docs\manual`). The manual is new: modern HTML with screenshots of 2.0, search, dark mode and print.
+- **Fixes**: the New member popup was cut at the bottom (the payment box sat below the page); loan
+  quick tiles stayed visible when the society does not lend (loans turned off).
+
 ## 1.12.0 (2026-11-28) — new app look, PIN sign-in, own folders
 সংক্ষেপে: SamityX Pro এখন Excel-এর মতো নয়, একটি রঙিন অ্যাপের মতো দেখায়; লগইন হয় ৪ অঙ্কের পিন দিয়ে।
 schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.

@@ -399,9 +399,11 @@ Public Function Sav_MaturityValue(ByVal savAccID As String) As Double
     End Select
 End Function
 
-' Calendar-month profit of savings accounts other than FDR with ProfitMode = Monthly (kept for
-' accounts opened that way before v1.10.0), for the month of monthEnd: balance on the first day x
-' rate / 12, credited once per account and month. FDRs follow their own payout cycles (Fdr_Accrue).
+' Calendar-month profit for the month of monthEnd: balance on the first day x rate / 12, credited once
+' per account and month into the account (the member takes it out with a normal withdrawal).
+' v2.0.0: compulsory and voluntary savings with a profit rate earn it every month whatever their payout
+' setting (they have no maturity, so "at maturity" never paid anything); a DPS only with ProfitMode =
+' Monthly (else it gets its profit at maturity, Sav_Break). FDRs follow their own cycles (Fdr_Accrue).
 ' Returns the number of accounts credited.
 Public Function Sav_RunMonthlyProfit(ByVal monthEnd As Date) As Long
     Dim a As Variant, i As Long, id As String, mk As String, b As Double, amt As Double, tx As Variant, isDone As Boolean
@@ -414,7 +416,9 @@ Public Function Sav_RunMonthlyProfit(ByVal monthEnd As Date) As Long
         id = NzStr(a(i, 1))
         If NzNum(a(i, Data_Col("tblSavingsAcc", "IsVoid"))) = 0 And NzStr(a(i, Data_Col("tblSavingsAcc", "Status"))) = "Active" _
            And NzStr(a(i, Data_Col("tblSavingsAcc", "Product"))) <> "FDR" _
-           And NzStr(a(i, Data_Col("tblSavingsAcc", "ProfitMode"))) = "Monthly" And NzNum(a(i, Data_Col("tblSavingsAcc", "ProfitRatePct"))) > 0 Then
+           And (NzStr(a(i, Data_Col("tblSavingsAcc", "ProfitMode"))) = "Monthly" Or NzStr(a(i, Data_Col("tblSavingsAcc", "Product"))) = "Compulsory" _
+                Or NzStr(a(i, Data_Col("tblSavingsAcc", "Product"))) = "Voluntary") _
+           And NzNum(a(i, Data_Col("tblSavingsAcc", "ProfitRatePct"))) > 0 Then
             isDone = False
             tx = Data_Select("tblSavingsTxn", "SavAccID", id)
             If Not IsEmpty(tx) Then
@@ -776,6 +780,8 @@ Public Sub Fdr_AutoRun()
     If Data_Count("tblSavingsAcc") = 0 Then lastRun = Date: Exit Sub
     lastRun = Date
     Fdr_Accrue Date
+    On Error Resume Next                                ' v2.0.0: last month's savings profit, once
+    Sav_RunMonthlyProfit DateSerial(Year(Date), Month(Date), 0)
 Skip:
 End Sub
 

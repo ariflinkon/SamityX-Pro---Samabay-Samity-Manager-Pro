@@ -14,7 +14,7 @@ Private Sub UserForm_Initialize()
     lblVoidHead.Font.Bold = True
     txtMonth.Text = MonthKey(Date): txtBillDate.Text = FmtDate(DateSerial(Year(Date), Month(Date), 1))
     txtMonth.Font.Name = "Segoe UI"
-    lstHeads.ColumnCount = 3: lstHeads.ColumnWidths = "0 pt;300 pt;150 pt"
+    lstHeads.ColumnCount = 3: lstHeads.ColumnWidths = "0 pt;600 pt;300 pt"
     a = Data_GetAll("tblBillHeads")
     If Not IsEmpty(a) Then
         For i = 1 To UBound(a, 1)
