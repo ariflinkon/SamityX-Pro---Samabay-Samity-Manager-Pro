@@ -523,7 +523,20 @@ TABLES = [('tblMembers',
   ['RecPeriodID:T:7', 'Title:T:20', 'FromDate:D:11', 'ToDate:D:11', 'TargetAmount:M:12', 'IsActive:B:7']),
  ('tblSurveyLog', 'dsField', 'SL', 6, True,
   ['SurveyID:T:9', 'SurveyDate:D:11', 'OfficerID:T:9', 'MemberID:T:9', 'Visited:B:7', 'Finding:T:30',
-   'Note:T:24'])]
+   'Note:T:24']),
+ # ---- schema 5 (v2.1.0) ------------------------------------------------------------
+ # Field collections waiting for Admin approval (FieldEntryApproval). Nothing here reaches the
+ # vouchers, cash book, loan schedules or savings balances until the Admin approves; then the normal
+ # receipt is posted and ApprovedReceiptID points to it. OrigAmount keeps the officer's figure when
+ # the Admin corrects a line.
+ ('tblPendingReceipts', 'dsReceipts', 'PN', 6, True,
+  ['PendingID:T:9', 'ReceiptDate:D:11', 'MemberID:T:9', 'PayerName:T:22', 'PayMode:T:9', 'CashBankAccount:T:9',
+   'TrxRef:T:14', 'TotalAmount:M:12', 'OfficerID:T:9', 'Note:T:24', 'SubmittedBy:T:12', 'SubmittedRole:T:10',
+   'SubmittedAt:DT:16', 'Status:T:9', 'ReviewedBy:T:12', 'ReviewedAt:DT:16', 'ReviewNote:T:24',
+   'ApprovedReceiptID:T:11']),
+ ('tblPendingReceiptLines', 'dsReceipts', 'PL', 7, True,
+  ['LineID:T:9', 'PendingID:T:9', 'LineType:T:12', 'RefID:T:14', 'Qty:I:6', 'Amount:M:12', 'AccountCode:T:9',
+   'Note:T:20', 'OrigAmount:M:12'])]
 
 # Product settings (core keys such as OrgName_bn, FYStartMonth, Language live in core/defs.py)
 SETTINGS = [('OfficeUpazila', '', 'text', 'org', 15, 1),
@@ -562,7 +575,18 @@ SETTINGS = [('OfficeUpazila', '', 'text', 'org', 15, 1),
  ('DashTopOfficers', '5', 'int', 'rules', 48, 1),
  # ---- v1.9.0 --------------------------------------------------------------------------
  ('GuarantorMin', '1', 'int', 'rules', 49, 1),
- ('LoanRefsRequired', '0', 'int', 'rules', 50, 1)]
+ ('LoanRefsRequired', '0', 'int', 'rules', 50, 1),
+ # ---- v2.1.0 --------------------------------------------------------------------------
+ # Field officers' (Collector) collections wait for the Admin; Accountants too when the second is on.
+ ('FieldEntryApproval', '1', 'bool', 'rules', 51, 1),
+ ('FieldApprovalAccountant', '0', 'bool', 'rules', 52, 1),
+ # Daily backup to the society's own Google Drive (broker: licence server; Backup > Google Drive).
+ ('GDriveBackupEnabled', '0', 'bool', 'system', 60, 1),
+ ('GDriveKeepCount', '30', 'int', 'system', 61, 1),
+ ('GDriveEmail', '', 'readonly', 'system', 62, 1),
+ ('GDriveFolderId', '', 'readonly', 'system', 63, 1),
+ ('GDriveLastBackupAt', '', 'readonly', 'system', 64, 1),
+ ('GDriveLastStatus', '', 'readonly', 'system', 65, 1)]
 
 LISTS = {'AccType': [('Asset', 'সম্পদ', 'Asset'),
              ('Liability', 'দায়', 'Liability'),

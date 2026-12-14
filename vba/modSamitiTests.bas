@@ -20,6 +20,8 @@ Public Sub App_RunTests()
         Test_LoanParties
         Test_Fdr
         Test_Easy
+        Test_CashTransfer                          ' v2.1.0
+        Test_FieldApproval                         ' v2.1.0
         Test_Step "labels"
         Test_LabelsFor "tblReceiptLines", "LineType", "rcpt.lt."
         Test_LabelsFor "tblSavingsTxn", "TxnType", "rpt.tt."
@@ -744,4 +746,188 @@ Private Sub Test_Easy()
     Test_Check "typed area added once", a1, a2
     Test_Check "empty text = no record", Staff_Ensure("   ", True) & Unit_Ensure("") & Mem_AreaEnsure(""), ""
     Test_Check "easy clean", Easy_Clean("  a   b " & vbLf & "c "), "a b c"
+End Sub
+
+'--- v2.1.0 -----------------------------------------------------------------------------------
+' True when the call raised (the message is kept in msg).
+Private Function SubmitFails(ByVal hdr As Object, ByVal lines As Collection, ByRef msg As String) As Boolean
+    On Error Resume Next
+    Err.Clear
+    Fa_Submit hdr, lines, ROLE_COLLECTOR
+    SubmitFails = (Err.Number <> 0)
+    msg = Err.Description
+    On Error GoTo 0
+End Function
+
+Private Function TransferFails(ByVal f As String, ByVal t_ As String, ByVal amt As Double) As Boolean
+    On Error Resume Next
+    Err.Clear
+    Post_CashBankTransfer f, t_, Date, amt
+    TransferFails = (Err.Number <> 0)
+    On Error GoTo 0
+End Function
+
+' Cash -> bank and bank -> cash: one contra voucher each, balances move, nothing else does.
+Private Sub Test_CashTransfer()
+    Dim cash As String, bank As String, c0 As Currency, b0 As Currency, vid As String, h As Object, agg0 As Object, agg1 As Object
+    Dim tdr As Currency, tcr As Currency, inc0 As Double, rv As String
+    Test_Step "cash bank transfer"
+    cash = Acc_For("CASH"): bank = Acc_For("BANK")
+    c0 = Acc_Balance(cash, Date): b0 = Acc_Balance(bank, Date)
+    Set agg0 = Dash_Agg(Date)
+    inc0 = Dash_TypeTotal(agg0, "Income", DP_MONTH)
+    vid = Post_CashBankTransfer(cash, bank, Date, 1500, "SLIP-001", "Test deposit")
+    Set h = Data_GetRecord("tblVouchers", vid)
+    Test_Check "transfer: contra voucher", NzStr(h("VoucherType")), VT_CONTRA
+    Test_Check "transfer: CV- number", Left$(NzStr(h("VoucherNo")), 3), "CV-"
+    Test_Check "transfer: source module", NzStr(h("SourceModule")), "CashTransfer"
+    Test_Check "transfer: cash down", Acc_Balance(cash, Date), c0 - 1500
+    Test_Check "transfer: bank up", Acc_Balance(bank, Date), b0 + 1500
+    Set agg1 = Dash_Agg(Date)
+    Test_Check "transfer: dashboard cash", Dash_Bal(agg1, cash), Dash_Bal(agg0, cash) - 1500
+    Test_Check "transfer: cash + bank total unchanged", agg1("cbBal"), agg0("cbBal")
+    Test_Check "transfer: no income", Dash_TypeTotal(agg1, "Income", DP_MONTH), inc0
+    Post_CashBankTransfer bank, cash, Date, 500, "CHQ-77"
+    Test_Check "withdrawal: cash", Acc_Balance(cash, Date), c0 - 1000
+    Test_Check "withdrawal: bank", Acc_Balance(bank, Date), b0 + 1000
+    Test_Check "transfer: same account refused", TransferFails(cash, cash, 100), True
+    Test_Check "transfer: zero refused", TransferFails(cash, bank, 0), True
+    Test_Check "transfer: non-cash account refused", TransferFails(cash, Acc_For("OTHER_INCOME"), 100), True
+    Test_Check "transfer: problem text", LenB(Post_TransferProblem(bank, bank, Date, 1)) > 0, True
+    rv = Post_Reverse(vid, "test reversal")
+    Test_Check "transfer reversed: cash", Acc_Balance(cash, Date), c0 + 500
+    Test_Check "transfer reversed: bank", Acc_Balance(bank, Date), b0 - 500
+    Post_TrialBalance Date, tdr, tcr
+    Test_Check "transfer: trial balance", tdr = tcr, True
+End Sub
+
+' A field officer's collection waits: no voucher, no receipt, dashboard / savings / loan unchanged.
+' The Admin corrects an amount and approves (everything moves by the corrected amount), rejects
+' another (nothing moves), and approves several at once.
+Private Sub Test_FieldApproval()
+    Dim a As String, sid As String, lid As String, hdr As Object, lines As Collection, pid As String, pid2 As String
+    Dim cash As String, agg0 As Object, agg1 As Object, nV As Long, nR As Long, sav0 As Double, out0 As Double, ln As Object
+    Dim rid As String, h As Object, msg As String, ids As Collection, errs As String, v As Variant, i As Long, found As Boolean
+    Dim tdr As Currency, tcr As Currency, vol As String, sh As String
+    Test_Step "field approval rules"
+    Setting_Set "FieldEntryApproval", "1": Setting_Set "FieldApprovalAccountant", "0"
+    Test_Check "collector waits", Fa_Required(ROLE_COLLECTOR), True
+    Test_Check "admin posts at once", Fa_Required(ROLE_ADMIN), False
+    Test_Check "accountant posts at once", Fa_Required(ROLE_ACCOUNTANT), False
+    Setting_Set "FieldApprovalAccountant", "1"
+    Test_Check "accountant waits when set", Fa_Required(ROLE_ACCOUNTANT), True
+    Setting_Set "FieldApprovalAccountant", "0"
+    Setting_Set "FieldEntryApproval", "0"
+    Test_Check "approval off: collector posts", Fa_Required(ROLE_COLLECTOR), False
+    Setting_Set "FieldEntryApproval", "1"
+
+    Test_Step "field approval submit"
+    Setting_Set "OneOpenLoanOnly", "0": Setting_Set "MinMembershipMonths", "0": Setting_Set "SavingsLoanRatioPct", "0"
+    a = NewMember("Field Member", "01711000077")
+    sid = Sav_FindAccount(a, "Compulsory")
+    lid = TestLoan(a, 6000, 6, 0, Date - 40, Date - 10)
+    cash = Acc_For("CASH")
+    Set agg0 = Dash_Agg(Date)
+    nV = Data_Count("tblVouchers"): nR = Data_Count("tblReceipts")
+    sav0 = Sav_Balance(sid): out0 = Loan_OutstandingPrincipal(lid)
+    Set lines = New Collection
+    lines.Add Rcpt_NewLine("Savings", 300, sid)
+    lines.Add Rcpt_NewLine("Loan", 1000, lid)
+    Set hdr = NewDict()
+    hdr("ReceiptDate") = Date: hdr("MemberID") = a: hdr("PayMode") = "Cash"
+    pid = Fa_Submit(hdr, lines, ROLE_COLLECTOR)
+    Set h = Data_GetRecord("tblPendingReceipts", pid)
+    Test_Check "pending: status", NzStr(h("Status")), FA_PENDING
+    Test_Check "pending: total", NzNum(h("TotalAmount")), 1300
+    Test_Check "pending: role kept", NzStr(h("SubmittedRole")), ROLE_COLLECTOR
+    Test_Check "pending: no voucher", Data_Count("tblVouchers"), nV
+    Test_Check "pending: no receipt", Data_Count("tblReceipts"), nR
+    Set agg1 = Dash_Agg(Date)
+    Test_Check "pending: dashboard cash unchanged", Dash_Bal(agg1, cash), Dash_Bal(agg0, cash)
+    Test_Check "pending: ledger total unchanged", agg1("cbBal"), agg0("cbBal")
+    Test_Check "pending: savings unchanged", Sav_Balance(sid), sav0
+    Test_Check "pending: loan unchanged", Loan_OutstandingPrincipal(lid), out0
+    v = Wf_Pending()
+    If Not IsEmpty(v) Then
+        For i = 0 To UBound(v, 1)
+            If v(i, 0) = "COLL" And v(i, 1) = pid Then found = True
+        Next i
+    End If
+    Test_Check "pending: in the approvals list", found, True
+    Set lines = New Collection
+    lines.Add Rcpt_NewLine("Savings", 100, "NO-SUCH-ACC")
+    Test_Check "pending: wrong account refused at once", SubmitFails(hdr, lines, msg), True
+
+    Test_Step "field approval correct and approve"
+    For Each ln In Fa_Lines(pid)
+        If ln("LineType") = "Savings" Then Fa_SetLineAmount NzStr(ln("LineID")), 350, "typo 300 -> 350"
+    Next ln
+    Test_Check "corrected: new total", NzNum(Data_GetRecord("tblPendingReceipts", pid)("TotalAmount")), 1350
+    For Each ln In Fa_Lines(pid)
+        If ln("LineType") = "Savings" Then Test_Check "corrected: officer's figure kept", ln("OrigAmount"), 300
+    Next ln
+    Test_Check "corrected: still no voucher", Data_Count("tblVouchers"), nV
+    rid = Fa_Approve(pid, "ok")
+    Set h = Data_GetRecord("tblPendingReceipts", pid)
+    Test_Check "approved: status", NzStr(h("Status")), FA_APPROVED
+    Test_Check "approved: receipt linked", NzStr(h("ApprovedReceiptID")), rid
+    Test_Check "approved: receipt total", NzNum(Data_GetRecord("tblReceipts", rid)("TotalAmount")), 1350
+    Test_Check "approved: collected by the officer", NzStr(Data_GetRecord("tblReceipts", rid)("CollectedBy")), NzStr(h("SubmittedBy"))
+    Set agg1 = Dash_Agg(Date)
+    Test_Check "approved: dashboard cash up", Dash_Bal(agg1, cash), Dash_Bal(agg0, cash) + 1350
+    Test_Check "approved: savings up", Sav_Balance(sid), sav0 + 350
+    Test_Check "approved: loan down", Loan_OutstandingPrincipal(lid) < out0, True
+    On Error Resume Next
+    Err.Clear
+    Fa_Approve pid
+    Test_Check "approved twice refused", Err.Number <> 0, True
+    On Error GoTo 0
+
+    Test_Step "field approval reject"
+    nV = Data_Count("tblVouchers"): sav0 = Sav_Balance(sid)
+    Set lines = New Collection
+    lines.Add Rcpt_NewLine("Savings", 200, sid)
+    pid2 = Fa_Submit(hdr, lines, ROLE_COLLECTOR)
+    On Error Resume Next
+    Err.Clear
+    Fa_Reject pid2, ""
+    Test_Check "reject needs a reason", Err.Number <> 0, True
+    On Error GoTo 0
+    Fa_Reject pid2, "wrong member"
+    Test_Check "rejected: status", NzStr(Data_GetRecord("tblPendingReceipts", pid2)("Status")), FA_REJECTED
+    Test_Check "rejected: no voucher", Data_Count("tblVouchers"), nV
+    Test_Check "rejected: savings unchanged", Sav_Balance(sid), sav0
+
+    Test_Step "field approval dashboard badge"
+    pid2 = Fa_Submit(hdr, lines, ROLE_COLLECTOR)
+    Dash_Refresh
+    sh = ""
+    On Error Resume Next
+    sh = WS("shHome").Shapes("kpi_pending").TextFrame2.TextRange.Text
+    On Error GoTo 0
+    Test_Check "badge shows field work", InStr(1, sh, Split(T("dash.fieldwait"), " ")(0)) > 0, True
+
+    Test_Step "field approval approve all"
+    vol = Sav_FindAccount(a, "Voluntary")
+    Set lines = New Collection
+    If LenB(vol) = 0 Then
+        lines.Add Rcpt_NewLine("Savings", 100, RCPT_NEWVOL)       ' opened when the Admin approves
+    Else
+        lines.Add Rcpt_NewLine("Savings", 100, vol)
+    End If
+    Fa_Submit hdr, lines, ROLE_COLLECTOR
+    If LenB(vol) = 0 Then Test_Check "new voluntary: not opened while pending", LenB(Sav_FindAccount(a, "Voluntary")), 0
+    Set ids = New Collection
+    v = Fa_PendingRows()
+    For i = 0 To UBound(v, 1)
+        ids.Add CStr(v(i, 1))
+    Next i
+    Test_Check "approve all", Fa_ApproveMany(ids, errs), ids.Count
+    Test_Check "approve all: no errors", errs, ""
+    Test_Check "approve all: nothing left", Fa_PendingCount(), 0
+    vol = Sav_FindAccount(a, "Voluntary")
+    Test_Check "new voluntary: opened on approval", LenB(vol) > 0, True
+    If LenB(vol) > 0 Then Test_Check "new voluntary: balance", Sav_Balance(vol) >= 100, True
+    Post_TrialBalance Date, tdr, tcr
+    Test_Check "field approval: trial balance", tdr = tcr, True
 End Sub

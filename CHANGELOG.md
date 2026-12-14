@@ -1,5 +1,54 @@
 # Changelog — SamityX Pro
 
+## 2.1.0 (2026-12-14) — cash ↔ bank transfer, Admin approval of field collections, Google Drive backup
+সংক্ষেপে: নগদ ও ব্যাংকের মধ্যে টাকা সরানোর আলাদা পপআপ; মাঠকর্মীর আদায় অ্যাডমিন অনুমোদনের পরই হিসাবে ও
+ড্যাশবোর্ডে যায়; সমিতির নিজের জিমেইলের গুগল ড্রাইভে প্রতিদিন নিজে থেকে ব্যাকআপ।
+**schemaVersion 4 → 5** (two new tables, eight new settings; `Mig_V5`). Needs GeckoX Excel Kit 1.6.0 and, for
+the Drive backup, the licence server with the Google Drive broker (GeckoX-License-Panel PR #8).
+- **Cash ↔ bank transfer** (Accounts > "Cash ↔ bank transfer", `frmCashBankTransfer`; not the officer
+  transfer `frmTransfer`): three kinds — Cash → Bank (deposit), Bank → Cash (withdrawal), any two cash /
+  bank / bKash / Nagad / Rocket accounts. From and to lists come from `App_RefList("cashacc")`, each shows
+  its balance on the transfer date; the same account twice is refused; a ⇄ button swaps them. Date,
+  amount (with amount in words), cheque / slip number and narration. More than the source holds asks
+  first. Posting: `Post_CashBankTransfer` → one Contra voucher (CV-): Dr destination, Cr source,
+  SourceModule `CashTransfer`; reversed in the voucher screen like any voucher. Checks
+  (`Post_TransferProblem`): both accounts active cash/bank, different, amount > 0, month not locked
+  (plus the normal back-date limit). Cash book, bank book, trial balance and the dashboard's cash / bank
+  cards follow at once. Permission `VOUCHER`, writes need a usable licence.
+- **Field collections wait for the Admin** (Settings > rules: `FieldEntryApproval`, on by default;
+  `FieldApprovalAccountant`, off). A Collector's collection — one-member screen or the bulk entry sheet —
+  is checked like a real receipt (`Rcpt_Post ..., checkOnly:=True`; wrong amounts or closed accounts are
+  reported at once) and saved in `tblPendingReceipts` / `tblPendingReceiptLines` with Status Pending.
+  No voucher, receipt, loan payment or savings deposit is written, so the dashboard, cash book, trial
+  balance, loan schedules and savings balances do not change. The officer sees: "তথ্যটি অনুমোদনের জন্য
+  অপেক্ষমাণ (Pending) তালিকায় জমা হয়েছে। অ্যাডমিন অনুমোদন করলে ড্যাশবোর্ডে যুক্ত হবে।" The bulk sheet
+  marks the rows "Waiting for approval <no.>" and never sends a row twice. The Admin's own entries post
+  at once. A "new voluntary savings" line opens the account only when approved.
+- **Approvals screen** (`frmApprovals`, `modWorkflow` kind `COLL`, `modFieldApproval`): field collections
+  are listed with date, member no. and name, who sent them and the breakdown. Tick several items to
+  approve or reject them together. Clicking a collection shows its lines; the Admin can correct a line
+  amount (the audit log keeps old → new and the reason; `OrigAmount` keeps the officer's figure).
+  "Approve all collections" approves the whole list after one question with the count and total.
+  Approve = the normal receipt (`Rcpt_Post`) on the collection date, `CollectedBy` = the officer, status
+  Approved, `ApprovedReceiptID`, `ReviewedBy/At`, audit log, dashboard refreshed. Reject needs a reason and
+  never touches the ledger. Approving, rejecting and correcting collections is Admin only.
+- **Home**: the "Waiting for approval" card adds "field n" in red when field collections wait.
+- **Google Drive backup** (Society > "Google Drive backup", Admin; `modCloudBackup`, `frmCloudBackup`):
+  connect once (the browser opens Google's page through the licence server; sign in with the society's
+  Gmail, allow, then "Check connection"), then a backup runs by itself once a day: 20 seconds after
+  sign-in, or at closing if that did not happen. The file is copied to `%TEMP%`, uploaded straight from
+  the PC to the society's Drive folder "SamityX Pro Backups" (multipart up to 5 MB, resumable above),
+  the temp copy deleted and the oldest backups past `GDriveKeepCount` (30) removed. No internet: the
+  reason goes to `GDriveLastStatus`, nothing pops up, the next start tries again. "Back up to Drive now"
+  and "Disconnect" on the same screen; a line on Home shows the Gmail and the last backup (green when
+  today's is done). No Google secret is in the workbook: the licence server (device-signed calls
+  `gdrive_init`, `gdrive_token`, `gdrive_disconnect`) keeps the permission and gives a one-hour access
+  token. Scope `drive.file`: the program only sees the files it made. New settings: `GDriveBackupEnabled`,
+  `GDriveKeepCount`, read-only `GDriveEmail`, `GDriveFolderId`, `GDriveLastBackupAt`, `GDriveLastStatus`.
+  The local daily backup (`BackupFolder`) keeps running as before.
+- Tests: `Test_CashTransfer`, `Test_FieldApproval` (pending changes nothing, correction, approve,
+  reject, approve all, new voluntary account, Home badge) and smoke flows for the two new screens.
+
 ## 2.0.0 (2026-11-28) — new look: sidebar menu, simple step-by-step popups
 সংক্ষেপে: বাম পাশে আইকনসহ মেনু, নতুন ড্যাশবোর্ড, আর প্রতিটি কাজের পপআপে উপরে ধাপগুলো লেখা থাকে; সবুজ বোতাম = সংরক্ষণ।
 schemaVersion stays 3: no table, column, licence or calculation rule changed; old files open as before.

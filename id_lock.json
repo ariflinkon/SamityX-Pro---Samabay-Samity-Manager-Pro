@@ -54,7 +54,15 @@
   "DashTopOfficers": "SET917",
   "GuarantorMin": "SET918",
   "LoanRefsRequired": "SET919",
-  "CommitteeEnabled": "SET920"
+  "CommitteeEnabled": "SET920",
+  "FieldEntryApproval": "SET921",
+  "FieldApprovalAccountant": "SET922",
+  "GDriveBackupEnabled": "SET923",
+  "GDriveKeepCount": "SET924",
+  "GDriveEmail": "SET925",
+  "GDriveFolderId": "SET926",
+  "GDriveLastBackupAt": "SET927",
+  "GDriveLastStatus": "SET928"
  },
  "tblLists": {
   "Language|bn": "LST0001",

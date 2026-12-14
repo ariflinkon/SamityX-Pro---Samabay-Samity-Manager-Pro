@@ -129,6 +129,26 @@ Private Sub Smoke_FormFlows()
     Test_Check "flow voucher reversed", Data_Count("tblVouchers"), n0 + 1
     FlowDone f, "voucher reverse"
 
+    Test_Step "flow cash to bank"                          ' v2.1.0: preset cash -> bank, one contra voucher
+    Set f = VBA.UserForms.Add("frmCashBankTransfer")
+    FlowClick f, "btnCashToBank", "cash transfer"
+    Test_Check "flow transfer from = cash", UI_ComboCode(f.Controls("cboFrom")), Acc_For("CASH")
+    Test_Check "flow transfer shows balance", LenB(f.Controls("lblFromBal").Caption) > 0, True
+    f.Controls("txtAmount").Text = "40"
+    f.Controls("txtRef").Text = "SMOKE-SLIP"
+    n0 = Data_Count("tblVouchers")
+    FlowClick f, "btnSave", "cash transfer"
+    Test_Check "flow cash transfer saved", Data_Count("tblVouchers"), n0 + 1
+    Test_Check "flow cash transfer is contra", NzStr(Data_RecordAt("tblVouchers", Data_Count("tblVouchers"))("VoucherType")), VT_CONTRA
+    FlowClick f, "btnBankToCash", "cash transfer"
+    Test_Check "flow transfer to = cash", UI_ComboCode(f.Controls("cboTo")), Acc_For("CASH")
+    UI_SetComboCode f.Controls("cboTo"), UI_ComboCode(f.Controls("cboFrom"))
+    f.Controls("txtAmount").Text = "10"
+    n0 = Data_Count("tblVouchers")
+    FlowClick f, "btnSave", "cash transfer same account"
+    Test_Check "flow transfer same account refused", Data_Count("tblVouchers"), n0
+    FlowDone f, "cash transfer"
+
     Test_Step "flow collect"
     Set f = VBA.UserForms.Add("frmCollect")
     f.Preset mem
@@ -235,6 +255,25 @@ Private Sub Smoke_FormFlows()
     Set f = VBA.UserForms.Add("frmApprovals")
     If f.Controls("lstItems").ListCount > 0 Then f.Controls("lstItems").ListIndex = 0
     FlowDone f, "approvals"
+
+    Test_Step "flow field collection approval"              ' v2.1.0: a field officer's entry, approved on screen
+    sid = Sav_FindAccount(mem, "Compulsory")
+    If LenB(sid) > 0 Then
+        Set rec = NewDict()
+        rec("ReceiptDate") = Date: rec("MemberID") = mem: rec("PayMode") = "Cash"
+        Dim fl As New Collection
+        fl.Add Rcpt_NewLine("Savings", 25, sid)
+        Fa_Submit rec, fl, ROLE_COLLECTOR
+        Smoke_Err "flow field submit"
+        Set f = VBA.UserForms.Add("frmApprovals")
+        For i = 0 To f.Controls("lstItems").ListCount - 1
+            If f.Controls("lstItems").List(i, 0) = "COLL" Then f.Controls("lstItems").ListIndex = i: Exit For
+        Next i
+        Test_Check "flow field lines shown", f.Controls("lstLines").ListCount > 0, True
+        FlowClick f, "btnApproveAll", "field approve all"
+        Test_Check "flow field collections approved", Fa_PendingCount(), 0
+        FlowDone f, "field approval"
+    End If
 
     Test_Step "flow transfer"
     Set f = VBA.UserForms.Add("frmTransfer")
@@ -683,7 +722,8 @@ Private Sub Smoke_Forms(ByVal tag As String)
     mem = FirstID("tblMembers", "Status", "Active")
     For Each nm In Array("frmLicense", "frmLogin", "frmPassword", "frmReportPicker", "frmSettings", "frmSignUp", "frmUsers", _
                          "frmMsg", "frmApprovals", "frmBillGenerate", "frmCollect", "frmLoanApply", "frmLoanDisburse", "frmMember", _
-                         "frmSalary", "frmSavings", "frmSettle", "frmShare", "frmTransfer", "frmVoucher", "frmYearEnd")
+                         "frmSalary", "frmSavings", "frmSettle", "frmShare", "frmTransfer", "frmVoucher", "frmYearEnd", _
+                         "frmCashBankTransfer", "frmCloudBackup")
         Set f = Nothing
         Test_Step "smoke form " & tag & " " & nm
         Set f = VBA.UserForms.Add(CStr(nm))

@@ -147,3 +147,19 @@ Outside Excel: `kit.py all SamityXPro` — LINT PASSED, core 32/32, Samiti 49/49
 | I8 | Savings: open FDR 1,00,000 with "first deposit now" → one click gives account + receipt; rate offered next time = last rate | ⬜ |
 | I9 | Loan apply as Admin with "Approve and disburse now" + resolution "12/2026" → loan card, status Active; as Collector → application saved, message about rights | ⬜ |
 | I10 | Field work › Transfer: type a new officer name in "To" → officer added, members moved | ⬜ |
+
+## J. v2.1.0 (2026-12-14) — cash ↔ bank transfer, field approvals, Google Drive backup
+Outside Excel: `kit.py all SamityXPro` — LINT PASSED, core 32/32, Samiti 49/49.
+
+| # | Check | Status |
+|---|---|---|
+| J1 | In-Excel tests incl. `Test_CashTransfer`, `Test_FieldApproval` and the smoke flows "cash to bank" and "field collection approval" pass | ⬜ |
+| J2 | Cash → Bank 5,000 with slip no.: one CV- voucher, cash book −5,000, bank book +5,000, trial balance balanced, Home cash / bank cards move, income unchanged | ⬜ |
+| J3 | Bank → Cash and bKash → Bank; the same account twice refused; more than the balance asks first; reversal in the voucher screen restores both books | ⬜ |
+| J4 | Sign in as a Collector: one-member collection → "Pending" message, no receipt printed, Home figures unchanged; bulk sheet rows marked "Waiting for approval" and not sent twice | ⬜ |
+| J5 | Sign in as Admin: Approvals lists the field collections with who sent them; click one → lines; correct 300 → 350 with a reason → audit log has old → new; approve → receipt on the collection date, Home updated; another rejected with a reason → no voucher | ⬜ |
+| J6 | "Approve all collections" asks once with count and total; the red "field n" on the Home card disappears | ⬜ |
+| J7 | Accountant cannot approve a field collection (clear message); with FieldApprovalAccountant on, an Accountant's collection waits too | ⬜ |
+| J8 | Google Drive: connect with a test Gmail (licence server with Google keys), Check connection → Gmail shown; Back up now → file in "SamityX Pro Backups"; Home line green | ⬜ |
+| J9 | Daily backup: next day sign in → backup ~20 s later without a message; no internet → status line shows the reason, next start retries; closing within 20 s does not reopen Excel | ⬜ |
+| J10 | Keep count 3 → only the newest 3 backups stay in Drive; Disconnect → status "not connected", Drive files stay | ⬜ |

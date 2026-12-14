@@ -159,6 +159,21 @@ Public Sub Dash_Build(ByVal s As Worksheet)
         .TextRange.Font.Fill.ForeColor.RGB = RGB(153, 27, 27)
     End With
     shp.Visible = msoFalse
+    ' v2.1.0: Google Drive backup line (only when the daily cloud backup is on)
+    Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 300, 28)
+    shp.Name = "dash_cloud"
+    shp.Line.Visible = msoFalse
+    shp.Adjustments.Item(1) = 0.3
+    shp.Fill.ForeColor.RGB = RGB(224, 242, 254)
+    shp.Placement = xlFreeFloating
+    shp.OnAction = "Dash_CloudClick"
+    With shp.TextFrame2
+        .MarginLeft = 12: .MarginRight = 10: .MarginTop = 2: .MarginBottom = 2
+        .VerticalAnchor = msoAnchorMiddle
+        .TextRange.Font.Size = 11: .TextRange.Font.Bold = msoTrue
+        .TextRange.Font.Fill.ForeColor.RGB = RGB(7, 89, 133)
+    End With
+    shp.Visible = msoFalse
     ' title bands of the two charts and of the due list
     For Each v In Array("dash_ch1_hdr", "dash_ch2_hdr", "dash_ch3_hdr", "dash_ch4_hdr", "dash_ch5_hdr", "dash_ch6_hdr", "dash_due_hdr")
         Set shp = s.Shapes.AddShape(msoShapeRound2SameRectangle, 0, 0, 300, BAND_H)
@@ -414,6 +429,10 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
         PlaceShape s, "dash_recon", x0, y, w, 28
         y = y + 28 + GAP
     End If
+    If s.Shapes("dash_cloud").Visible Then               ' v2.1.0: last Google Drive backup
+        PlaceShape s, "dash_cloud", x0, y, w, 28
+        y = y + 28 + GAP
+    End If
     ' --- charts in pairs under their title bands: side by side, or one above the other on narrow screens
     For Each k2 In Array(Array("1", "chtCollect", "2", "chtAgeing"), Array("3", "chtGrowth", "4", "chtMembers"), _
                          Array("5", "cht7Day", "6", "chtMix"))
@@ -479,7 +498,7 @@ Public Sub Dash_Refresh()
     Dim coll As Object, expn As Object, a As Variant, b() As Double, par As Double, cashbank As Currency
     Dim monthColl As Double, target As Double, rows() As Variant, n As Long, c As Collection
     Dim r0 As Long, hdr As Range, body As Range, agg As Object, dueAmt As Double, wasRecon As Boolean
-    Dim handCash As Double, sv As Object, okRecon As Boolean
+    Dim handCash As Double, sv As Object, okRecon As Boolean, nField As Long, cloudOn As Boolean, wasCloud As Boolean
     Dim gS() As Double, gL() As Double, gM() As Double, dc As Object, dd As Object, mix As Object, dy As Date
     On Error GoTo EH
     Set s = WS("shHome")
@@ -608,7 +627,9 @@ Public Sub Dash_Refresh()
     d("sharecap") = FmtMoney(Shr_TotalCapital(), False, 0)
     If Partner_IsEnabled() Then d("partners") = FmtMoney(Partner_TotalCapital(Date), False, 0)
     d("disbursed") = FmtMoney(Dash_Disbursed(Date, DP_MONTH), False, 0)
+    nField = Fa_PendingCount()                          ' v2.1.0: field collections waiting for the Admin
     d("pending") = FmtNum(Wf_PendingCount())
+    If nField > 0 Then d("pending") = d("pending") & "  |  " & TF("dash.fieldwait", FmtNum(nField))
     d("savings") = FmtMoney(Sav_GrandTotal(), False, 0)
     d("loans") = FmtMoney(Loan_TotalOutstanding(), False, 0)
     d("par") = Format$(par, "0.0") & "%"
@@ -641,6 +662,7 @@ Public Sub Dash_Refresh()
                 .Paragraphs(2).Font.Bold = msoTrue
                 .Paragraphs(2).Font.Fill.ForeColor.RGB = CLR_NAVY
                 If k = "par" Then .Paragraphs(2).Font.Fill.ForeColor.RGB = IIf(par > 5, CLR_ERR, CLR_OK)
+                If k = "pending" And nField > 0 Then .Paragraphs(2).Font.Fill.ForeColor.RGB = CLR_ERR   ' badge: field work waits
             End With
         End If
     Next k
@@ -654,6 +676,18 @@ Public Sub Dash_Refresh()
             FmtMoney(agg("cbIn") - agg("cbOut"))
         .TextFrame2.TextRange.Font.Name = fn
         .TextFrame2.TextRange.Font.NameComplexScript = fn
+    End With
+    ' --- v2.1.0: last Google Drive backup (Admin's cloud backup on): green when today's is done
+    cloudOn = (Setting_Get("GDriveBackupEnabled", "0") = "1")
+    With s.Shapes("dash_cloud")
+        wasCloud = .Visible
+        .Visible = IIf(cloudOn, msoTrue, msoFalse)
+        .TextFrame2.TextRange.Text = UniChar("2601") & "  " & Cloud_StatusLine()
+        .TextFrame2.TextRange.Font.Name = fn
+        .TextFrame2.TextRange.Font.NameComplexScript = fn
+        .TextFrame2.TextRange.Characters(1, 1).Font.Name = "Segoe UI Symbol"
+        .Fill.ForeColor.RGB = IIf(Cloud_DoneToday(), RGB(220, 252, 231), RGB(255, 237, 213))
+        .TextFrame2.TextRange.Font.Fill.ForeColor.RGB = IIf(Cloud_DoneToday(), RGB(21, 128, 61), RGB(154, 52, 18))
     End With
     On Error GoTo EH
     ' --- today's due list: a table under its title band (first row in AG1, set by Dash_Layout)
@@ -724,7 +758,7 @@ Public Sub Dash_Refresh()
     s.Range(s.Cells(r0, 2), s.Cells(r0 + 30, 8)).Font.Name = fn
     s.Range("AG2").Value2 = IIf(n = 0, 1, n)
     ' the warning line came or went: lay the page out again; else only the parts under the list move
-    If wasRecon <> Not okRecon Then
+    If wasRecon <> Not okRecon Or wasCloud <> cloudOn Then
         Home_Layout True
     Else
         Home_PlaceFooter s.Rows(r0 + IIf(n = 0, 1, n) + 1).Top + 14
@@ -739,6 +773,11 @@ EH:
     Sheet_ProtectLater s
     gUIErrors = gUIErrors & "Dash_Refresh " & Err.Number & " " & Err.Description & vbLf   ' seen by dev checks
     Debug.Print "Dash_Refresh: " & Err.Description
+End Sub
+
+' v2.1.0: a click on the Google Drive line opens the cloud backup screen (Admin).
+Public Sub Dash_CloudClick()
+    Run_Action "btnCloudBackup"
 End Sub
 
 ' Title band text: white icon + bold title.
