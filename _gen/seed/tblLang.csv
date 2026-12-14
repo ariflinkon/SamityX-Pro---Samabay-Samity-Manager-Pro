@@ -2205,6 +2205,7 @@ cloud.pending,"গুগলের পাতায় অনুমতি দে�
 cloud.denied,"গুগলের পাতায় অনুমতি দেওয়া হয়নি (বাতিল চাপা হয়েছে)। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","Permission was not given on Google's page (Cancel was pressed). Press ""Connect Google Drive"" again."
 cloud.expired,"লিংকের সময় শেষ (১০ মিনিট)। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","The link has expired (10 minutes). Press ""Connect Google Drive"" again."
 cloud.scope,গুগলের পাতায় ড্রাইভের অনুমতির টিক দেওয়া হয়নি। আবার যুক্ত করে ড্রাইভের ঘরে টিক দিন।,The Drive permission box was not ticked on Google's page. Connect again and tick the Drive box.
+cloud.retry,"গুগলের সাথে সংযোগ শেষ হয়নি। আবার ""গুগল ড্রাইভ যুক্ত করুন"" চাপুন।","Google did not finish the connection. Press ""Connect Google Drive"" again."
 cloud.connected,যুক্ত হয়েছে,Connected
 cloud.connectedas,গুগল ড্রাইভ যুক্ত হয়েছে: {0}। প্রতিদিনের ব্যাকআপ চালু হয়েছে।,Google Drive connected: {0}. The daily backup is on.
 cloud.disconnected,গুগল ড্রাইভের সংযোগ বিচ্ছিন্ন করা হয়েছে। ড্রাইভের আগের ব্যাকআপ ফাইল থেকে যাবে।,Google Drive is disconnected. The backups already in Drive stay there.

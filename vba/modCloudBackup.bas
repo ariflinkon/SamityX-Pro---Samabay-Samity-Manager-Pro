@@ -108,6 +108,7 @@ Public Function Cloud_Verify(ByRef msg As String) As Boolean
             Case "expired": msg = T("cloud.expired")
             Case "revoked": msg = T("cloud.err.revoked")
             Case "scope_missing": msg = T("cloud.scope")
+            Case "error": msg = T("cloud.retry")
             Case Else: msg = T("cloud.err.notconnected")
         End Select
         Exit Function
