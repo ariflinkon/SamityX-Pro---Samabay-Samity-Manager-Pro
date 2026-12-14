@@ -8,9 +8,15 @@ Attribute VB_Name = "modDashboard"
 '                 month-ends); last 7 days collection vs disbursement | this month's collection mix.
 '   due list      "instalments due today" as a table (no., loan no., member no., name, mobile, amount)
 '                 under a title band with the total on the right.
+'   collected     v2.2.0: "instalments collected today" under the due list (newest first, 10 rows; a
+'                 button shows up to 20), same columns, total on its title band.
 ' A red warning line above the charts appears only when cash + bank do not reconcile.
+' v2.2.0: the Google Drive backup line moved from the page to the bell in the header (App_Notifications).
 ' Chart data lives in the hidden columns AA:AQ of the Home sheet (PlotVisibleOnly = False, or Excel
-' draws the charts empty). AG1 / AG2 keep the first row and the length of the due list. Positions come
+' draws the charts empty). AG1 / AG2 keep the first row and the length of the due list; v2.2.0: AG3 rows
+' of the collected list to show (10 / 20), AG4 its length, AG5 its first row, AG6:AG8 left, width and top
+' of the lists (Dash_Layout), AG9 "0" when the books do not reconcile, AG10 / AG11 due today (count,
+' amount), AG12 collected today (count) - the bell reads them, so it needs no ledger pass of its own. Positions come
 ' from Dash_Layout (called by the kit's Home layout through App_HomeLayout), so the page follows the
 ' window width. Read-only: works in every licence state.
 ' v2.0.0 removed: the five coloured hero cards, the always-on reconciliation banner and (after the first
@@ -159,23 +165,9 @@ Public Sub Dash_Build(ByVal s As Worksheet)
         .TextRange.Font.Fill.ForeColor.RGB = RGB(153, 27, 27)
     End With
     shp.Visible = msoFalse
-    ' v2.1.0: Google Drive backup line (only when the daily cloud backup is on)
-    Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 300, 28)
-    shp.Name = "dash_cloud"
-    shp.Line.Visible = msoFalse
-    shp.Adjustments.Item(1) = 0.3
-    shp.Fill.ForeColor.RGB = RGB(224, 242, 254)
-    shp.Placement = xlFreeFloating
-    shp.OnAction = "Dash_CloudClick"
-    With shp.TextFrame2
-        .MarginLeft = 12: .MarginRight = 10: .MarginTop = 2: .MarginBottom = 2
-        .VerticalAnchor = msoAnchorMiddle
-        .TextRange.Font.Size = 11: .TextRange.Font.Bold = msoTrue
-        .TextRange.Font.Fill.ForeColor.RGB = RGB(7, 89, 133)
-    End With
-    shp.Visible = msoFalse
     ' title bands of the two charts and of the due list
-    For Each v In Array("dash_ch1_hdr", "dash_ch2_hdr", "dash_ch3_hdr", "dash_ch4_hdr", "dash_ch5_hdr", "dash_ch6_hdr", "dash_due_hdr")
+    For Each v In Array("dash_ch1_hdr", "dash_ch2_hdr", "dash_ch3_hdr", "dash_ch4_hdr", "dash_ch5_hdr", "dash_ch6_hdr", _
+                        "dash_due_hdr", "dash_col_hdr")
         Set shp = s.Shapes.AddShape(msoShapeRound2SameRectangle, 0, 0, 300, BAND_H)
         shp.Name = CStr(v)
         shp.Line.Visible = msoFalse
@@ -191,20 +183,40 @@ Public Sub Dash_Build(ByVal s As Worksheet)
             .TextRange.Font.Fill.ForeColor.RGB = RGB(255, 255, 255)
         End With
     Next v
-    Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 160, 22)
-    shp.Name = "dash_due_total"                          ' "total: 3 members | 5,842" on the due list band
-    shp.Line.Visible = msoFalse
+    For Each v In Array("dash_due_total", "dash_col_total")  ' "total: 3 members | 5,842" on the list bands
+        Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 160, 22)
+        shp.Name = CStr(v)
+        shp.Line.Visible = msoFalse
+        shp.Adjustments.Item(1) = 0.5
+        shp.Fill.ForeColor.RGB = RGB(255, 255, 255)
+        shp.Placement = xlFreeFloating
+        With shp.TextFrame2
+            .MarginLeft = 10: .MarginRight = 10: .MarginTop = 0: .MarginBottom = 0
+            .VerticalAnchor = msoAnchorMiddle
+            .WordWrap = msoFalse
+            .TextRange.ParagraphFormat.Alignment = msoAlignCenter
+            .TextRange.Font.Size = 11: .TextRange.Font.Bold = msoTrue
+            .TextRange.Font.Fill.ForeColor.RGB = CLR_NAVY
+        End With
+    Next v
+    ' v2.2.0: "show more / fewer" under the collected list (only when more than 10 were collected)
+    Set shp = s.Shapes.AddShape(msoShapeRoundedRectangle, 0, 0, 220, 30)
+    shp.Name = "dash_col_more"
+    shp.OnAction = "Dash_ColMoreClick"
     shp.Adjustments.Item(1) = 0.5
-    shp.Fill.ForeColor.RGB = RGB(255, 255, 255)
+    shp.Fill.ForeColor.RGB = CLR_SURFACE
+    shp.Line.ForeColor.RGB = CLR_PRIMARY
+    shp.Line.Weight = 1
     shp.Placement = xlFreeFloating
     With shp.TextFrame2
-        .MarginLeft = 10: .MarginRight = 10: .MarginTop = 0: .MarginBottom = 0
+        .MarginLeft = 12: .MarginRight = 12: .MarginTop = 0: .MarginBottom = 0
         .VerticalAnchor = msoAnchorMiddle
         .WordWrap = msoFalse
         .TextRange.ParagraphFormat.Alignment = msoAlignCenter
         .TextRange.Font.Size = 11: .TextRange.Font.Bold = msoTrue
-        .TextRange.Font.Fill.ForeColor.RGB = CLR_NAVY
+        .TextRange.Font.Fill.ForeColor.RGB = CLR_PRIMARY
     End With
+    shp.Visible = msoFalse
     s.Range("AA1:AQ40").ClearContents
     s.Range("AA2:AA13").NumberFormat = "@"                ' month labels stay text (not dates)
     s.Range("AA1:AC1").Value2 = Array("Month", "Collection", "Expense")
@@ -398,7 +410,7 @@ End Sub
 Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal x0 As Double, _
                             ByVal y As Double, ByVal w As Double) As Double
     Dim ids As Variant, n As Long, perRow As Long, i As Long, cw As Double, x As Double, yy As Double
-    Dim c1 As Double, r0 As Long, nDue As Long, fr As Variant, k As Long, k2 As Variant, recon As Boolean
+    Dim c1 As Double, fr As Variant, k As Long, k2 As Variant, recon As Boolean
     On Error Resume Next
     If region = "bottom" Then Dash_Layout = y: Exit Function     ' v2.0.0: no big buttons (same work is in the menu)
     ' --- KPI cards: four per row on a normal screen
@@ -429,10 +441,6 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
         PlaceShape s, "dash_recon", x0, y, w, 28
         y = y + 28 + GAP
     End If
-    If s.Shapes("dash_cloud").Visible Then               ' v2.1.0: last Google Drive backup
-        PlaceShape s, "dash_cloud", x0, y, w, 28
-        y = y + 28 + GAP
-    End If
     ' --- charts in pairs under their title bands: side by side, or one above the other on narrow screens
     For Each k2 In Array(Array("1", "chtCollect", "2", "chtAgeing"), Array("3", "chtGrowth", "4", "chtMembers"), _
                          Array("5", "cht7Day", "6", "chtMix"))
@@ -452,29 +460,70 @@ Public Function Dash_Layout(ByVal s As Worksheet, ByVal region As String, ByVal 
             y = y + BAND_H + CHART_H + 18
         End If
     Next k2
-    ' --- due list: title band, then the table in cells B:G from the first row under it
-    PlaceShape s, "dash_due_hdr", x0, y, w, BAND_H
-    With s.Shapes("dash_due_total")
-        .TextFrame2.AutoSize = msoAutoSizeShapeToFitText
-        .TextFrame2.AutoSize = msoAutoSizeNone
-        .Height = 22
-        .Left = x0 + w - .Width - 10: .Top = y + (BAND_H - 22) / 2
-    End With
-    y = y + BAND_H
-    r0 = 6
-    Do While s.Rows(r0).Top < y And r0 < 500
-        r0 = r0 + 1
-    Loop
-    s.Range("AG1").Value2 = r0
+    ' --- the two lists (due today, collected today): tables in cells B:G under their title bands
+    s.Range("AG6").Value2 = x0: s.Range("AG7").Value2 = w: s.Range("AG8").Value2 = y
     ' columns B:G share the content width: no., loan no., member no., name, mobile, amount
     fr = Array(0.07, 0.15, 0.15, 0.31, 0.16, 0.16)
     For k = 0 To 5
         SetColPoints s, 2 + k, w * fr(k)
     Next k
+    Dash_Layout = PlaceLists(s)
+End Function
+
+' v2.2.0: places the due list band, the collected list band under the due table and the more / fewer
+' button under the collected table, from AG6:AG8 and the list lengths (AG2, AG4). Writes the first
+' table rows to AG1 and AG5. Returns the y under the lists.
+Private Function PlaceLists(ByVal s As Worksheet) As Double
+    Dim x0 As Double, w As Double, y As Double, r0 As Long, r1 As Long, nDue As Long, nCol As Long
+    On Error Resume Next
+    x0 = Val(s.Range("AG6").Value2): w = Val(s.Range("AG7").Value2): y = Val(s.Range("AG8").Value2)
+    If w <= 0 Then PlaceLists = y: Exit Function
+    PlaceShape s, "dash_due_hdr", x0, y, w, BAND_H
+    BandPill s, "dash_due_total", x0 + w, y
+    r0 = FirstRowAt(s, y + BAND_H)
+    s.Range("AG1").Value2 = r0
     nDue = CLng(Val(s.Range("AG2").Value2))
     If nDue < 1 Then nDue = 1
-    Dash_Layout = s.Rows(r0 + nDue + 1).Top + 14
+    y = s.Rows(r0 + nDue + 1).Top + 18
+    PlaceShape s, "dash_col_hdr", x0, y, w, BAND_H
+    BandPill s, "dash_col_total", x0 + w, y
+    r1 = FirstRowAt(s, y + BAND_H)
+    s.Range("AG5").Value2 = r1
+    nCol = CLng(Val(s.Range("AG4").Value2))
+    If nCol < 1 Then nCol = 1
+    y = s.Rows(r1 + nCol + 1).Top + 14
+    If s.Shapes("dash_col_more").Visible Then
+        With s.Shapes("dash_col_more")
+            .TextFrame2.AutoSize = msoAutoSizeShapeToFitText
+            .TextFrame2.AutoSize = msoAutoSizeNone
+            .Height = 30
+            .Left = x0 + w - .Width: .Top = y - 4
+        End With
+        y = y + 34
+    End If
+    PlaceLists = y
 End Function
+
+' First sheet row whose top is at or under y (the tables start right under their title bands).
+Private Function FirstRowAt(ByVal s As Worksheet, ByVal y As Double) As Long
+    Dim r As Long
+    r = 6
+    Do While s.Rows(r).Top < y And r < 1000
+        r = r + 1
+    Loop
+    FirstRowAt = r
+End Function
+
+' White total pill on the right end of a title band (right edge xr, band top y).
+Private Sub BandPill(ByVal s As Worksheet, ByVal nm As String, ByVal xr As Double, ByVal y As Double)
+    On Error Resume Next
+    With s.Shapes(nm)
+        .TextFrame2.AutoSize = msoAutoSizeShapeToFitText
+        .TextFrame2.AutoSize = msoAutoSizeNone
+        .Height = 22
+        .Left = xr - .Width - 10: .Top = y + (BAND_H - 22) / 2
+    End With
+End Sub
 
 Private Sub PlaceShape(ByVal s As Worksheet, ByVal nm As String, ByVal x As Double, ByVal y As Double, _
                        ByVal wd As Double, ByVal ht As Double)
@@ -496,9 +545,9 @@ End Function
 Public Sub Dash_Refresh()
     Dim s As Worksheet, d As Object, k As Variant, shp As Shape, fn As String, i As Long, m As Date, mk As String
     Dim coll As Object, expn As Object, a As Variant, b() As Double, par As Double, cashbank As Currency
-    Dim monthColl As Double, target As Double, rows() As Variant, n As Long, c As Collection
-    Dim r0 As Long, hdr As Range, body As Range, agg As Object, dueAmt As Double, wasRecon As Boolean
-    Dim handCash As Double, sv As Object, okRecon As Boolean, nField As Long, cloudOn As Boolean, wasCloud As Boolean
+    Dim monthColl As Double, target As Double, rows() As Variant
+    Dim agg As Object, wasRecon As Boolean
+    Dim handCash As Double, sv As Object, okRecon As Boolean, nField As Long
     Dim gS() As Double, gL() As Double, gM() As Double, dc As Object, dd As Object, mix As Object, dy As Date
     On Error GoTo EH
     Set s = WS("shHome")
@@ -677,23 +726,35 @@ Public Sub Dash_Refresh()
         .TextFrame2.TextRange.Font.Name = fn
         .TextFrame2.TextRange.Font.NameComplexScript = fn
     End With
-    ' --- v2.1.0: last Google Drive backup (Admin's cloud backup on): green when today's is done
-    cloudOn = (Setting_Get("GDriveBackupEnabled", "0") = "1")
-    With s.Shapes("dash_cloud")
-        wasCloud = .Visible
-        .Visible = IIf(cloudOn, msoTrue, msoFalse)
-        .TextFrame2.TextRange.Text = UniChar("2601") & "  " & Cloud_StatusLine()
-        .TextFrame2.TextRange.Font.Name = fn
-        .TextFrame2.TextRange.Font.NameComplexScript = fn
-        .TextFrame2.TextRange.Characters(1, 1).Font.Name = "Segoe UI Symbol"
-        .Fill.ForeColor.RGB = IIf(Cloud_DoneToday(), RGB(220, 252, 231), RGB(255, 237, 213))
-        .TextFrame2.TextRange.Font.Fill.ForeColor.RGB = IIf(Cloud_DoneToday(), RGB(21, 128, 61), RGB(154, 52, 18))
-    End With
+    s.Range("AG9").Value2 = IIf(okRecon, "1", "0")      ' for the bell (App_Notifications)
     On Error GoTo EH
-    ' --- today's due list: a table under its title band (first row in AG1, set by Dash_Layout)
-    r0 = CLng(Val(s.Range("AG1").Value2))
-    If r0 < 6 Then r0 = 60
-    With s.Range("B6:H400")
+    ' --- v2.2.0: today's due list and today's collected list (DrawLists), then the parts below
+    DrawLists s, fn
+    ' the warning line came or went: lay the page out again; else only the parts under the lists move
+    If wasRecon <> Not okRecon Then
+        Home_Layout True
+    Else
+        Home_PlaceFooter PlaceLists(s)
+    End If
+    Home_NotesRefresh                                   ' v2.2.0: count on the bell in the header
+    Application.ScreenUpdating = True
+    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
+    Sheet_ProtectLater s
+    Exit Sub
+EH:
+    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
+    Application.ScreenUpdating = True
+    Sheet_ProtectLater s
+    gUIErrors = gUIErrors & "Dash_Refresh " & Err.Number & " " & Err.Description & vbLf   ' seen by dev checks
+    Debug.Print "Dash_Refresh: " & Err.Description
+End Sub
+
+' v2.2.0: the two lists under the charts. Due today (up to 28 rows) and collected today (newest first,
+' AG3 rows: 10, or 20 after "show more"); both with their totals on the title band. The bands are placed
+' again after each table, because the collected list starts under the due table.
+Private Sub DrawLists(ByVal s As Worksheet, ByVal fn As String)
+    Dim c As Collection, cc As Collection, i As Long, dueAmt As Double, colAmt As Double, lim As Long, n As Long
+    With s.Range("B6:H500")
         .Clear
         .Interior.Color = CLR_BG
     End With
@@ -701,14 +762,45 @@ Public Sub Dash_Refresh()
     For i = 1 To c.Count
         dueAmt = dueAmt + NzNum(c(i)(4))
     Next i
+    Set cc = TodayCollected()
+    For i = 1 To cc.Count
+        colAmt = colAmt + NzNum(cc(i)(4))
+    Next i
+    s.Range("AG10").Value2 = c.Count: s.Range("AG11").Value2 = dueAmt: s.Range("AG12").Value2 = cc.Count
+    lim = CLng(Val(s.Range("AG3").Value2))
+    If lim <> 20 Then lim = 10
     BandText s, "dash_due_hdr", "1F4C5", T("dash.duetoday"), fn
+    BandText s, "dash_col_hdr", "2705", T("dash.coltoday"), fn
+    TotalPill s, "dash_due_total", TF("dash.duetotal", FmtNum(c.Count), FmtMoney(dueAmt, False, 0)), fn
+    TotalPill s, "dash_col_total", TF("dash.coltotal", FmtNum(cc.Count), FmtMoney(colAmt, False, 0)), fn
     On Error Resume Next
-    With s.Shapes("dash_due_total").TextFrame2.TextRange
-        .Text = UniChar("1F465") & "  " & TF("dash.duetotal", FmtNum(c.Count), FmtMoney(dueAmt, False, 0))
-        .Font.Name = fn: .Font.NameComplexScript = fn
-        .Characters(1, 2).Font.Name = "Segoe UI Symbol"
+    With s.Shapes("dash_col_more")
+        .Visible = IIf(cc.Count > 10, msoTrue, msoFalse)
+        If lim = 20 Then
+            .TextFrame2.TextRange.Text = ChrW$(&H25B2) & "  " & TF("dash.colless", FmtNum(10))
+        Else
+            .TextFrame2.TextRange.Text = ChrW$(&H25BC) & "  " & TF("dash.colmore", FmtNum(20))
+        End If
+        .TextFrame2.TextRange.Font.Name = fn: .TextFrame2.TextRange.Font.NameComplexScript = fn
+        .TextFrame2.TextRange.Characters(1, 1).Font.Name = "Segoe UI Symbol"
     End With
-    On Error GoTo EH
+    On Error GoTo 0
+    n = c.Count: If n > 28 Then n = 28
+    s.Range("AG2").Value2 = IIf(n = 0, 1, n)
+    n = cc.Count: If n > lim Then n = lim
+    s.Range("AG4").Value2 = IIf(n = 0, 1, n)
+    PlaceLists s                                         ' first rows of both tables (AG1, AG5)
+    DrawTable s, CLng(Val(s.Range("AG1").Value2)), c, 28, T("dash.nodue"), fn
+    PlaceLists s                                         ' the due table's rows are 23 pt now
+    DrawTable s, CLng(Val(s.Range("AG5").Value2)), cc, lim, T("dash.nocol"), fn
+End Sub
+
+' One list as a table in B:G from row r0: header row (no., loan no., member no., name, mobile, amount),
+' then up to maxN rows of items Array(loan no., member no., name, mobile, amount); zebra rows.
+Private Sub DrawTable(ByVal s As Worksheet, ByVal r0 As Long, ByVal c As Collection, ByVal maxN As Long, _
+                      ByVal emptyText As String, ByVal fn As String)
+    Dim hdr As Range, body As Range, i As Long, n As Long
+    If r0 < 6 Then r0 = 60
     Set hdr = s.Range(s.Cells(r0, 2), s.Cells(r0, 7))
     hdr.Value2 = Array(T("rpt.no"), T("rpt.loanno"), T("rpt.memberno"), T("rpt.name"), T("rpt.mobile"), T("rpt.amount"))
     With hdr
@@ -718,16 +810,15 @@ Public Sub Dash_Refresh()
         .HorizontalAlignment = xlCenter
     End With
     s.Cells(r0, 7).HorizontalAlignment = xlRight
-    n = 0
     For i = 1 To c.Count
-        If i > 28 Then Exit For
+        If i > maxN Then Exit For
         s.Cells(r0 + i, 2).Value2 = IIf(UseBnDigits(), ToBnDigits(CStr(i)), i)
         s.Range(s.Cells(r0 + i, 3), s.Cells(r0 + i, 6)).NumberFormat = "@"     ' keep the 0 of 0002 / 01711...
         s.Range(s.Cells(r0 + i, 3), s.Cells(r0 + i, 7)).Value2 = c(i)
         n = n + 1
     Next i
     If n = 0 Then
-        s.Cells(r0 + 1, 2).Value2 = T("dash.nodue")
+        s.Cells(r0 + 1, 2).Value2 = emptyText
         s.Cells(r0 + 1, 2).Font.Italic = True
         s.Cells(r0 + 1, 2).Font.Color = CLR_MUTED
     End If
@@ -748,37 +839,103 @@ Public Sub Dash_Refresh()
     body.Borders(xlEdgeRight).Color = CLR_LINE
     If n > 1 Then body.Borders(xlInsideHorizontal).Color = CLR_LINE
     body.Borders(xlInsideVertical).Color = CLR_LINE
-    On Error GoTo EH
+    On Error GoTo 0
     For i = 2 To n Step 2                                ' zebra rows
         s.Range(s.Cells(r0 + i, 2), s.Cells(r0 + i, 7)).Interior.Color = RGB(239, 246, 255)
     Next i
     s.Range(s.Cells(r0, 2), s.Cells(r0 + IIf(n = 0, 1, n), 7)).RowHeight = 23
-    s.Range(s.Cells(r0 + 1, 7), s.Cells(r0 + 30, 7)).NumberFormat = MoneyNumberFormat()
-    s.Range(s.Cells(r0 + 1, 7), s.Cells(r0 + 30, 7)).HorizontalAlignment = xlRight
-    s.Range(s.Cells(r0, 2), s.Cells(r0 + 30, 8)).Font.Name = fn
-    s.Range("AG2").Value2 = IIf(n = 0, 1, n)
-    ' the warning line came or went: lay the page out again; else only the parts under the list move
-    If wasRecon <> Not okRecon Or wasCloud <> cloudOn Then
-        Home_Layout True
-    Else
-        Home_PlaceFooter s.Rows(r0 + IIf(n = 0, 1, n) + 1).Top + 14
-    End If
+    s.Range(s.Cells(r0 + 1, 7), s.Cells(r0 + IIf(n = 0, 1, n), 7)).NumberFormat = MoneyNumberFormat()
+    s.Range(s.Cells(r0 + 1, 7), s.Cells(r0 + IIf(n = 0, 1, n), 7)).HorizontalAlignment = xlRight
+    s.Range(s.Cells(r0, 2), s.Cells(r0 + IIf(n = 0, 1, n), 8)).Font.Name = fn
+End Sub
+
+Private Sub TotalPill(ByVal s As Worksheet, ByVal nm As String, ByVal txt As String, ByVal fn As String)
+    On Error Resume Next
+    With s.Shapes(nm).TextFrame2.TextRange
+        .Text = UniChar("1F465") & "  " & txt
+        .Font.Name = fn: .Font.NameComplexScript = fn
+        .Characters(1, 2).Font.Name = "Segoe UI Symbol"
+    End With
+End Sub
+
+' v2.2.0: "show more" / "show fewer" under the collected list: 10 <-> 20 rows, only the lists are drawn again.
+Public Sub Dash_ColMoreClick()
+    Dim s As Worksheet
+    On Error GoTo EH
+    Set s = WS("shHome")
+    If s Is Nothing Then Exit Sub
+    gDataBusy = gDataBusy + 1
+    Sheet_Unprotect s
+    Application.ScreenUpdating = False
+    s.Range("AG3").Value2 = IIf(Val(s.Range("AG3").Value2) = 20, 10, 20)
+    DrawLists s, UI_Font()
+    Home_PlaceFooter PlaceLists(s)
     Application.ScreenUpdating = True
     If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
     Sheet_ProtectLater s
     Exit Sub
 EH:
-    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
     Application.ScreenUpdating = True
+    If gDataBusy > 0 Then gDataBusy = gDataBusy - 1
     Sheet_ProtectLater s
-    gUIErrors = gUIErrors & "Dash_Refresh " & Err.Number & " " & Err.Description & vbLf   ' seen by dev checks
-    Debug.Print "Dash_Refresh: " & Err.Description
+    ReportError "Dash_ColMoreClick"
 End Sub
 
-' v2.1.0: a click on the Google Drive line opens the cloud backup screen (Admin).
-Public Sub Dash_CloudClick()
-    Run_Action "btnCloudBackup"
-End Sub
+' v2.2.0: loan instalments collected today, one row per receipt and loan, newest first: Array(loan no.,
+' member no., name, mobile, amount). Instalment = principal + interest + penalty + the loan's savings part
+' (receipt lines LoanPrincipal, LoanSC, Penalty, LoanSavings); void receipts and field collections still
+' waiting for the Admin are not in it. A Collector sees the members of the own area only.
+Private Function TodayCollected() As Collection
+    Dim c As New Collection, h As Variant, a As Variant, i As Long, today As Object, amt As Object, order As New Collection
+    Dim loans As Object, rid As String, k As Variant, p() As String, m As Object, nm As String, lnNo As String, mid_ As String
+    Dim cR As Long, cT As Long, cA As Long, cV As Long, cRef As Long
+    Set today = NewDict(): Set amt = NewDict(): Set loans = NewDict()
+    h = Data_GetAll("tblReceipts")
+    If IsEmpty(h) Then Set TodayCollected = c: Exit Function
+    For i = 1 To UBound(h, 1)
+        If NzNum(h(i, Data_Col("tblReceipts", "IsVoid"))) = 0 Then
+            If NzNum(h(i, Data_Col("tblReceipts", "ReceiptDate"))) = CDbl(Date) Then today(NzStr(h(i, 1))) = i
+        End If
+    Next i
+    If today.Count = 0 Then Set TodayCollected = c: Exit Function
+    a = Data_GetAll("tblReceiptLines")
+    If IsEmpty(a) Then Set TodayCollected = c: Exit Function
+    cR = Data_Col("tblReceiptLines", "ReceiptID"): cT = Data_Col("tblReceiptLines", "LineType")
+    cA = Data_Col("tblReceiptLines", "Amount"): cV = Data_Col("tblReceiptLines", "IsVoid")
+    cRef = Data_Col("tblReceiptLines", "RefID")
+    For i = 1 To UBound(a, 1)
+        rid = NzStr(a(i, cR))
+        If today.Exists(rid) And NzNum(a(i, cV)) = 0 Then
+            Select Case NzStr(a(i, cT))
+                Case "LoanPrincipal", "LoanSC", "Penalty", "LoanSavings"
+                    k = rid & "|" & NzStr(a(i, cRef))
+                    If Not amt.Exists(k) Then order.Add k
+                    amt(k) = NzNum(amt(k)) + NzNum(a(i, cA))
+            End Select
+        End If
+    Next i
+    If order.Count = 0 Then Set TodayCollected = c: Exit Function
+    a = Data_GetAll("tblLoans")
+    If Not IsEmpty(a) Then
+        For i = 1 To UBound(a, 1)
+            loans(NzStr(a(i, 1))) = Array(NzStr(a(i, Data_Col("tblLoans", "LoanNo"))), NzStr(a(i, Data_Col("tblLoans", "MemberID"))))
+        Next i
+    End If
+    For i = order.Count To 1 Step -1                    ' newest receipt first
+        p = Split(order(i), "|")
+        lnNo = "": mid_ = NzStr(h(today(p(0)), Data_Col("tblReceipts", "MemberID")))
+        If loans.Exists(p(1)) Then lnNo = loans(p(1))(0): mid_ = loans(p(1))(1)
+        Set m = Mem_Get(mid_)
+        If Not m Is Nothing Then
+            If Sec_Role() <> ROLE_COLLECTOR Or NzStr(m("AreaID")) = Sec_AreaID() Or LenB(Sec_AreaID()) = 0 Then
+                nm = NzStr(m("NameBn"))
+                If Lang_Current() = "en" And LenB(NzStr(m("NameEn"))) > 0 Then nm = NzStr(m("NameEn"))
+                c.Add Array(lnNo, NzStr(m("MemberNo")), nm, NzStr(m("Mobile")), RoundHalfUp(amt(order(i)), 2))
+            End If
+        End If
+    Next i
+    Set TodayCollected = c
+End Function
 
 ' Title band text: white icon + bold title.
 Private Sub BandText(ByVal s As Worksheet, ByVal nm As String, ByVal icon As String, ByVal title As String, ByVal fn As String)

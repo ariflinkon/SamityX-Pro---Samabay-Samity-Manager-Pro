@@ -68,7 +68,6 @@
           <button id="btnCommittee" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="MeetingsWorkspace"/>
           <button id="btnMeetings" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="NewAppointment"/>
           <button id="btnResolutions" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileCheckIn"/>
-          <button id="btnCloudBackup" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileSaveAs"/>
           <menu id="mnuMasters" getLabel="Rb_GetLabel" size="large" imageMso="DatabaseSqlServer">
             <button id="btnAccounts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="AccountingFormat"/>
             <button id="btnLoanProducts" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ListView"/>
@@ -91,9 +90,10 @@
           <button id="btnExport" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ExportTextFile"/>
           <button id="btnRestore" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileOpen"/>
           <button id="btnDiagnostics" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="ErrorChecking"/>
-        </group>
-        <group id="grpLicense" getLabel="Rb_GetLabel" imageMso="Lock">
+          <button id="btnCloudBackup" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="FileSaveAs"/>
           <button id="btnLicense" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" size="large" imageMso="Lock"/>
+        </group>
+        <group id="grpLicense" getLabel="Rb_GetLabel" imageMso="Help">
           <button id="btnGuide" getLabel="Rb_GetLabel" getScreentip="Rb_GetScreentip" getSupertip="Rb_GetSupertip" onAction="Rb_Action" getEnabled="Rb_GetEnabled" imageMso="Help"/>
         </group>
       </tab>

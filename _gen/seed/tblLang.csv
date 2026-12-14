@@ -323,7 +323,7 @@ rpt.sig.president,সভাপতি,President
 rb.grpHome,হোম,Home
 rb.grpReports,রিপোর্ট,Reports
 rb.grpSystem,সিস্টেম,System
-rb.grpLicense,লাইসেন্স,Licence
+rb.grpLicense,সহায়তা,Help
 rb.btnExport,CSV এক্সপোর্ট,Export CSV
 rbtip.btnExport,সব টেবিল CSV ফাইলে এক্সপোর্ট করুন (লাইসেন্স ছাড়াও চলে),Export every table to CSV files (works in any licence state)
 icon.btnReports,1F4CA,1F4CA
@@ -434,7 +434,7 @@ menu.cardhint,যে কাজটি করবেন তাতে একবা�
 icon.grpHome,1F3E0,1F3E0
 icon.grpReports,1F4CA,1F4CA
 icon.grpSystem,2699,2699
-icon.grpLicense,1F511,1F511
+icon.grpLicense,1F4D6,1F4D6
 icon.btnLang,1F310,1F310
 icon.btnChangePwd,1F512,1F512
 icon.btnLogout,1F6AA,1F6AA
@@ -458,6 +458,16 @@ sub.frmReportPicker,"বাঁ দিক থেকে রিপোর্ট ব�
 sub.frmSettings,"সমিতির তথ্য, নিয়ম ও হার এখানে ঠিক করুন","Society details, rules and rates"
 sub.frmUsers,"ব্যবহারকারী যোগ করুন, ভূমিকা ও পিন ঠিক করুন","Add users, set their role and PIN"
 sub.frmLicense,"লাইসেন্স চালু, যাচাই বা অন্য কম্পিউটারে নেওয়া","Activate, check or move the licence"
+note.title,নোটিফিকেশন,Notifications
+note.sub,যেটি দেখবেন তাতে একবার চাপ দিন,Click one to open it
+note.none,সব ঠিক আছে,All is well
+note.none.sub,এখন নতুন কোনো নোটিফিকেশন নেই।,There is nothing new right now.
+note.lic.trial,পূর্ণ লাইসেন্স নিতে এখানে চাপ দিন।,Click here to get a full licence.
+note.lic.offline,লাইসেন্স: ইন্টারনেট ছাড়া চলছে,Licence: working offline
+note.lic.notact,লাইসেন্স চালু করতে এখানে চাপ দিন।,Click here to activate the licence.
+note.bak.none,এই কম্পিউটারে এখনো কোনো ব্যাকআপ নেই,No backup on this computer yet
+note.bak.last,এই কম্পিউটারে শেষ ব্যাকআপ: {0},Last backup on this computer: {0}
+note.bak.sub,প্রতিদিন বন্ধ করার সময় নিজে থেকে ব্যাকআপ হয়। এখনই নিতে এখানে চাপ দিন।,A backup is taken by itself every day when you close. Click here to take one now.
 set.warn.typechange,"সদস্য থাকা অবস্থায় সমিতির ধরন পরিবর্তন করলে মেনু বদলে যাবে, তবে কোনো ডেটা মুছবে না। চালিয়ে যাবেন?",Changing the society type with existing members changes the menus but deletes no data. Continue?
 set.OfficeUpazila,উপজেলা/থানা সমবায় অফিস,Upazila cooperative office
 set.SocietyType,সমিতির ধরন,Society type
@@ -2223,3 +2233,22 @@ cloud.err.revoked,গুগল ড্রাইভের অনুমতি ত�
 cloud.err.offline,ইন্টারনেট নেই বা সার্ভারে পৌঁছানো যায়নি; পরের বার প্রোগ্রাম খুললে আবার চেষ্টা হবে।,No internet or the server could not be reached; it will try again the next time the program opens.
 cloud.err.server,সার্ভারের উত্তর বোঝা যায়নি। পরে আবার চেষ্টা করুন।,The server reply could not be read. Try again later.
 cloud.err.keep,১ থেকে ৩৬৫-এর মধ্যে একটি সংখ্যা লিখুন।,Type a number from 1 to 365.
+dash.coltoday,আজ যাদের কিস্তি আদায় হয়েছে,Instalments collected today
+dash.coltotal,মোট: {0} জন | ৳ {1},Total: {0} | Tk {1}
+dash.nocol,আজ এখনো কোনো কিস্তি আদায় হয়নি,No instalment collected yet today
+dash.colmore,আরও দেখুন ({0} জন পর্যন্ত),Show more (up to {0})
+dash.colless,কম দেখুন ({0} জন),Show fewer ({0})
+note.fa.title,মাঠের {0}টি আদায় অনুমোদনের অপেক্ষায়,{0} field collections wait for approval
+note.fa.admin,"মোট ৳ {0}। দেখে অনুমোদন দিন, তবেই হিসাবে ও ড্যাশবোর্ডে যোগ হবে।",Total Tk {0}. Check and approve them; only then they reach the books and the dashboard.
+note.fa.other,মোট ৳ {0}। অ্যাডমিন অনুমোদন দিলে হিসাবে ও ড্যাশবোর্ডে যোগ হবে।,Total Tk {0}. They reach the books and the dashboard when the Admin approves.
+note.appr.title,{0}টি আবেদন অনুমোদনের অপেক্ষায়,{0} requests wait for approval
+note.appr.sub,"নতুন সদস্য, সঞ্চয় হিসাব, টাকা তোলা বা ঋণের আবেদন। দেখে সিদ্ধান্ত দিন।","New members, savings accounts, withdrawals or loan requests. Check and decide."
+note.recon.sub,নগদ ও ব্যাংকের জমা হিসাবের সাথে মিলছে না। ক্যাশ বই দেখুন বা ডেটা যাচাই চালান।,Cash and bank do not agree with the books. Look at the cash book or run the data check.
+note.cloud.ok,গুগল ড্রাইভ ব্যাকআপ: আজকের ব্যাকআপ হয়েছে,Google Drive backup: today's backup is done
+note.cloud.wait,গুগল ড্রাইভ ব্যাকআপ: আজকেরটা এখনো হয়নি,Google Drive backup: not done yet today
+note.cloud.err,গুগল ড্রাইভ ব্যাকআপ হয়নি,Google Drive backup failed
+note.cloud.connsub,"প্রতিদিনের ব্যাকআপ চালু আছে, কিন্তু সমিতির জিমেইল যুক্ত নেই। যুক্ত করতে এখানে চাপ দিন।",The daily backup is on but the society's Gmail is not linked. Click here to link it.
+note.cloud.off,গুগল ড্রাইভ ব্যাকআপ বন্ধ আছে,Google Drive backup is off
+note.cloud.offsub,চালু করলে প্রতিদিন সমিতির জিমেইলের গুগল ড্রাইভে নিজে থেকে ব্যাকআপ হবে।,Turn it on and a backup goes to the society's Google Drive every day by itself.
+note.due.title,আজ {0} জনের কিস্তি আদায় বাকি: ৳ {1},Due today from {0} members: Tk {1}
+note.due.sub,নাম ড্যাশবোর্ডের নিচের তালিকায় আছে। আদায় নিতে এখানে চাপ দিন।,The names are in the list at the bottom of the dashboard. Click here to collect.

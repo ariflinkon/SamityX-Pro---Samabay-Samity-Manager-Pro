@@ -1,5 +1,27 @@
 # Changelog — SamityX Pro
 
+## 2.2.0 (2026-12-15) — refresh and notification bell in the header, Drive backup and licence under System, today's collected list
+সংক্ষেপে: উপরের নীল বারে রিফ্রেশ বাটন (পেজ ভেঙে গেলে আবার ঠিকভাবে আঁকে) ও ঘণ্টা (নোটিফিকেশন); গুগল ড্রাইভ
+ব্যাকআপ ও লাইসেন্স এখন "সিস্টেম" মেনুতে; ড্যাশবোর্ডের শেষে "আজ যাদের কিস্তি আদায় হয়েছে" তালিকা (১০ জন, চাপ দিলে ২০)।
+Needs GeckoX Excel Kit 1.7.0. schemaVersion stays 5 (no data change).
+- **Header refresh** (↻, kit `Home_Repair`): builds the whole Home page again (header, menu, quick links,
+  cards, charts, lists) and reloads the figures. Data is not touched.
+- **Notification bell** (kit 1.7, `App_Notifications`): field collections waiting for the Admin (with the
+  total), other requests waiting for approval, cash / bank not reconciling, the **Google Drive backup**
+  (done today / not yet / failed / not connected, with the e-mail and the last backup time; for the
+  Admin also "backup is off"), today's dues, the licence (kit) and this computer's last backup (kit). The
+  red count shows the items that need attention. The Google Drive line under the cards is gone (it is
+  in the bell now). Ledger figures come from the last dashboard refresh (hidden cells AG9:AG11).
+- **Menus:** "Google Drive backup" moved from Society to System; "Licence" moved into System too (after
+  Settings, Users, Backup, Export, Restore, Data check). The old Licence item of the left menu keeps the
+  user guide and is called "Help" (সহায়তা).
+- **Collected today** under "Instalments due today": one row per receipt and loan (principal, interest,
+  penalty and the loan's savings part), newest first, same columns (no., loan no., member no., name,
+  mobile, amount), total on its title band. 10 rows; "Show more (up to 20)" / "Show fewer" when more
+  than 10 were collected (redraws only the lists). Void receipts and field collections still waiting
+  for the Admin are not counted. A Collector sees the own area's members only.
+- Tests: `Test_HomeV22` (menus, collected list and its layout, more / fewer, bell lines, refresh).
+
 ## 2.1.0 (2026-12-14) — cash ↔ bank transfer, Admin approval of field collections, Google Drive backup
 সংক্ষেপে: নগদ ও ব্যাংকের মধ্যে টাকা সরানোর আলাদা পপআপ; মাঠকর্মীর আদায় অ্যাডমিন অনুমোদনের পরই হিসাবে ও
 ড্যাশবোর্ডে যায়; সমিতির নিজের জিমেইলের গুগল ড্রাইভে প্রতিদিন নিজে থেকে ব্যাকআপ।
