@@ -777,9 +777,9 @@ Private Sub DrawLists(ByVal s As Worksheet, ByVal fn As String)
     With s.Shapes("dash_col_more")
         .Visible = IIf(cc.Count > 10, msoTrue, msoFalse)
         If lim = 20 Then
-            .TextFrame2.TextRange.Text = ChrW$(&H25B2) & "  " & T("dash.colless")
+            .TextFrame2.TextRange.Text = ChrW$(&H25B2) & "  " & TF("dash.colless", FmtNum(10))
         Else
-            .TextFrame2.TextRange.Text = ChrW$(&H25BC) & "  " & T("dash.colmore")
+            .TextFrame2.TextRange.Text = ChrW$(&H25BC) & "  " & TF("dash.colmore", FmtNum(20))
         End If
         .TextFrame2.TextRange.Font.Name = fn: .TextFrame2.TextRange.Font.NameComplexScript = fn
         .TextFrame2.TextRange.Characters(1, 1).Font.Name = "Segoe UI Symbol"
